@@ -1,120 +1,37 @@
 {
-  "quando": "2026-12-11T10:04:30.245127+00:00",
-  "dry_run": true,
+  "quando": "2026-12-11T10:15:35.016948+00:00",
+  "dry_run": false,
   "baseline": false,
-  "dados_incompletos": false,
-  "aviso": null,
+  "dados_incompletos": true,
+  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": true,
-  "novos_alertas": [
-    "77f95c7e10fd0ff2",
-    "b5acdd50f174f377"
-  ],
+  "mudanca_detectada": false,
+  "novos_alertas": [],
   "pauta_nova": [],
   "proposicoes": {
     "PEC 26/2026": {
       "http": {
-        "detalhe": 200,
-        "tramitacoes": 200,
-        "relacionadas": 200,
-        "votacoes": 200,
-        "senado": 200
+        "detalhe": 504
       },
-      "mudou": true,
-      "novidades": [
-        "2 documento(s) relacionado(s) novo(s)",
-        "6 tramitação(ões) nova(s)"
-      ],
-      "dados_completos": true,
-      "fontes_falharam": [],
-      "paginacao": {
-        "tramitacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "relacionadas": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "votacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        }
-      },
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
-      "fontes_ok": {
-        "detalhe": true,
-        "tramitacoes": true,
-        "relacionadas": true,
-        "votacoes": true,
-        "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "--- \n+++ \n@@ -1 +1,2 @@\n Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.\n+Apresentação de Requerimento",
-      "bandeiras": [
-        "precatório"
-      ],
-      "fantasmas": []
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": false,
+      "fontes_falharam": [
+        "detalhe"
+      ]
     },
     "PL 6155/2026": {
       "http": {
-        "detalhe": 200,
-        "tramitacoes": 200,
-        "relacionadas": 200,
-        "votacoes": 200,
-        "senado": 200
+        "detalhe": 504
       },
-      "mudou": true,
-      "novidades": [
-        "125 documento(s) relacionado(s) novo(s)",
-        "98 tramitação(ões) nova(s)"
-      ],
-      "dados_completos": true,
-      "fontes_falharam": [],
-      "paginacao": {
-        "tramitacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "relacionadas": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "votacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        }
-      },
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
-      "fontes_ok": {
-        "detalhe": true,
-        "tramitacoes": true,
-        "relacionadas": true,
-        "votacoes": true,
-        "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "--- \n+++ \n@@ -1 +1,2 @@\n Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.\n+Distribuição",
-      "bandeiras": [],
-      "fantasmas": []
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": false,
+      "fontes_falharam": [
+        "detalhe"
+      ]
     }
   },
   "calendario": {
@@ -125,34 +42,33 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 885,
-    "fila_tamanho": 2
+    "tamanho": 876,
+    "fila_tamanho": 1
   },
-  "postagem": null,
+  "postagem": {
+    "quando": "2026-12-11T10:16:22.178953+00:00",
+    "postado": true,
+    "alerta_id": "77f95c7e10fd0ff2",
+    "post_id": "1481294121737811_122093521083588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093521083588864",
+    "page_id": "1481294121737811",
+    "page_name": "De Olho no Texto",
+    "http": {
+      "me": 200,
+      "publicar": 200,
+      "verificar": 200
+    },
+    "motivo": null,
+    "erro": null
+  },
   "http": {
-    "PEC 26/2026/detalhe": 200,
-    "PEC 26/2026/tramitacoes": 200,
-    "PEC 26/2026/relacionadas": 200,
-    "PEC 26/2026/votacoes": 200,
-    "PEC 26/2026/senado": 200,
-    "PL 6155/2026/detalhe": 200,
-    "PL 6155/2026/tramitacoes": 200,
-    "PL 6155/2026/relacionadas": 200,
-    "PL 6155/2026/votacoes": 200,
-    "PL 6155/2026/senado": 200,
-    "eventos": 200,
-    "pauta/83197": 200,
-    "pauta/83197/paginas": 1,
-    "pauta/83239": 200,
-    "pauta/83239/paginas": 1,
-    "pauta/83241": 200,
-    "pauta/83241/paginas": 1,
-    "pauta/85471": 200,
-    "pauta/85471/paginas": 1,
-    "pauta/85719": 200,
-    "pauta/85719/paginas": 1,
-    "pauta/85725": 200,
-    "pauta/85725/paginas": 1
+    "PEC 26/2026/detalhe": 504,
+    "PL 6155/2026/detalhe": 504,
+    "eventos": 504
   },
-  "erros": []
+  "erros": [
+    "PEC 26/2026: detalhe da Câmara falhou (HTTP 504)",
+    "PL 6155/2026: detalhe da Câmara falhou (HTTP 504)",
+    "Eventos da Câmara falharam (HTTP 504)"
+  ]
 }

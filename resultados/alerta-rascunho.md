@@ -7,4 +7,4 @@ QUEM GANHA E QUEM PERDE: Pontos de atenção no texto oficial: o texto trata de 
 O QUE FAZER AGORA: Guarde este alerta e acompanhe a leitura detalhada do documento novo.
 
 Fonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278
-Leitura informativa assistida por IA e revisada; não substitui orientação jurídica.
+Leitura automática dos textos oficiais; não substitui orientação jurídica.
