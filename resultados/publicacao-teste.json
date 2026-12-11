@@ -1,0 +1,16 @@
+{
+  "quando": "2026-12-11T09:24:46.481278+00:00",
+  "page_id_resolvido": "1481294121737811",
+  "page_name": "De Olho no Texto",
+  "post_id": "1481294121737811_122093499585588864",
+  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093499585588864",
+  "verificado": true,
+  "apagado": true,
+  "http": {
+    "me": 200,
+    "publicar": 200,
+    "verificar": 200,
+    "apagar": 200
+  },
+  "erro": null
+}
