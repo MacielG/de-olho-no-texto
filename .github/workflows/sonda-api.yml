@@ -1,0 +1,39 @@
+name: Sonda API Câmara
+
+# Sonda de diagnóstico (manual): chama as URLs exatas que o motor monta
+# (e variantes) e imprime o corpo do erro da API, para descobrir por que
+# /tramitacoes, /relacionadas, /votacoes e /eventos/{id}/pauta retornaram
+# HTTP 400 na corrida real de 11/12/2026 06:38 BRT. Não posta nada no
+# Facebook e não altera o estado do motor. O resultado vai para
+# resultados/sonda-api.json (commitado de volta).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Rodar a sonda
+        run: |
+          python3 sonda-api.py
+
+      - name: Mostrar resultado
+        if: always()
+        run: |
+          cat resultados/sonda-api.json
+
+      - name: Commitar resultado
+        if: always()
+        run: |
+          git config user.name "de-olho-no-texto-bot"
+          git config user.email "de-olho-no-texto-bot@users.noreply.github.com"
+          git add resultados/sonda-api.json
+          git diff --cached --quiet || git commit -m "Sonda da API da Câmara [skip ci]"
+          git push
