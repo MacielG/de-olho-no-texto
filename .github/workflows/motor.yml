@@ -12,13 +12,13 @@ name: Motor De Olho no Texto
 # aguarda na fila e, ao rodar, já encontra o estado atualizado — sem
 # alerta duplicado).
 #
-# MODO SEGURO (dry_run): o padrão é NÃO postar. O workflow só chama
-# publicar.py quando dry_run é 'false'. Para ligar a postagem real,
-# dispare manualmente com dry_run=false (Actions > Motor De Olho no
-# Texto > Run workflow) e, depois de validar, troque o padrão abaixo
-# ('true') por 'false'. Enquanto dry_run=true, o motor detecta, monta o
-# rascunho em resultados/alerta-rascunho.md e acumula a fila — nada vai
-# para o Facebook.
+# MODO DE POSTAGEM (ligado 11/12/2026 após a primeira postagem real
+# verificada, run #3): o padrão agora É postar. O workflow só NÃO posta
+# quando disparado manualmente com dry_run='true'. Para voltar ao modo
+# seguro, dispare manualmente com dry_run=true e, se quiser, troque o
+# padrão abaixo ('false') por 'true'. Enquanto dry_run=false, o motor
+# detecta, monta o rascunho em resultados/alerta-rascunho.md e publica
+# o primeiro alerta da fila no Facebook.
 #
 # O token da Página vive só no segredo FACEBOOK_PAGE_TOKEN. Sem ele, o
 # motor segue detectando e salvando rascunhos, e publicar.py registra o
@@ -34,7 +34,7 @@ on:
       dry_run:
         description: 'Modo de teste: true = só rascunho, não posta; false = posta o alerta'
         required: false
-        default: 'true'
+        default: 'false'
         type: choice
         options:
           - 'true'
@@ -51,7 +51,7 @@ jobs:
   motor:
     runs-on: ubuntu-latest
     env:
-      DRY_RUN: ${{ inputs.dry_run || 'true' }}
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
