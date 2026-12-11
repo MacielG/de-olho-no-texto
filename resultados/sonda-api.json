@@ -1,0 +1,367 @@
+{
+  "quando": "2026-12-11T09:52:58.901242+00:00",
+  "pl6155_id": 2662639,
+  "eventos_plen_atuais": [
+    {
+      "id": 83197,
+      "descricao": "Homenagem aos 40 anos da Associação dos Profissionais dos Correios – ADCAP\r\n Homenagem aos 40 anos da Associação dos Profissionais dos Correios – ADCAP",
+      "codTipoEvento": null,
+      "dataHoraInicio": "2026-12-11T09:00",
+      "situacao": "Convocada"
+    },
+    {
+      "id": 83239,
+      "descricao": "Diploma Mulher-Cidadã Carlota Pereira de Queirós",
+      "codTipoEvento": null,
+      "dataHoraInicio": "2026-12-16T11:00",
+      "situacao": "Agendada"
+    },
+    {
+      "id": 83241,
+      "descricao": "Medalha Prefeitos pela Alfabetização das Crianças",
+      "codTipoEvento": null,
+      "dataHoraInicio": "2026-12-15T10:00",
+      "situacao": "Agendada"
+    },
+    {
+      "id": 85471,
+      "descricao": "Homenagem aos 48 anos de fundação da Comunidade Canção Nova e aos 25 anos da Casa de Missão da Canção Nova em Brasília\r\n Homenagem aos 48 anos de fundação da Comunidade Canção Nova e aos 25 anos da Casa de Missão da Canção Nova em Brasília",
+      "codTipoEvento": null,
+      "dataHoraInicio": "2026-12-14T11:00",
+      "situacao": "Agendada"
+    },
+    {
+      "id": 85719,
+      "descricao": "Homenagem aos 30 anos do SIMPLES e aos 20 anos do SIMPLES NACIONAL\r\n Homenagem aos  30 anos do SIMPLES e aos 20 anos do SIMPLES NACIONAL",
+      "codTipoEvento": null,
+      "dataHoraInicio": "2026-12-14T09:00",
+      "situacao": "Agendada"
+    },
+    {
+      "id": 85725,
+      "descricao": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "codTipoEvento": null,
+      "dataHoraInicio": "2026-12-11T10:00",
+      "situacao": "Convocada"
+    }
+  ],
+  "resumo": {
+    "total": 39,
+    "ok_200": 12,
+    "falhas_400": 27
+  },
+  "chamadas": [
+    {
+      "nome": "controle_detalhe_pec26",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":{\"id\":2664325,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325\",\"siglaTipo\":\"PEC\",\"codTipo\":136,\"numero\":26,\"ano\":2026,\"ementa\":\"Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.\",\"dataApresentacao\":\"2026-12-10T15:08\",\"uriOrgaoNumerado"
+    },
+    {
+      "nome": "buscar_id_pl6155",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&numero=6155&ano=2026",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[{\"id\":2662639,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639\",\"siglaTipo\":\"PL\",\"codTipo\":139,\"numero\":6155,\"ano\":2026,\"ementa\":\"Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.\",\"dataApresentacao\":\"2026-12-07T21:55\"}],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&numero=6155&ano=2026\"},{\"rel\":\"first\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&numero=6155&an"
+    },
+    {
+      "nome": "tramitacoes_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "tramitacoes_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[{\"dataHora\":\"2026-12-10T00:00\",\"sequencia\":2,\"siglaOrgao\":\"MESA\",\"uriOrgao\":\"https://dadosabertos.camara.leg.br/api/v2/orgaos/4\",\"uriUltimoRelator\":null,\"regime\":\".\",\"descricaoTramitacao\":\"Recebimento\",\"codTipoTramitacao\":\"500\",\"descricaoSituacao\":\"Aguardando Encaminhamento\",\"codSituacao\":910,\"despacho\":\"Recebido o Ofício nº 1837/2026 do Senado Federal, que submete à apreciação da Câmara dos Deputados, a Proposta de Emenda à Constituição n° 26, de 2026, constante do autógrafo junto, que \\\"Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de beneficios, a criação pela União de Fundo de Investimentos Estruturantes, a ins"
+    },
+    {
+      "nome": "tramitacoes_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "tramitacoes_ordem_desc",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes?ordem=DESC&itens=10&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens, ordem\",\"code\":5}"
+    },
+    {
+      "nome": "tramitacoes_antiga_dataHora",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes?ordem=DESC&ordenarPor=dataHora&itens=10&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens, ordenarPor, ordem\",\"code\":5}"
+    },
+    {
+      "nome": "tramitacoes_ordenar_sequencia",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes?ordem=DESC&ordenarPor=sequencia&itens=10&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens, ordenarPor, ordem\",\"code\":5}"
+    },
+    {
+      "nome": "tramitacoes_antiga_sem_accept",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/tramitacoes?ordem=DESC&ordenarPor=dataHora&itens=10&pagina=1",
+      "headers": "nenhum",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens, ordenarPor, ordem\",\"code\":5}"
+    },
+    {
+      "nome": "relacionadas_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/relacionadas?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "relacionadas_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/relacionadas",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[{\"id\":2664586,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664586\",\"siglaTipo\":\"REQ\",\"codTipo\":\"323\",\"numero\":\"4663\",\"ano\":\"2026\",\"ementa\":\"Requer dispensa de interstício entre o primeiro e o segundo turnos de deliberação da Proposta de Emenda à Constituição nº 26, de 2026.\",\"dataApresentacao\":\"2026-12-10T17:51\"},{\"id\":2664343,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664343\",\"siglaTipo\":\"DOC\",\"codTipo\":\"1028\",\"numero\":\"2151\",\"ano\":\"2026\",\"ementa\":\"Encaminha, a fim de ser submetida à apreciação da Câmara dos Deputados, a Proposta de Emenda à Constituição nº 26, de 2026, em substituição ao autógrafo anteriormente enviado.\",\"dataApresentacao\":\"2026-12-10T16:13\"}],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/relacionadas\"}]}"
+    },
+    {
+      "nome": "relacionadas_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/relacionadas?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "votacoes_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes?itens=20&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "votacoes_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes\"}]}"
+    },
+    {
+      "nome": "votacoes_antiga_dataHora",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes?ordem=DESC&ordenarPor=dataHora&itens=5&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "votacoes_dataHoraRegistro",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes?ordem=DESC&ordenarPor=dataHoraRegistro&itens=5&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "votacoes_ordem_desc",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes?ordem=DESC&itens=5&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pl6155_tramitacoes_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639/tramitacoes?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pl6155_tramitacoes_antiga",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639/tramitacoes?ordem=DESC&ordenarPor=dataHora&itens=10&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens, ordenarPor, ordem\",\"code\":5}"
+    },
+    {
+      "nome": "pl6155_relacionadas_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639/relacionadas?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "eventos_atuais",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos?dataInicio=2026-12-11&dataFim=2026-12-18&ordem=ASC&ordenarPor=dataHoraInicio&itens=100&pagina=1",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[{\"id\":83197,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/83197\",\"dataHoraInicio\":\"2026-12-11T09:00\",\"dataHoraFim\":null,\"situacao\":\"Convocada\",\"descricaoTipo\":\"Sessão Não Deliberativa Solene\",\"descricao\":\"Homenagem aos 40 anos da Associação dos Profissionais dos Correios – ADCAP\\r\\n Homenagem aos 40 anos da Associação dos Profissionais dos Correios – ADCAP\",\"localExterno\":null,\"orgaos\":[{\"id\":180,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/orgaos/180\",\"sigla\":\"PLEN\",\"nome\":\"Plenário\",\"apelido\":\"Plenário\",\"codTipoOrgao\":26,\"tipoOrgao\":\"Plenário Virtual\",\"nomePublicacao\":\"Plenário\",\"nomeResumido\":\"Plenário\"}],\"localCamara\":{\"nome\":\"Plenário da Câmara dos Deputados\",\"predio\":null,\"sala\":null,\"andar\":null},\"urlRegistro\":null},{\"id\":83239,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/83239\",\"dataHoraInicio\":\"2026-12-16T11:00\",\"dataHoraFim\":null,\"situacao\":\"Agendada\",\"descricaoTipo\":\"Sessão Não Deliberativa Solene\",\"descricao\":\"Diploma Mulher-Cidadã Carlo"
+    },
+    {
+      "nome": "pauta_83197_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83197/pauta?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_83197_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83197/pauta",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/83197/pauta\"}]}"
+    },
+    {
+      "nome": "pauta_83197_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83197/pauta?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_83239_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83239/pauta?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_83239_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83239/pauta",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/83239/pauta\"}]}"
+    },
+    {
+      "nome": "pauta_83239_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83239/pauta?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_83241_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83241/pauta?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_83241_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83241/pauta",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/83241/pauta\"}]}"
+    },
+    {
+      "nome": "pauta_83241_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/83241/pauta?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_85471_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85471/pauta?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_85471_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85471/pauta",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/85471/pauta\"}]}"
+    },
+    {
+      "nome": "pauta_85471_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85471/pauta?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_85719_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85719/pauta?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_85719_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85719/pauta",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[],\"links\":[{\"rel\":\"self\",\"href\":\"https://dadosabertos.camara.leg.br/api/v2/eventos/85719/pauta\"}]}"
+    },
+    {
+      "nome": "pauta_85719_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85719/pauta?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_85725_motor",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85725/pauta?itens=100&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    },
+    {
+      "nome": "pauta_85725_sem_params",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85725/pauta",
+      "headers": "motor",
+      "status": 200,
+      "mensagem_erro": null,
+      "corpo": "{\"dados\":[{\"ordem\":1,\"topico\":\"Requerimentos de Urgência Art. 155\",\"regime\":\"Matéria Sobre a Mesa\",\"codRegime\":99,\"titulo\":\"REQ 4538/2026\",\"proposicao_\":{\"id\":2660033,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2660033\",\"siglaTipo\":\"REQ\",\"codTipo\":392,\"numero\":4538,\"ano\":2026,\"ementa\":\"Requer urgência para o PL nº 5294 de 2025\",\"dataApresentacao\":\"2026-11-25T18:10\"},\"relator\":null,\"textoParecer\":null,\"proposicaoRelacionada_\":{\"id\":2573623,\"uri\":\"https://dadosabertos.camara.leg.br/api/v2/proposicoes/2573623\",\"siglaTipo\":\"PL\",\"codTipo\":\"139\",\"numero\":\"5294\",\"ano\":\"2025\",\"ementa\":\"Institui a Política Nacional de Tecnologia e Inovação Social, define suas diretrizes e objetivos, estabelece atribuições para instituições de ciência e tecnologia, cria o Comitê Técnico de Avaliação de Conformidade, disciplina mecanismos de compras públicas e o regime de propriedade intelectual, e dá outras providências.\",\"dataApresentacao\":null},\"uriVotacao\":null,\"situacaoItem\":null},{\"ordem\":2"
+    },
+    {
+      "nome": "pauta_85725_itens15",
+      "url": "https://dadosabertos.camara.leg.br/api/v2/eventos/85725/pauta?itens=15&pagina=1",
+      "headers": "motor",
+      "status": 400,
+      "mensagem_erro": "Parâmetro(s) inválido(s).",
+      "corpo": "{\"status\":400,\"title\":\"Requisição inválida\",\"detail\":\"Parâmetro(s) inválido(s).\",\"instance\":\"pagina, itens\",\"code\":5}"
+    }
+  ]
+}
