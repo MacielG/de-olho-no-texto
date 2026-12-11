@@ -1,0 +1,190 @@
+name: Publicar no Facebook (teste)
+
+# Teste da postagem direta na Página De Olho no Texto via Graph API.
+# O robô publica sozinho, sem depender da Muse: resolve o ID correto da
+# Página via GET /me com o token, publica a mensagem de teste, verifica
+# que o post existe e APAGA o post em seguida — nada de teste fica no ar.
+# O resultado é salvo em resultados/publicacao-teste.json e commitado de
+# volta. Nenhum dado pessoal, credencial ou token neste arquivo: o token
+# da Página vive apenas no segredo FACEBOOK_PAGE_TOKEN do repositório.
+#
+# Pré-requisito: segredo FACEBOOK_PAGE_TOKEN (token de acesso da Página,
+# com permissão pages_manage_posts) criado em Settings → Secrets and
+# variables → Actions. Sem ele, o workflow falha com erro claro e não
+# publica nada.
+#
+# Leitura dos HTTP status:
+#   200  = chamada válida
+#   4xx  = token inválido/expirado ou sem permissão (verificar o segredo)
+#   000  = sem resposta (rede bloqueada ou graph.facebook.com fora do ar)
+#
+# Disparo apenas manual (workflow_dispatch). O commit do resultado só
+# toca resultados/, por isso não re-dispara nada.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mensagem:
+        description: 'Mensagem de teste a publicar (será apagada em seguida)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publicar-teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publicar, verificar e apagar post de teste
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          MENSAGEM_TESTE: ${{ inputs.mensagem }}
+        run: |
+          mkdir -p resultados
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.parse, urllib.error
+          from datetime import datetime, timezone
+
+          GRAPH = "https://graph.facebook.com/v21.0"
+          token = os.environ.get("FACEBOOK_PAGE_TOKEN") or ""
+          mensagem = os.environ.get("MENSAGEM_TESTE") or ""
+          if not mensagem.strip():
+              mensagem = ("🧪 TESTE — De Olho no Texto: post de teste do robô de "
+                          "publicação. Será apagado em seguida e não é um alerta real.")
+
+          res = {
+              "quando": datetime.now(timezone.utc).isoformat(),
+              "page_id_resolvido": None,
+              "page_name": None,
+              "post_id": None,
+              "permalink_url": None,
+              "verificado": False,
+              "apagado": False,
+              "http": {},
+              "erro": None,
+          }
+
+          def call(method, url, data=None):
+              headers = {"Authorization": "Bearer " + token}
+              if data is not None:
+                  headers["Content-Type"] = "application/x-www-form-urlencoded"
+              req = urllib.request.Request(url, data=data, method=method, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", "replace")
+              except Exception as e:
+                  return 0, str(e)
+
+          def salvar():
+              os.makedirs("resultados", exist_ok=True)
+              with open("resultados/publicacao-teste.json", "w", encoding="utf-8") as f:
+                  json.dump(res, f, ensure_ascii=False, indent=2)
+              print(json.dumps(res, ensure_ascii=False, indent=2))
+
+          ok = True
+
+          if not token:
+              res["erro"] = "segredo FACEBOOK_PAGE_TOKEN ausente ou vazio"
+              print("ERRO:", res["erro"])
+              salvar()
+              raise SystemExit(1)
+
+          # 1. Resolver o ID correto da Página via GET /me (não adivinhar).
+          print("== GET /me ==")
+          status, body = call("GET", GRAPH + "/me?fields=id,name")
+          res["http"]["me"] = status
+          print("HTTP /me:", status)
+          try:
+              me = json.loads(body)
+          except Exception:
+              me = {}
+          if status != 200 or not me.get("id"):
+              res["erro"] = "GET /me falhou: " + body[:300]
+              print("ERRO:", res["erro"])
+              salvar()
+              raise SystemExit(1)
+          page_id = me["id"]
+          res["page_id_resolvido"] = page_id
+          res["page_name"] = me.get("name")
+          print("Página resolvida:", page_id, "-", me.get("name"))
+
+          # 2. Publicar a mensagem de teste via POST /{page-id}/feed.
+          print("== POST /{page-id}/feed ==")
+          data = urllib.parse.urlencode({"message": mensagem}).encode("utf-8")
+          status, body = call("POST", GRAPH + "/" + page_id + "/feed", data=data)
+          res["http"]["publicar"] = status
+          print("HTTP publicar:", status)
+          try:
+              pub = json.loads(body)
+          except Exception:
+              pub = {}
+          post_id = pub.get("id")
+          if status != 200 or not post_id:
+              res["erro"] = "POST /feed falhou: " + body[:300]
+              print("ERRO:", res["erro"])
+              salvar()
+              raise SystemExit(1)
+          res["post_id"] = post_id
+          print("Post publicado:", post_id)
+
+          # 3. Verificar a publicação com um GET no post retornado.
+          print("== GET /{post-id} ==")
+          url = (GRAPH + "/" + urllib.parse.quote(post_id, safe="")
+                 + "?fields=id,message,created_time,permalink_url")
+          status, body = call("GET", url)
+          res["http"]["verificar"] = status
+          print("HTTP verificar:", status)
+          try:
+              ver = json.loads(body)
+          except Exception:
+              ver = {}
+          if status == 200 and ver.get("message") == mensagem:
+              res["verificado"] = True
+              res["permalink_url"] = ver.get("permalink_url")
+              print("Post verificado no ar:", ver.get("permalink_url"))
+          else:
+              res["erro"] = "GET no post falhou ou texto divergente: " + body[:300]
+              print("ERRO:", res["erro"])
+              ok = False
+
+          # 4. Apagar o post de teste (DELETE /{post-id}).
+          print("== DELETE /{post-id} ==")
+          url = GRAPH + "/" + urllib.parse.quote(post_id, safe="")
+          status, body = call("DELETE", url)
+          res["http"]["apagar"] = status
+          print("HTTP apagar:", status)
+          try:
+              dele = json.loads(body)
+          except Exception:
+              dele = {}
+          if status == 200 and dele.get("success") is True:
+              res["apagado"] = True
+              print("Post de teste apagado.")
+          else:
+              res["apagado"] = False
+              if not res["erro"]:
+                  res["erro"] = "DELETE falhou: " + body[:300]
+              print("ATENÇÃO: o post de teste NÃO foi apagado — apagar manualmente:", post_id)
+              ok = False
+
+          salvar()
+          if not (res["verificado"] and res["apagado"]):
+              ok = False
+          raise SystemExit(0 if ok else 1)
+          EOF
+
+      - name: Commitar resultado no repositório
+        if: always()
+        run: |
+          git config user.name "de-olho-no-texto-bot"
+          git config user.email "de-olho-no-texto-bot@users.noreply.github.com"
+          git add resultados/publicacao-teste.json
+          git diff --cached --quiet || git commit -m "Resultado do teste de publicacao no Facebook [skip ci]"
+          git push
