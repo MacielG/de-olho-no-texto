@@ -9,6 +9,7 @@ Cenários cobertos:
   (b) nova tramitação -> alerta gerado
   (c) substitutivo em /relacionadas -> detectado
   (d) evento na pauta -> calendário atualizado
+  (d2) proposição na pauta via proposicaoRelacionada_ (requerimento)
   (e) sem link oficial -> rascunho, sem postar
   (f) dry_run=true -> o POST do Facebook nunca é chamado
   (g) fonte com 400 -> dados incompletos, sem baseline oco
@@ -18,7 +19,8 @@ Cenários cobertos:
   (k) URLs dos sub-endpoints sem nenhum parâmetro (sonda 11/12/2026)
   (l) paginação por links: item mais recente na 2ª página (tramit.)
   (m) paginação por links: voto mais recente na 2ª página (votação)
-Extras: votação com placar, referência fantasma, bandeiras, link oficial.
+Extras: votação com placar, referência fantasma, bandeiras, link oficial,
+rodapé honesto (sem "assistida por IA" no v0 determinístico).
 """
 
 import json
@@ -261,12 +263,18 @@ class TestMotor(unittest.TestCase):
             self.assertIn("documento novo", rasc["texto"])
 
     def test_d_evento_na_pauta_atualiza_calendario(self):
-        """(d) Proposição na pauta do Plenário -> calendário + alerta."""
+        """(d) Proposição na pauta do Plenário -> calendário + alerta.
+
+        A pauta real da Câmara usa "proposicao_" (com sublinhado) —
+        a chave "proposicao" não existe na resposta (sonda 11/12/2026,
+        pauta do evento 85725)."""
         with tempfile.TemporaryDirectory() as tmp:
             evento = {"id": 555, "dataHoraInicio": "2026-12-11T14:00",
                       "descricao": "Sessão Deliberativa Extraordinária",
                       "orgaos": [{"sigla": "PLEN"}]}
-            pauta = [{"ordem": 1, "proposicao": {"id": 2664325}}]
+            pauta = [{"ordem": 1,
+                      "proposicao_": {"id": 2664325, "siglaTipo": "PEC",
+                                      "numero": 26, "ano": 2026}}]
             resumo, _, rasc, cal, _ = rodar(montar_rotas(
                 tram_pec=_tramitacoes(
                     ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
@@ -275,10 +283,60 @@ class TestMotor(unittest.TestCase):
             self.assertEqual(len(cal["com_data"]), 1)
             self.assertEqual(cal["com_data"][0]["apelido"], "PEC 26/2026")
             self.assertEqual(cal["com_data"][0]["data"], "2026-12-11")
+            self.assertEqual(cal["com_data"][0]["via"], "pauta")
             self.assertEqual(len(cal["sem_data"]), 1)  # só o PL 6155
             self.assertTrue(rasc["ha_alerta"])
             self.assertEqual(rasc["tipo"], "pauta")
             self.assertIn("pauta", rasc["texto"].lower())
+
+    def test_d2_evento_na_pauta_via_requerimento(self):
+        """(d2) A proposição aparece na pauta só como
+        proposicaoRelacionada_ (ex.: REQ 4663/2026 de dispensa de
+        interstício, cuja relacionada é a PEC 26) -> o calendário
+        também a lista, com via='requerimento', e o alerta diz que é
+        um requerimento sobre a proposição, não a proposição em si."""
+        with tempfile.TemporaryDirectory() as tmp:
+            evento = {"id": 85725, "dataHoraInicio": "2026-12-11T10:00",
+                      "descricao": "Sessão Deliberativa Extraordinária",
+                      "orgaos": [{"sigla": "PLEN"}]}
+            pauta = [{"ordem": 1, "titulo": "REQ 4663/2026",
+                      "proposicao_": {"id": 999001, "siglaTipo": "REQ",
+                                      "numero": 4663, "ano": 2026},
+                      "proposicaoRelacionada_": {
+                          "id": 2664325, "siglaTipo": "PEC",
+                          "numero": 26, "ano": 2026}}]
+            resumo, _, rasc, cal, _ = rodar(montar_rotas(
+                tram_pec=_tramitacoes(
+                    ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
+                rel_pec=_relacionadas(),
+                eventos=[evento], pauta=pauta), tmp)
+            self.assertEqual(len(cal["com_data"]), 1)
+            self.assertEqual(cal["com_data"][0]["apelido"], "PEC 26/2026")
+            self.assertEqual(cal["com_data"][0]["data"], "2026-12-11")
+            self.assertEqual(cal["com_data"][0]["via"], "requerimento")
+            self.assertTrue(rasc["ha_alerta"])
+            self.assertEqual(rasc["tipo"], "pauta")
+            self.assertIn("requerimento", rasc["texto"].lower())
+
+    def test_rodape_honesto_sem_ia(self):
+        """O rodapé do alerta descreve o processo real: o motor v0 é
+        determinístico, sem IA — não pode dizer 'assistida por IA'."""
+        with tempfile.TemporaryDirectory() as tmp:
+            base = _tramitacoes(
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+            rodar(montar_rotas(tram_pec=base, rel_pec=_relacionadas()), tmp)
+            novo = _tramitacoes(
+                ("2026-12-11T21:40", "Aprovada em 2º turno.", "PLEN"),
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+            _, _, rasc, _, _ = rodar(
+                montar_rotas(tram_pec=novo, rel_pec=_relacionadas()), tmp)
+            self.assertTrue(rasc["ha_alerta"])
+            self.assertIn("Leitura automática dos textos oficiais",
+                          rasc["texto"])
+            self.assertNotIn("assistida por IA", rasc["texto"])
+            self.assertNotIn("inteligência artificial",
+                             rasc["texto"].lower())
+            self.assertLessEqual(len(rasc["texto"]), 900)
 
     def test_e_sem_link_oficial_rascunho_sem_postar(self):
         """(e) Sem urlInteiroTeor e sem uri -> rascunho, publicaria=false."""

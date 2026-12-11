@@ -127,12 +127,12 @@ REFERENCIAS_FANTASMA = [
      "não existe — só passa a existir se a PEC 26 for aprovada"),
 ]
 
-RODAPE = ("Leitura informativa assistida por IA e revisada; não substitui "
+RODAPE = ("Leitura automática dos textos oficiais; não substitui "
           "orientação jurídica.")
-# Nota sobre o rodapé: o template aprovado traz "assistida por IA e
-# revisada". Em v0 o alerta é determinístico (sem IA) e a revisão é a do
-# próprio Guilherme antes de ligar a postagem real (dry_run=false). Quando
-# a camada 4 (IA) existir, o rodapé passa a descrever o processo real.
+# Nota sobre o rodapé: o template aprovado trazia "assistida por IA e
+# revisada", mas o motor v0 é determinístico (sem IA) — o rodapé descreve
+# o processo real. Quando a camada 4 (IA) existir, o rodapé passa a
+# descrever o processo real daquele momento.
 
 DOMINIOS_OFICIAIS = (
     "camara.leg.br",
@@ -941,30 +941,61 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
                          f"(HTTP {st_pauta})")
             continue
         for item in pauta:
-            prop_item = item.get("proposicao") or {}
-            pid = prop_item.get("id") or item.get("idProposicao")
-            if pid is None:
+            # A pauta da Câmara usa "proposicao_" e
+            # "proposicaoRelacionada_" (com sublinhado) — a chave
+            # "proposicao" não existe na resposta real (sonda de
+            # 11/12/2026, corpo da pauta do evento 85725). Uma proposição
+            # pode estar na pauta diretamente ou via um requerimento
+            # sobre ela (ex.: REQ de dispensa de interstício cuja
+            # relacionada_ é a PEC) — as duas contam.
+            ids_item = set()
+            for chave in ("proposicao_", "proposicaoRelacionada_",
+                          "proposicao"):
+                sub = item.get(chave)
+                if isinstance(sub, dict) and sub.get("id") is not None:
+                    try:
+                        ids_item.add(int(sub["id"]))
+                    except (TypeError, ValueError):
+                        pass
+            if item.get("idProposicao") is not None:
+                try:
+                    ids_item.add(int(item["idProposicao"]))
+                except (TypeError, ValueError):
+                    pass
+            if not ids_item:
                 continue
             for prop in PROPOSICOES:
                 cid = (prop.get("camara_id")
                        or estado["proposicoes"].get(prop["apelido"], {})
                        .get("camara_id"))
-                if cid and int(pid) == int(cid):
-                    entrada = {
-                        "apelido": prop["apelido"],
-                        "evento_id": ev.get("id"),
-                        "data": (ev.get("dataHoraInicio") or "")[:10],
-                        "evento": ev.get("descricao") or "Plenário",
-                        "ordem": item.get("ordem"),
-                    }
-                    calendario_com_data.append(entrada)
-                    chave = f"{ev.get('id')}:{pid}"
-                    conhecidas = {p.get("chave")
-                                  for p in estado.get("pauta_conhecida", [])}
-                    if chave not in conhecidas:
-                        pauta_nova.append(entrada)
-                        estado.setdefault("pauta_conhecida", []).append(
-                            {**entrada, "chave": chave})
+                if not cid or int(cid) not in ids_item:
+                    continue
+                # Direta (proposicao_ ou proposicao) tem precedência
+                # sobre via requerimento (só a relacionada_ casa).
+                via_direta = False
+                for chave in ("proposicao_", "proposicao"):
+                    sub = item.get(chave)
+                    if (isinstance(sub, dict)
+                            and sub.get("id") is not None
+                            and int(sub["id"]) == int(cid)):
+                        via_direta = True
+                via = "pauta" if via_direta else "requerimento"
+                entrada = {
+                    "apelido": prop["apelido"],
+                    "evento_id": ev.get("id"),
+                    "data": (ev.get("dataHoraInicio") or "")[:10],
+                    "evento": ev.get("descricao") or "Plenário",
+                    "ordem": item.get("ordem"),
+                    "via": via,
+                }
+                calendario_com_data.append(entrada)
+                chave = f"{ev.get('id')}:{cid}"
+                conhecidas = {p.get("chave")
+                              for p in estado.get("pauta_conhecida", [])}
+                if chave not in conhecidas:
+                    pauta_nova.append(entrada)
+                    estado.setdefault("pauta_conhecida", []).append(
+                        {**entrada, "chave": chave})
     if st_ev != 200:
         erros.append(f"Eventos da Câmara falharam (HTTP {st_ev})")
 
@@ -975,8 +1006,16 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         link = (estado["proposicoes"].get(apelido, {})
                 .get("url_inteiro_teor")
                 or estado["proposicoes"].get(apelido, {}).get("uri_api"))
-        fato = (f"{apelido} entrou na pauta do Plenário da Câmara para "
-                f"{formatar_data(entrada['data']) or 'data a confirmar'}.")
+        if entrada.get("via") == "requerimento":
+            # Não é a proposição em si na pauta, e sim um requerimento
+            # sobre ela (ex.: dispensa de interstício) — o fato precisa
+            # dizer isso, sem afirmar que a PEC em si entrou na pauta.
+            fato = (f"Um requerimento sobre {apelido} entrou na pauta do "
+                    f"Plenário da Câmara para "
+                    f"{formatar_data(entrada['data']) or 'data a confirmar'}.")
+        else:
+            fato = (f"{apelido} entrou na pauta do Plenário da Câmara para "
+                    f"{formatar_data(entrada['data']) or 'data a confirmar'}.")
         acao = (f"A votação está marcada para "
                 f"{formatar_data(entrada['data'])}. "
                 "Acompanhe o resultado aqui na página.")
