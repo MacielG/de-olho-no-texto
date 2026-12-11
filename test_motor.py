@@ -15,6 +15,9 @@ Cenários cobertos:
   (h) pauta com 400 -> "sem pauta", não erro
   (i) sem dados de comparação -> sem alerta e estado preservado
   (j) tramitações em ordem crescente -> ordenação local por dataHora
+  (k) URLs dos sub-endpoints sem nenhum parâmetro (sonda 11/12/2026)
+  (l) paginação por links: item mais recente na 2ª página (tramit.)
+  (m) paginação por links: voto mais recente na 2ª página (votação)
 Extras: votação com placar, referência fantasma, bandeiras, link oficial.
 """
 
@@ -116,7 +119,7 @@ def montar_rotas(tram_pec, rel_pec, vot_pec=(), eventos=(), pauta=(),
         (200, "application/json", _json_bytes({"dados": [{"id": 2664325}]}))))
     rotas.append((
         "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PL&numero=6155&ano=2026",
-        (200, "application/json", _json_bytes({"dados": [{"id": 9999999}]}))))
+        (200, "application/json", _json_bytes({"dados": [{"id": 2662639}]}))))
     rotas.append((
         "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325",
         (200, "application/json", _json_bytes(
@@ -131,17 +134,17 @@ def montar_rotas(tram_pec, rel_pec, vot_pec=(), eventos=(), pauta=(),
         "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325/votacoes",
         (200, "application/json", _json_bytes({"dados": list(vot_pec)}))))
     rotas.append((
-        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/9999999",
+        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
         (200, "application/json", _json_bytes(
-            detalhe_pl or _detalhe(9999999, "Cria a Cide-Digital.", link=LINK_PL)))))
+            detalhe_pl or _detalhe(2662639, "Cria a Cide-Digital.", link=LINK_PL)))))
     rotas.append((
-        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/9999999/tramitacoes",
+        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639/tramitacoes",
         (200, "application/json", _json_bytes(tram_pl))))
     rotas.append((
-        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/9999999/relacionadas",
+        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639/relacionadas",
         (200, "application/json", _json_bytes(rel_pl))))
     rotas.append((
-        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/9999999/votacoes",
+        "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639/votacoes",
         (200, "application/json", _json_bytes({"dados": []}))))
     rotas.append((
         "https://legis.senado.leg.br/dadosabertos/processo.json?sigla=PEC&numero=26&ano=2026",
@@ -486,6 +489,109 @@ class TestMotor(unittest.TestCase):
                 montar_rotas(tram_pec=asc2, rel_pec=_relacionadas()), tmp)
             self.assertTrue(resumo2["mudanca_detectada"])
             self.assertIn("Remetida ao Senado", rasc2["texto"])
+
+    def test_k_urls_sem_parametros_nos_subendpoints(self):
+        """(k) Sonda de 11/12/2026: os sub-endpoints rejeitam qualquer
+        parâmetro — as URLs montadas pelo motor não podem ter '?'."""
+        with tempfile.TemporaryDirectory() as tmp:
+            rotas = montar_rotas(
+                tram_pec=_tramitacoes(
+                    ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
+                rel_pec=_relacionadas())
+            _, _, _, _, client = rodar(rotas, tmp)
+            alvos = ("/tramitacoes", "/relacionadas", "/votacoes", "/pauta")
+            for url in client.chamadas:
+                for alvo in alvos:
+                    if alvo in url:
+                        self.assertNotIn(
+                            "?", url,
+                            f"URL com parâmetro proibido: {url}")
+            # Os únicos com parâmetro permitido: /eventos, a busca
+            # /proposicoes e o /processo do Senado (sonda de 11/12/2026).
+            permitidos = ("/eventos?", "/proposicoes?", "/processo.json?")
+            for url in client.chamadas:
+                if "?" not in url:
+                    continue
+                self.assertTrue(
+                    any(p in url for p in permitidos),
+                    f"parâmetro fora dos endpoints permitidos: {url}")
+
+    def test_l_paginacao_links_tramitacoes(self):
+        """(l) Paginação por links: a tramitação mais recente está na
+        segunda página e o motor a encontra (não perde o item novo)."""
+        proxima = ("https://dadosabertos.camara.leg.br/api/v2/proposicoes/"
+                   "2664325/tramitacoes?pagina=2")
+        pag1 = {"dados": [
+            {"dataHora": "2026-12-10T23:00",
+             "descricaoTramitacao": "Aprovada em 1º turno.",
+             "siglaOrgao": "PLEN"}],
+            "links": [{"rel": "next", "href": proxima}]}
+        pag2_vazia = {"dados": [], "links": [
+            {"rel": "self", "href": proxima}]}
+        pag2_nova = {"dados": [
+            {"dataHora": "2026-12-11T21:40",
+             "descricaoTramitacao": "Aprovada em 2º turno.",
+             "siglaOrgao": "PLEN"}],
+            "links": [{"rel": "self", "href": proxima}]}
+
+        def rotas(pag2):
+            base = montar_rotas(tram_pec=pag1, rel_pec=_relacionadas())
+            base.append((proxima, (200, "application/json",
+                                   _json_bytes(pag2))))
+            return base
+
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo1, estado1, _, _, client1 = rodar(rotas(pag2_vazia), tmp)
+            self.assertTrue(resumo1["baseline"])
+            pag = resumo1["proposicoes"]["PEC 26/2026"]["paginacao"]
+            self.assertEqual(pag["tramitacoes"]["paginas"], 2)
+            self.assertTrue(pag["tramitacoes"]["links"])
+            self.assertIn(proxima, client1.chamadas)
+            # Corrida 2: o item novo aparece na página 2.
+            resumo2, _, rasc2, _, _ = rodar(rotas(pag2_nova), tmp)
+            self.assertTrue(resumo2["mudanca_detectada"])
+            self.assertTrue(rasc2["ha_alerta"])
+            self.assertIn("2º turno", rasc2["texto"])
+
+    def test_m_paginacao_links_votacoes(self):
+        """(m) Paginação por links também vale para votações: o voto mais
+        recente está na segunda página e vira alerta de votação."""
+        url_vot = ("https://dadosabertos.camara.leg.br/api/v2/proposicoes/"
+                   "2664325/votacoes")
+        proxima = url_vot + "?pagina=2"
+        pag1 = {"dados": [], "links": [{"rel": "next", "href": proxima}]}
+        voto = {"dataHora": "2026-12-11T21:40", "aprovada": True,
+                "votosSim": 356, "votosNao": 116, "votosAbstencao": 3}
+        pag2_vazia = {"dados": [], "links": [{"rel": "self", "href": proxima}]}
+        pag2_voto = {"dados": [voto],
+                     "links": [{"rel": "self", "href": proxima}]}
+
+        def rotas(pag2):
+            base = montar_rotas(
+                tram_pec=_tramitacoes(
+                    ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
+                rel_pec=_relacionadas(), vot_pec=[])
+            # A rota de votações do montar_rotas não traz links: troca
+            # pela página 1 com rel=next (a rota exata vence o prefixo).
+            base = [r for r in base if r[0] != url_vot]
+            base.append((url_vot, (200, "application/json",
+                                   _json_bytes(pag1))))
+            base.append((proxima, (200, "application/json",
+                                   _json_bytes(pag2))))
+            return base
+
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo1, _, _, _, client1 = rodar(rotas(pag2_vazia), tmp)
+            self.assertTrue(resumo1["baseline"])
+            pag = resumo1["proposicoes"]["PEC 26/2026"]["paginacao"]
+            self.assertEqual(pag["votacoes"]["paginas"], 2)
+            self.assertTrue(pag["votacoes"]["links"])
+            self.assertIn(proxima, client1.chamadas)
+            # Corrida 2: o voto aparece na página 2.
+            resumo2, _, rasc2, _, _ = rodar(rotas(pag2_voto), tmp)
+            self.assertTrue(resumo2["mudanca_detectada"])
+            self.assertEqual(rasc2["tipo"], "votacao")
+            self.assertIn("356 a 116", rasc2["texto"])
 
     def test_referencia_fantasma_e_bandeiras(self):
         """O detector marca art. 149, § 5º e as palavras de risco."""

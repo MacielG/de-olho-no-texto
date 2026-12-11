@@ -25,15 +25,20 @@ O QUE ESTE SCRIPT NÃO FAZ:
   extraído com stdlib (camada 2 com PyMuPDF fica para depois).
 - Não acompanha comissões em v0: a pauta vigiada é só a do Plenário
   (órgão PLEN). Comissões (CCJ, CAE, CFT) ficam para a próxima versão.
-- Lição da primeira corrida real (11/12/2026 06:38 BRT): /tramitacoes,
-  /relacionadas, /votacoes e /eventos/{id}/pauta retornaram HTTP 400
-  enquanto /detalhe e /eventos davam 200. A API devolve 400 para
-  parâmetros que não reconhece (ex.: ordenarPor inválido) — por isso
-  este script não envia ordenarPor e ordena localmente por dataHora.
+- Lição da sonda (11/12/2026, 39 chamadas, 12×200 e 27×400): os
+  sub-endpoints /tramitacoes, /relacionadas, /votacoes e
+  /eventos/{id}/pauta rejeitam QUALQUER parâmetro de consulta
+  ("Parâmetro(s) inválido(s).", HTTP 400) — só a URL nua funciona.
+  Por isso este script não envia parâmetro nenhum nessas chamadas e
+  ordena localmente por dataHora. Sem parâmetros, a API devolve a
+  primeira página (~15 itens) com `links` para as próximas: o motor
+  segue os links rel=next (até 10 páginas) para não perder a
+  tramitação/votação mais recente. Se os `links` não existirem ou o
+  formato diferir, o motor segue com a primeira página e registra
+  isso — nunca quebra a corrida. Só /eventos e a busca /proposicoes
+  aceitam parâmetros (a sonda provou: 200).
   E uma fonte que falha nunca vira lista vazia silenciosa: a corrida
   marca os dados como incompletos e preserva o estado anterior.
-  A sonda (sonda-api.py, workflow sonda-api.yml) chama as URLs exatas
-  e imprime o corpo do erro da API para o ajuste fino.
 
 Uso:
     python3 motor.py [--resultados DIR] [--dry-run true|false]
@@ -67,9 +72,14 @@ CAMARA_API = "https://dadosabertos.camara.leg.br/api/v2"
 SENADO_API = "https://legis.senado.leg.br/dadosabertos"
 USER_AGENT = "de-olho-no-texto/0.1 (+https://github.com/MacielG/de-olho-no-texto)"
 
-# Proposições acompanhadas na Fase 1. O id da Câmara do PL 6155 não é
-# fixado aqui (não estava confirmado): o motor resolve na hora pela
-# busca por sigla/número/ano e grava no estado.
+# Teto de páginas seguidas via links rel=next (a API devolve ~15 itens
+# por página sem parâmetros). 10 páginas = ~150 itens por fonte.
+MAX_PAGINAS = 10
+
+# Proposições acompanhadas na Fase 1. O id da Câmara do PL 6155 é
+# 2662639, confirmado pela sonda de 11/12/2026 (busca por sigla/número/
+# ano). Se o id fixo falhar (detalhe 404), o motor resolve de novo pela
+# busca e grava o novo id no estado.
 PROPOSICOES = [
     {
         "apelido": "PEC 26/2026",
@@ -84,7 +94,7 @@ PROPOSICOES = [
         "siglaTipo": "PL",
         "numero": 6155,
         "ano": 2026,
-        "camara_id": None,
+        "camara_id": 2662639,
         "tema": "PL 6155: big tech, banco e o detalhe escondido",
     },
 ]
@@ -201,35 +211,78 @@ def camara_detalhe(client, pid):
     return status, (parse_json(corpo) or {}).get("dados") or {}
 
 
-def camara_tramitacoes(client, pid, itens=100):
-    """Tramitações. Sem ordenarPor: a API devolve 400 para ordenarPor
-    que não reconhece (corrida real de 11/12/2026) — a ordenação por
-    dataHora é feita localmente em executar()."""
-    url = (f"{CAMARA_API}/proposicoes/{pid}/tramitacoes"
-           f"?itens={itens}&pagina=1")
-    status, _ct, corpo = client.get(url)
-    return status, (parse_json(corpo) or {}).get("dados") or []
+def camara_lista_paginada(client, url, max_paginas=MAX_PAGINAS):
+    """Busca uma lista da Câmara seguindo os links rel=next.
+
+    Os sub-endpoints rejeitam qualquer parâmetro de consulta (sonda de
+    11/12/2026): só a URL nua funciona, e ela devolve a primeira página
+    (~15 itens) com `links` para as próximas. Devolve (status, dados,
+    info), onde info traz paginas, links (se a resposta trouxe `links`)
+    e truncado (se ainda havia próxima página ao bater no teto).
+    Se uma página depois da primeira falhar, o status é o da falha e os
+    dados já coletados são devolvidos — quem chama marca a fonte como
+    incompleta, em vez de afirmar "sem mudança" com lista parcial.
+    Sem `links` (ou com formato diferente), segue com a primeira página.
+    """
+    dados = []
+    info = {"paginas": 0, "links": False, "truncado": False}
+    proxima = url
+    visitadas = set()
+    status_final = 0
+    while proxima and info["paginas"] < max_paginas:
+        if proxima in visitadas:
+            break
+        visitadas.add(proxima)
+        atual = proxima
+        status, _ct, corpo = client.get(atual)
+        status_final = status
+        if status != 200:
+            return status, dados, info
+        payload = parse_json(corpo) or {}
+        dados.extend(payload.get("dados") or [])
+        info["paginas"] += 1
+        links = payload.get("links")
+        proxima = None
+        if isinstance(links, list):
+            if links:
+                info["links"] = True
+            for link in links:
+                if (isinstance(link, dict) and link.get("rel") == "next"
+                        and link.get("href")):
+                    href = link["href"]
+                    # Proteção contra loop: o próximo nunca é a página atual.
+                    if href != atual:
+                        proxima = href
+                    break
+    if proxima:
+        info["truncado"] = True
+    return status_final, dados, info
 
 
-def camara_relacionadas(client, pid, itens=100):
-    url = (f"{CAMARA_API}/proposicoes/{pid}/relacionadas"
-           f"?itens={itens}&pagina=1")
-    status, _ct, corpo = client.get(url)
-    return status, (parse_json(corpo) or {}).get("dados") or []
+def camara_tramitacoes(client, pid):
+    """Tramitações. URL nua + paginação por links (a sonda de 11/12/2026
+    provou que qualquer parâmetro dá 400). A ordenação por dataHora é
+    feita localmente em executar(). Devolve (status, dados, info)."""
+    return camara_lista_paginada(
+        client, f"{CAMARA_API}/proposicoes/{pid}/tramitacoes")
 
 
-def camara_votacoes(client, pid, itens=20):
+def camara_relacionadas(client, pid):
+    """Relacionadas (substitutivos, emendas etc.). URL nua + paginação
+    por links. Devolve (status, dados, info)."""
+    return camara_lista_paginada(
+        client, f"{CAMARA_API}/proposicoes/{pid}/relacionadas")
+
+
+def camara_votacoes(client, pid):
     """Votações da proposição. 404 = sem votos registrados (não é erro).
-    Sem ordenarPor: a API devolve 400 para ordenarPor que não reconhece
-    (corrida real de 11/12/2026) — a ordenação por dataHora é feita
-    localmente em executar(). O status é o que importa: quem chama
-    decide o que fazer com ele."""
-    url = (f"{CAMARA_API}/proposicoes/{pid}/votacoes"
-           f"?itens={itens}&pagina=1")
-    status, _ct, corpo = client.get(url)
+    URL nua + paginação por links. O status é o que importa: quem chama
+    decide o que fazer com ele. Devolve (status, dados, info)."""
+    status, dados, info = camara_lista_paginada(
+        client, f"{CAMARA_API}/proposicoes/{pid}/votacoes")
     if status != 200:
-        return status, []
-    return status, (parse_json(corpo) or {}).get("dados") or []
+        return status, [], info
+    return status, dados, info
 
 
 def camara_eventos(client, data_inicio, data_fim, itens=100):
@@ -239,10 +292,11 @@ def camara_eventos(client, data_inicio, data_fim, itens=100):
     return status, (parse_json(corpo) or {}).get("dados") or []
 
 
-def camara_pauta(client, evento_id, itens=100):
-    url = f"{CAMARA_API}/eventos/{evento_id}/pauta?itens={itens}&pagina=1"
-    status, _ct, corpo = client.get(url)
-    return status, (parse_json(corpo) or {}).get("dados") or []
+def camara_pauta(client, evento_id):
+    """Pauta do evento. URL nua + paginação por links. Devolve
+    (status, dados, info)."""
+    return camara_lista_paginada(
+        client, f"{CAMARA_API}/eventos/{evento_id}/pauta")
 
 
 # ---------------------------------------------------------------- Senado
@@ -532,6 +586,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
     estado = carregar_estado(caminho_estado)
     baseline = not estado.get("proposicoes")
     erros = []
+    truncados = []
     http_log = {}
     resumo_props = {}
     novos_alertas = []
@@ -562,22 +617,48 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         status, detalhe = camara_detalhe(client, camara_id)
         resumo["http"]["detalhe"] = status
         http_log[f"{apelido}/detalhe"] = status
+        if status == 404:
+            # O id fixo pode ter mudado: resolve de novo pela busca.
+            st_busca, item = camara_buscar_proposicao(
+                client, prop["siglaTipo"], prop["numero"], prop["ano"])
+            resumo["http"]["buscar_id_retry"] = st_busca
+            http_log[f"{apelido}/buscar_id_retry"] = st_busca
+            novo_id = item.get("id") if item else None
+            if novo_id and novo_id != camara_id:
+                camara_id = novo_id
+                status, detalhe = camara_detalhe(client, camara_id)
+                resumo["http"]["detalhe"] = status
+                http_log[f"{apelido}/detalhe"] = status
+                erros.append(f"{apelido}: id da Câmara mudou para "
+                             f"{camara_id} (busca por sigla/número/ano)")
         if status != 200 or not detalhe:
             resumo["fontes_falharam"] = ["detalhe"]
             erros.append(f"{apelido}: detalhe da Câmara falhou "
                          f"(HTTP {status})")
             continue
-        status_tram, tramitacoes = camara_tramitacoes(client, camara_id)
+        status_tram, tramitacoes, pag_tram = camara_tramitacoes(
+            client, camara_id)
         resumo["http"]["tramitacoes"] = status_tram
         http_log[f"{apelido}/tramitacoes"] = status_tram
-        status_rel, relacionadas = camara_relacionadas(client, camara_id)
+        status_rel, relacionadas, pag_rel = camara_relacionadas(
+            client, camara_id)
         resumo["http"]["relacionadas"] = status_rel
         http_log[f"{apelido}/relacionadas"] = status_rel
-        status_vot, votacoes = camara_votacoes(client, camara_id)
+        status_vot, votacoes, pag_vot = camara_votacoes(client, camara_id)
         resumo["http"]["votacoes"] = status_vot
         http_log[f"{apelido}/votacoes"] = status_vot
-        # Ordenação local por dataHora (a API não recebe ordenarPor: ela
-        # devolve 400 para valores que não reconhece — ver sonda-api.py).
+        resumo["paginacao"] = {
+            "tramitacoes": pag_tram,
+            "relacionadas": pag_rel,
+            "votacoes": pag_vot,
+        }
+        for fonte, info in resumo["paginacao"].items():
+            if info.get("truncado"):
+                truncados.append(
+                    f"{apelido}/{fonte} ({info['paginas']} págs.)")
+        # Ordenação local por dataHora (a API não aceita nenhum parâmetro
+        # nesses endpoints — sonda de 11/12/2026 — e a ordem devolvida é
+        # a da API, sem garantia).
         tramitacoes = sorted(tramitacoes,
                              key=lambda t: t.get("dataHora") or "",
                              reverse=True)
@@ -842,13 +923,17 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         if "PLEN" not in siglas:
             continue  # v0: só o Plenário (comissões ficam p/ depois)
         total_plen += 1
-        st_pauta, pauta = camara_pauta(client, ev.get("id"))
+        st_pauta, pauta, pag_pauta = camara_pauta(client, ev.get("id"))
         http_log[f"pauta/{ev.get('id')}"] = st_pauta
+        http_log[f"pauta/{ev.get('id')}/paginas"] = pag_pauta["paginas"]
+        if pag_pauta.get("truncado"):
+            truncados.append(
+                f"pauta/{ev.get('id')} ({pag_pauta['paginas']} págs.)")
         if st_pauta == 400:
-            # Evento sem pauta (ex.: sessão solene ou não deliberativa):
-            # a API responde 400 em vez de lista vazia. Não é erro — mas
-            # se TODAS as pautas falharem, o resumo sinaliza (pode ser
-            # parâmetro errado na URL; ver sonda-api.py).
+            # Evento sem pauta: a sonda de 11/12/2026 mostrou que a URL
+            # nua devolve 200 com dados=[] para evento sem pauta, então
+            # um 400 aqui é inesperado — mas não é erro fatal: se TODAS
+            # as pautas falharem, o resumo sinaliza.
             pauta_sem_pauta.append(ev.get("id"))
             continue
         if st_pauta != 200:
@@ -953,8 +1038,14 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
                  "foram preservados e a próxima corrida tenta de novo.")
     if pauta_todas_400:
         aviso = (aviso + " " if aviso else "") + (
-            "Todas as pautas retornaram 400 — pode ser evento sem pauta "
-            "ou parâmetro errado na URL da pauta (ver sonda-api.py).")
+            "Todas as pautas retornaram 400 — eventos sem pauta ou "
+            "falha na API da Câmara nesta corrida.")
+    if truncados:
+        aviso = (aviso + " " if aviso else "") + (
+            "Paginação truncada no teto de 10 páginas em: "
+            + ", ".join(truncados)
+            + " — itens além de ~150 por fonte não foram vistos "
+            "nesta corrida.")
 
     # --- Rascunho: primeiro alerta da fila ---
     fila = estado.get("fila_alertas") or []
@@ -1009,6 +1100,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         "aviso": aviso,
         "pauta_sem_pauta": pauta_sem_pauta,
         "pauta_todas_400": pauta_todas_400,
+        "paginacao_truncada": truncados,
         "mudanca_detectada": bool(novos_alertas) or bool(pauta_nova),
         "novos_alertas": novos_alertas,
         "pauta_nova": pauta_nova,
