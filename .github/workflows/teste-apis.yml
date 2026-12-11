@@ -1,0 +1,105 @@
+name: Teste APIs Congresso
+
+# Teste mínimo do motor de monitoramento (Fase 1 — validação).
+# Verifica se o runner do GitHub Actions alcança as APIs oficiais da
+# Câmara e do Senado e extrai o link oficial da PEC 26/2026 da resposta
+# da API da Câmara. Nenhum dado pessoal, credencial ou token aqui.
+# O resultado é salvo em resultados/teste-apis.json e commitado de volta.
+#
+# Leitura dos HTTP status:
+#   200  = API alcançável e consulta válida
+#   404  = API alcançável, mas o formato do endpoint/consulta precisa ajuste
+#   000  = sem resposta (rede bloqueada ou host fora do ar)
+#
+# O push deste arquivo dispara a execução (trigger on: push com paths).
+# O commit do resultado só toca resultados/, por isso não re-dispara.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/teste-apis.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  teste-apis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Testar API da Câmara — PEC 26/2026
+        run: |
+          echo "== CAMARA (raiz) =="
+          HTTP_CAMARA_RAIZ=$(curl -s -o /dev/null -w "%{http_code}" -m 30 "https://dadosabertos.camara.leg.br/api/v2/" 2>/dev/null || true)
+          echo "HTTP_CAMARA_RAIZ=$HTTP_CAMARA_RAIZ"
+          echo "HTTP_CAMARA_RAIZ=$HTTP_CAMARA_RAIZ" >> "$GITHUB_ENV"
+          echo "== CAMARA (PEC 26/2026) =="
+          HTTP_CAMARA=$(curl -s -o /tmp/camara.json -w "%{http_code}" -m 60 "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PEC&numero=26&ano=2026" 2>/dev/null || true)
+          echo "HTTP_CAMARA=$HTTP_CAMARA"
+          echo "HTTP_CAMARA=$HTTP_CAMARA" >> "$GITHUB_ENV"
+          if [ -s /tmp/camara.json ]; then
+            echo "--- primeiros 3000 caracteres ---"
+            head -c 3000 /tmp/camara.json; echo
+          else
+            echo "(sem corpo de resposta)"
+          fi
+
+      - name: Testar API do Senado — processo PEC 26/2026
+        run: |
+          echo "== SENADO (raiz) =="
+          HTTP_SENADO_RAIZ=$(curl -s -o /dev/null -w "%{http_code}" -m 30 "https://legis.senado.leg.br/dadosabertos/" 2>/dev/null || true)
+          echo "HTTP_SENADO_RAIZ=$HTTP_SENADO_RAIZ"
+          echo "HTTP_SENADO_RAIZ=$HTTP_SENADO_RAIZ" >> "$GITHUB_ENV"
+          echo "== SENADO (processo PEC 26/2026) =="
+          HTTP_SENADO=$(curl -s -o /tmp/senado.json -w "%{http_code}" -m 60 "https://legis.senado.leg.br/dadosabertos/processo?sigla=PEC&numero=26&ano=2026" 2>/dev/null || true)
+          echo "HTTP_SENADO=$HTTP_SENADO"
+          echo "HTTP_SENADO=$HTTP_SENADO" >> "$GITHUB_ENV"
+          if [ -s /tmp/senado.json ]; then
+            echo "--- primeiros 3000 caracteres ---"
+            head -c 3000 /tmp/senado.json; echo
+          else
+            echo "(sem corpo de resposta)"
+          fi
+
+      - name: Extrair link oficial da PEC 26 e salvar resultado
+        run: |
+          mkdir -p resultados
+          python3 - <<'EOF'
+          import json, os
+          res = {
+            "camara": {"http_raiz": os.environ.get("HTTP_CAMARA_RAIZ"), "http": os.environ.get("HTTP_CAMARA"), "link_oficial": None, "uri": None, "id": None, "ementa": None},
+            "senado": {"http_raiz": os.environ.get("HTTP_SENADO_RAIZ"), "http": os.environ.get("HTTP_SENADO")},
+          }
+          try:
+              with open("/tmp/camara.json", encoding="utf-8") as f:
+                  data = json.load(f)
+              dados = data.get("dados", [])
+              res["camara"]["total_encontrado"] = len(dados)
+              if dados:
+                  p = dados[0]
+                  res["camara"].update({
+                      "id": p.get("id"),
+                      "uri": p.get("uri"),
+                      "link_oficial": p.get("urlInteiroTeor"),
+                      "ementa": (p.get("ementa") or "")[:500],
+                      "siglaTipo": p.get("siglaTipo"),
+                      "numero": p.get("numero"),
+                      "ano": p.get("ano"),
+                  })
+          except Exception as e:
+              res["camara"]["erro"] = str(e)[:500]
+          with open("resultados/teste-apis.json", "w", encoding="utf-8") as f:
+              json.dump(res, f, ensure_ascii=False, indent=2)
+          print(json.dumps(res, ensure_ascii=False, indent=2))
+          EOF
+
+      - name: Commitar resultado no repositório
+        run: |
+          git config user.name "de-olho-no-texto-bot"
+          git config user.email "de-olho-no-texto-bot@users.noreply.github.com"
+          git add resultados/teste-apis.json
+          git diff --cached --quiet || git commit -m "Resultado do teste de APIs [skip ci]"
+          git push
