@@ -1,0 +1,18 @@
+{
+  "camara": {
+    "http_raiz": "504",
+    "http": "200",
+    "link_oficial": null,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325",
+    "id": 2664325,
+    "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a institu",
+    "total_encontrado": 1,
+    "siglaTipo": "PEC",
+    "numero": 26,
+    "ano": 2026
+  },
+  "senado": {
+    "http_raiz": "303",
+    "http": "200"
+  }
+}
