@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-11T15:51:44.050269+00:00",
+  "quando": "2026-12-11T23:58:51.778969+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,81 +9,11 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "f5d30ccd4db4dcf6",
-    "3fc34600790cbf6e"
+    "004b045ee9b72a68"
   ],
-  "pauta_nova": [
-    {
-      "apelido": "PEC 26/2026",
-      "evento_id": 85725,
-      "data": "2026-12-11",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 30,
-      "via": "requerimento"
-    }
-  ],
+  "pauta_nova": [],
   "proposicoes": {
     "PEC 26/2026": {
-      "http": {
-        "detalhe": 200,
-        "tramitacoes": 200,
-        "relacionadas": 200,
-        "votacoes": 200,
-        "senado": 200
-      },
-      "mudou": true,
-      "novidades": [
-        "1 tramitação(ões) nova(s)"
-      ],
-      "dados_completos": true,
-      "fontes_falharam": [],
-      "paginacao": {
-        "tramitacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "relacionadas": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "votacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        }
-      },
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PEC 26/2026",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-11T15:51:44.050269+00:00"
-      },
-      "fontes_ok": {
-        "detalhe": true,
-        "tramitacoes": true,
-        "relacionadas": true,
-        "votacoes": true,
-        "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.\n-Apresentação de Requerimento\n+Aprovação de Requerimento",
-      "bandeiras": [
-        "precatório"
-      ],
-      "fantasmas": []
-    },
-    "PL 6155/2026": {
       "http": {
         "detalhe": 200,
         "tramitacoes": 200,
@@ -112,15 +42,15 @@
           "truncado": false
         }
       },
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
       "fonte": {
         "orgao": "Câmara dos Deputados",
-        "proposicao": "PL 6155/2026",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+        "proposicao": "PEC 26/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-11T15:51:44.050269+00:00"
+        "verificado_em": "2026-12-11T23:58:51.778969+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -135,7 +65,68 @@
         "http": 200,
         "extracao": "formato_nao_suportado"
       },
-      "diff": "",
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.\n-Aprovação de Requerimento\n+Notificações",
+      "bandeiras": [
+        "precatório"
+      ],
+      "fantasmas": []
+    },
+    "PL 6155/2026": {
+      "http": {
+        "detalhe": 200,
+        "tramitacoes": 200,
+        "relacionadas": 200,
+        "votacoes": 200,
+        "senado": 200
+      },
+      "mudou": true,
+      "novidades": [
+        "5 documento(s) relacionado(s) novo(s)",
+        "4 tramitação(ões) nova(s)"
+      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
+      "paginacao": {
+        "tramitacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "relacionadas": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "votacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        }
+      },
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 6155/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-11T23:58:51.778969+00:00"
+      },
+      "fontes_ok": {
+        "detalhe": true,
+        "tramitacoes": true,
+        "relacionadas": true,
+        "votacoes": true,
+        "senado": true
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.\n-Distribuição\n+Apresentação de Proposição",
       "bandeiras": [],
       "fantasmas": []
     }
@@ -148,7 +139,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 610,
+    "tamanho": 585,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PEC 26/2026",
@@ -161,11 +152,11 @@
     "fila_tamanho": 2
   },
   "postagem": {
-    "quando": "2026-12-11T15:52:04.151002+00:00",
+    "quando": "2026-12-11T23:59:16.888369+00:00",
     "postado": true,
-    "alerta_id": "f5d30ccd4db4dcf6",
-    "post_id": "1481294121737811_122093646447588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093646447588864",
+    "alerta_id": "3fc34600790cbf6e",
+    "post_id": "1481294121737811_122093811651588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093811651588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -208,7 +199,9 @@
     "pauta/85719": 200,
     "pauta/85719/paginas": 1,
     "pauta/85725": 200,
-    "pauta/85725/paginas": 1
+    "pauta/85725/paginas": 1,
+    "pauta/85735": 200,
+    "pauta/85735/paginas": 1
   },
   "erros": []
 }

@@ -1,10 +1,10 @@
 {
   "ha_alerta": true,
-  "alerta_id": "f5d30ccd4db4dcf6",
+  "alerta_id": "3fc34600790cbf6e",
   "apelido": "PEC 26/2026",
-  "tipo": "tramitacao",
+  "tipo": "pauta",
   "quando": "2026-12-11T15:51:44.050269+00:00",
-  "texto": "👀 DE OLHO NO TEXTO — PEC 26: o ajuste fiscal\n\nO QUE MUDOU: Nova tramitação em 11/12/2026 às 10:00: Aprovação de Requerimento (PLEN).\n\nQUEM GANHA E QUEM PERDE: Pontos de atenção no texto oficial: o texto trata de precatórios. A leitura de quem ganha e quem perde com cada ponto depende de revisão — o alerta automático só marca onde olhar.\n\nO QUE FAZER AGORA: Guarde este alerta e acompanhe a próxima etapa.\n\nFonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278\nLeitura automática dos textos oficiais; não substitui orientação jurídica.",
+  "texto": "👀 DE OLHO NO TEXTO — PEC 26: o ajuste fiscal\n\nO QUE MUDOU: Um requerimento sobre PEC 26/2026 entrou na pauta do Plenário da Câmara para 11/12/2026.\n\nQUEM GANHA E QUEM PERDE: O radar automático não detectou nenhum ponto de atenção neste trecho. A leitura detalhada depende de revisão.\n\nO QUE FAZER AGORA: A votação está marcada para 11/12/2026. Acompanhe o resultado aqui na página.\n\nFonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278\nLeitura automática dos textos oficiais; não substitui orientação jurídica.",
   "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
   "fonte": {
     "orgao": "Câmara dos Deputados",
@@ -15,7 +15,7 @@
     "origem": "api_camara_detalhe",
     "verificado_em": "2026-12-11T15:51:44.050269+00:00"
   },
-  "tamanho": 610,
+  "tamanho": 585,
   "publicaria": true,
   "motivo": null,
   "dry_run": false,
