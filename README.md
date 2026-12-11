@@ -170,17 +170,22 @@ a postagem direta na Página. O workflow `motor.yml` é o motor completo
 
 - `estado.json` — estado persistido do motor: hash de cada proposição,
   última tramitação, relacionadas conhecidas, pauta conhecida e a fila de
-  alertas. É o que permite detectar mudança entre corridas.
+  alertas. É o que permite detectar mudança entre corridas. Cada
+  proposição e cada alerta na fila trazem `fonte` registrada (órgão,
+  proposição, link oficial, tipo do link, domínio oficial, origem na API
+  e quando foi verificado) — o registro da fonte no pipeline, não só no
+  texto do alerta.
 - `ultima-corrida.json` — resumo da última corrida: quando rodou, se era
   baseline, se houve mudança, quais novidades, bandeiras, HTTP de cada
-  chamada, erros e o status da postagem.
+  chamada, erros e o status da postagem. Traz também a `fonte` de cada
+  proposição e do alerta gerado.
 - `calendario.json` — votações próximas: `com_data` (na pauta do
   Plenário, com data) e `sem_data` (acompanhadas, sem data marcada).
 - `alerta-rascunho.json` / `alerta-rascunho.md` — primeiro alerta da fila
-  (ou `{"ha_alerta": false}`): texto, link oficial, `publicaria`
-  (true/false), motivo e tamanho em caracteres.
+  (ou `{"ha_alerta": false}`): texto, link oficial, `fonte` registrada,
+  `publicaria` (true/false), motivo e tamanho em caracteres.
 - `publicacao.json` — resultado da última tentativa de postagem: postado
-  sim/não, `post_id`, `permalink_url`, HTTP de cada chamada, erro.
+  sim/não, `post_id`, `permalink_url`, `fonte` registrada, HTTP de cada chamada, erro.
 - `publicacao-teste.json` — resultado do teste de postagem (workflow
   `publicar-facebook.yml`): post de teste publicado, verificado e apagado.
 - `saude-token.json` — resultado da checagem semanal do token.

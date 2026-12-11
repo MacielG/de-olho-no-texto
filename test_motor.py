@@ -230,6 +230,36 @@ class TestMotor(unittest.TestCase):
             self.assertLessEqual(len(rasc["texto"]), 900)
             self.assertEqual(len(estado["fila_alertas"]), 1)
 
+    def test_b_fonte_registrada_no_pipeline(self):
+        """Fonte: todo alerta carrega o registro da fonte no pipeline.
+
+        estado.json (proposição + fila), alerta-rascunho.json e
+        ultima-corrida.json trazem fonte com orgão, proposição, link
+        oficial, tipo do link e domínio oficial — não só no texto.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            base = _tramitacoes(
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+            rodar(montar_rotas(tram_pec=base, rel_pec=_relacionadas()), tmp)
+            novo = _tramitacoes(
+                ("2026-12-11T21:40", "Aprovada em 2º turno.", "PLEN"),
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+            resumo, estado, rasc, _, _ = rodar(
+                montar_rotas(tram_pec=novo, rel_pec=_relacionadas()), tmp)
+            fonte_fila = estado["fila_alertas"][0]["fonte"]
+            self.assertEqual(fonte_fila["link"], LINK_PEC)
+            self.assertEqual(fonte_fila["proposicao"], "PEC 26/2026")
+            self.assertEqual(fonte_fila["orgao"], "Câmara dos Deputados")
+            self.assertEqual(fonte_fila["tipo_link"], "inteiro_teor")
+            self.assertTrue(fonte_fila["dominio_oficial"])
+            self.assertEqual(
+                estado["proposicoes"]["PEC 26/2026"]["fonte"], fonte_fila)
+            self.assertEqual(rasc["fonte"], fonte_fila)
+            self.assertEqual(resumo["alerta"]["fonte"], fonte_fila)
+            self.assertEqual(resumo["proposicoes"]["PEC 26/2026"]["fonte"],
+                             fonte_fila)
+            self.assertIn(LINK_PEC, rasc["texto"])
+
     def test_b_votacao_com_placar(self):
         """(b2) Votação nova com placar da API -> alerta de votação real."""
         with tempfile.TemporaryDirectory() as tmp:

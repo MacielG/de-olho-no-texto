@@ -551,6 +551,26 @@ def link_eh_oficial(link):
     return any(host == d or host.endswith("." + d) for d in DOMINIOS_OFICIAIS)
 
 
+def montar_fonte(orgao, apelido, link, tipo_link, quando_iso, origem):
+    """Registro da fonte de um alerta/proposição no pipeline.
+
+    Todo alerta carrega sua fonte registrada — não só no texto, mas como
+    dado estruturado em estado.json, alerta-rascunho.json e
+    ultima-corrida.json — para que qualquer pessoa confira o que foi
+    dito no texto oficial. Sem link oficial válido, o alerta fica como
+    rascunho e nunca é postado (ver link_eh_oficial / publicaria).
+    """
+    return {
+        "orgao": orgao,
+        "proposicao": apelido,
+        "link": link,
+        "tipo_link": tipo_link,
+        "dominio_oficial": link_eh_oficial(link),
+        "origem": origem,
+        "verificado_em": quando_iso,
+    }
+
+
 # ---------------------------------------------------------------- Estado
 
 def carregar_estado(caminho):
@@ -671,7 +691,13 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         url_inteiro = detalhe.get("urlInteiroTeor")
         uri_api = detalhe.get("uri")
         link_oficial = url_inteiro or uri_api
+        tipo_link = ("inteiro_teor" if url_inteiro else
+                     ("uri_api" if uri_api else None))
+        fonte_prop = montar_fonte(
+            "Câmara dos Deputados", apelido, link_oficial, tipo_link,
+            agora.isoformat(), "api_camara_detalhe")
         resumo["link_oficial"] = link_oficial
+        resumo["fonte"] = fonte_prop
 
         # --- Senado ---
         st_sen, ct_sen, corpo_sen = senado_processo(
@@ -756,6 +782,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
             "ementa": (ementa or "")[:1000],
             "url_inteiro_teor": url_inteiro,
             "uri_api": uri_api,
+            "fonte": fonte_prop,
             "ultima_tramitacao": {
                 "dataHora": ultima_tram.get("dataHora"),
                 "descricao": ultima_tram.get("descricaoTramitacao"),
@@ -899,6 +926,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
                     "quando": agora.isoformat(),
                     "texto": texto_alerta,
                     "link_oficial": link_oficial,
+                    "fonte": fonte_prop,
                     "tamanho": len(texto_alerta),
                     "bandeiras": [b["chave"] for b in bandeiras],
                     "fantasmas": [f["descricao"] for f in fantasmas],
@@ -1003,9 +1031,14 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
     for entrada in pauta_nova:
         apelido = entrada["apelido"]
         prop = next(p for p in PROPOSICOES if p["apelido"] == apelido)
-        link = (estado["proposicoes"].get(apelido, {})
-                .get("url_inteiro_teor")
-                or estado["proposicoes"].get(apelido, {}).get("uri_api"))
+        est_prop = estado["proposicoes"].get(apelido, {})
+        link = (est_prop.get("url_inteiro_teor")
+                or est_prop.get("uri_api"))
+        fonte_pauta = est_prop.get("fonte") or montar_fonte(
+            "Câmara dos Deputados", apelido, link,
+            ("inteiro_teor" if est_prop.get("url_inteiro_teor") else
+             ("uri_api" if est_prop.get("uri_api") else None)),
+            agora.isoformat(), "api_camara_detalhe")
         if entrada.get("via") == "requerimento":
             # Não é a proposição em si na pauta, e sim um requerimento
             # sobre ela (ex.: dispensa de interstício) — o fato precisa
@@ -1032,6 +1065,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
                 "quando": agora.isoformat(),
                 "texto": texto_alerta,
                 "link_oficial": link,
+                "fonte": fonte_pauta,
                 "tamanho": len(texto_alerta),
                 "bandeiras": [],
                 "fantasmas": [],
@@ -1103,6 +1137,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
             "quando": primeiro["quando"],
             "texto": primeiro["texto"],
             "link_oficial": primeiro.get("link_oficial"),
+            "fonte": primeiro.get("fonte"),
             "tamanho": primeiro["tamanho"],
             "publicaria": publicaria,
             "motivo": motivo,
@@ -1151,6 +1186,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
             "publicaria": rascunho["publicaria"],
             "motivo": rascunho.get("motivo"),
             "tamanho": rascunho.get("tamanho"),
+            "fonte": rascunho.get("fonte"),
             "fila_tamanho": rascunho["fila_tamanho"],
         },
         "postagem": None,  # publicar.py preenche depois, se postar

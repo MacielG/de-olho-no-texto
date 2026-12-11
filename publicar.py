@@ -85,6 +85,7 @@ def main(argv=None):
         "permalink_url": None,
         "page_id": None,
         "page_name": None,
+        "fonte": None,
         "http": {},
         "motivo": None,
         "erro": None,
@@ -111,9 +112,22 @@ def main(argv=None):
         resultado["motivo"] = ("alerta sem link oficial — fica como "
                                "rascunho")
         resultado["alerta_id"] = rascunho.get("alerta_id")
+        resultado["fonte"] = rascunho.get("fonte")
         print("Nada a postar:", resultado["motivo"])
         registrar()
         return 0
+
+    # Registro da fonte no resultado da publicação: o post só sai com
+    # a fonte oficial registrada no pipeline (motor.py -> fonte).
+    resultado["fonte"] = rascunho.get("fonte") or {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": rascunho.get("apelido"),
+        "link": rascunho.get("link_oficial"),
+        "tipo_link": None,
+        "dominio_oficial": None,
+        "origem": "alerta-rascunho-sem-fonte",
+        "verificado_em": agora,
+    }
 
     token = os.environ.get("FACEBOOK_PAGE_TOKEN") or ""
     if not token:
