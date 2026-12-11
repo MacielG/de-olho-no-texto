@@ -1,0 +1,77 @@
+{
+  "quando": "2026-12-11T09:38:24.106426+00:00",
+  "dry_run": true,
+  "baseline": true,
+  "mudanca_detectada": false,
+  "novos_alertas": [],
+  "pauta_nova": [],
+  "proposicoes": {
+    "PEC 26/2026": {
+      "http": {
+        "detalhe": 200,
+        "tramitacoes": 400,
+        "relacionadas": 400,
+        "votacoes": 400,
+        "senado": 200
+      },
+      "mudou": false,
+      "novidades": [],
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+      "baseline": true
+    },
+    "PL 6155/2026": {
+      "http": {
+        "buscar_id": 200,
+        "detalhe": 200,
+        "tramitacoes": 400,
+        "relacionadas": 400,
+        "votacoes": 400,
+        "senado": 200
+      },
+      "mudou": false,
+      "novidades": [],
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "baseline": true
+    }
+  },
+  "calendario": {
+    "com_data": 0,
+    "sem_data": 2
+  },
+  "alerta": {
+    "gerado": false,
+    "publicaria": false,
+    "motivo": "nenhuma mudança real detectada nesta corrida",
+    "tamanho": null,
+    "fila_tamanho": 0
+  },
+  "postagem": null,
+  "http": {
+    "PEC 26/2026/detalhe": 200,
+    "PEC 26/2026/tramitacoes": 400,
+    "PEC 26/2026/relacionadas": 400,
+    "PEC 26/2026/votacoes": 400,
+    "PEC 26/2026/senado": 200,
+    "PL 6155/2026/buscar_id": 200,
+    "PL 6155/2026/detalhe": 200,
+    "PL 6155/2026/tramitacoes": 400,
+    "PL 6155/2026/relacionadas": 400,
+    "PL 6155/2026/votacoes": 400,
+    "PL 6155/2026/senado": 200,
+    "eventos": 200,
+    "pauta/83197": 400,
+    "pauta/83239": 400,
+    "pauta/83241": 400,
+    "pauta/85471": 400,
+    "pauta/85719": 400,
+    "pauta/85725": 400
+  },
+  "erros": [
+    "Pauta do evento 83197 falhou (HTTP 400)",
+    "Pauta do evento 83239 falhou (HTTP 400)",
+    "Pauta do evento 83241 falhou (HTTP 400)",
+    "Pauta do evento 85471 falhou (HTTP 400)",
+    "Pauta do evento 85719 falhou (HTTP 400)",
+    "Pauta do evento 85725 falhou (HTTP 400)"
+  ]
+}

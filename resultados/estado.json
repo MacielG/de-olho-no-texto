@@ -1,0 +1,48 @@
+{
+  "versao": 1,
+  "proposicoes": {
+    "PEC 26/2026": {
+      "camara_id": 2664325,
+      "hash": "a81acd1e9007f724d09dff3ff522050c4b909e68f064ebb192795856d3aae70a",
+      "status": null,
+      "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.",
+      "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+      "uri_api": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325",
+      "ultima_tramitacao": {
+        "dataHora": null,
+        "descricao": null,
+        "orgao": null
+      },
+      "relacionadas_conhecidas": [],
+      "ultimo_placar": null,
+      "senado": {
+        "situacao": "REMETIDA À CÂMARA DOS DEPUTADOS",
+        "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória; o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor; a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte; programa permanente de aperfeiçoamento da gestão de benefícios; a criação pela União de Fundo de Investimentos Estruturantes; a instituição do Conselho Federal de Governança Fiscal; mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública; a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.",
+        "tramitacoes": []
+      }
+    },
+    "PL 6155/2026": {
+      "camara_id": 2662639,
+      "hash": "cbe38af4f4d9d542c2786ec3497abefd9cef8f613b574ec8dcabef32906c7c15",
+      "status": null,
+      "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
+      "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "uri_api": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
+      "ultima_tramitacao": {
+        "dataHora": null,
+        "descricao": null,
+        "orgao": null
+      },
+      "relacionadas_conhecidas": [],
+      "ultimo_placar": null,
+      "senado": {
+        "situacao": "APROVADA",
+        "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
+        "tramitacoes": []
+      }
+    }
+  },
+  "pauta_conhecida": [],
+  "fila_alertas": [],
+  "atualizado_em": "2026-12-11T09:38:24.106426+00:00"
+}

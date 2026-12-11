@@ -1,0 +1,7 @@
+{
+  "ha_alerta": false,
+  "publicaria": false,
+  "motivo": "nenhuma mudança real detectada nesta corrida",
+  "dry_run": true,
+  "fila_tamanho": 0
+}
