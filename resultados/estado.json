@@ -3,15 +3,24 @@
   "proposicoes": {
     "PEC 26/2026": {
       "camara_id": 2664325,
-      "hash": "2ec2c37177f0436dc01488fa4d45bea8f58cece9067c0e168a6cc3a7cd630c17",
+      "hash": "3e9a31d1ce67043c7248cfa9b5694d3ac222b1bf59349c6263a1d5e0084c231d",
       "status": null,
       "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
       "uri_api": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2664325",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PEC 26/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-11T15:51:44.050269+00:00"
+      },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-10T17:51",
-        "descricao": "Apresentação de Requerimento",
-        "orgao": "MESA"
+        "dataHora": "2026-12-11T10:00",
+        "descricao": "Aprovação de Requerimento",
+        "orgao": "PLEN"
       },
       "relacionadas_conhecidas": [
         "2664343",
@@ -26,11 +35,20 @@
     },
     "PL 6155/2026": {
       "camara_id": 2662639,
-      "hash": "8626c60735ccf2ac80981ea54439ab5e471b2a6b0e31a61424dc103318d64809",
+      "hash": "0057143d02e08b30d0b0c0a6a2e1e9b7e9d54dda6159ff7986721e396e9838c0",
       "status": null,
       "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
       "uri_api": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2662639",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 6155/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-11T15:51:44.050269+00:00"
+      },
       "ultima_tramitacao": {
         "dataHora": "2026-12-10T23:29",
         "descricao": "Distribuição",
@@ -165,21 +183,52 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": "APROVADA",
+        "situacao": "REMETIDA À CÂMARA DOS DEPUTADOS",
         "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
         "tramitacoes": []
       }
     }
   },
-  "pauta_conhecida": [],
-  "fila_alertas": [],
-  "atualizado_em": "2026-12-11T10:15:35.016948+00:00",
+  "pauta_conhecida": [
+    {
+      "apelido": "PEC 26/2026",
+      "evento_id": 85725,
+      "data": "2026-12-11",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 30,
+      "via": "requerimento",
+      "chave": "85725:2664325"
+    }
+  ],
+  "fila_alertas": [
+    {
+      "id": "3fc34600790cbf6e",
+      "apelido": "PEC 26/2026",
+      "tipo": "pauta",
+      "quando": "2026-12-11T15:51:44.050269+00:00",
+      "texto": "👀 DE OLHO NO TEXTO — PEC 26: o ajuste fiscal\n\nO QUE MUDOU: Um requerimento sobre PEC 26/2026 entrou na pauta do Plenário da Câmara para 11/12/2026.\n\nQUEM GANHA E QUEM PERDE: O radar automático não detectou nenhum ponto de atenção neste trecho. A leitura detalhada depende de revisão.\n\nO QUE FAZER AGORA: A votação está marcada para 11/12/2026. Acompanhe o resultado aqui na página.\n\nFonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278\nLeitura automática dos textos oficiais; não substitui orientação jurídica.",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PEC 26/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-11T15:51:44.050269+00:00"
+      },
+      "tamanho": 585,
+      "bandeiras": [],
+      "fantasmas": []
+    }
+  ],
+  "atualizado_em": "2026-12-11T15:51:44.050269+00:00",
   "ultimo_alerta": {
-    "alerta_id": "77f95c7e10fd0ff2",
+    "alerta_id": "f5d30ccd4db4dcf6",
     "apelido": "PEC 26/2026",
-    "tipo": "relacionado",
-    "post_id": "1481294121737811_122093521083588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093521083588864",
-    "quando": "2026-12-11T10:16:22.178953+00:00"
+    "tipo": "tramitacao",
+    "post_id": "1481294121737811_122093646447588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093646447588864",
+    "quando": "2026-12-11T15:52:04.151002+00:00"
   }
 }
