@@ -11,6 +11,10 @@ Cenários cobertos:
   (d) evento na pauta -> calendário atualizado
   (e) sem link oficial -> rascunho, sem postar
   (f) dry_run=true -> o POST do Facebook nunca é chamado
+  (g) fonte com 400 -> dados incompletos, sem baseline oco
+  (h) pauta com 400 -> "sem pauta", não erro
+  (i) sem dados de comparação -> sem alerta e estado preservado
+  (j) tramitações em ordem crescente -> ordenação local por dataHora
 Extras: votação com placar, referência fantasma, bandeiras, link oficial.
 """
 
@@ -98,9 +102,14 @@ def _senado(situacao="Remetida à Câmara dos Deputados"):
 
 def montar_rotas(tram_pec, rel_pec, vot_pec=(), eventos=(), pauta=(),
                  detalhe_pec=None, senado=None, tram_pl=(), rel_pl=(),
-                 detalhe_pl=None):
+                 detalhe_pl=None, falhas=None):
     """Monta as rotas de fixture. tram_pec/rel_pl etc. são listas já no
-    formato de resposta da API (dict com 'dados')."""
+    formato de resposta da API (dict com 'dados').
+    falhas: dict {trecho_da_url: (status, corpo_dict)} — substitui a
+    resposta da rota cujo prefixo contenha o trecho. Ex.: {"/tramitacoes":
+    (400, {...})} faz TODAS as tramitações falharem; {"/2664325/tramitacoes":
+    (400, {...})} faz só as da PEC 26 falharem; {"/eventos/": (400, {...})}
+    faz só a pauta falhar (a lista de eventos usa o prefixo "/eventos?")."""
     rotas = []
     rotas.append((
         "https://dadosabertos.camara.leg.br/api/v2/proposicoes?siglaTipo=PEC&numero=26&ano=2026",
@@ -147,6 +156,16 @@ def montar_rotas(tram_pec, rel_pec, vot_pec=(), eventos=(), pauta=(),
     rotas.append((
         "https://dadosabertos.camara.leg.br/api/v2/eventos/",
         (200, "application/json", _json_bytes({"dados": list(pauta)}))))
+    if falhas:
+        novas = []
+        for padrao, resposta in rotas:
+            substituida = resposta
+            for trecho, (status, corpo) in falhas.items():
+                if trecho in padrao:
+                    substituida = (status, "application/json",
+                                   _json_bytes(corpo))
+            novas.append((padrao, substituida))
+        rotas = novas
     return rotas
 
 
@@ -352,6 +371,121 @@ class TestMotor(unittest.TestCase):
                 urllib.request.urlopen = real_urlopen
             self.assertEqual(codigo, 0)
             self.assertEqual(chamadas, [])
+
+    def test_g_fonte_400_sem_baseline_ocoo(self):
+        """(g) tramitacoes/relacionadas/votacoes com 400 -> dados
+        incompletos: sem hash, sem 'mudou', sem alerta; a corrida
+        seguinte refaz a baseline sem alerta falso."""
+        erro400 = {"titulo": "Requisição inválida",
+                   "mensagem": "Parâmetro inválido.", "status": 400}
+        falhas = {
+            "/2664325/tramitacoes": (400, erro400),
+            "/2664325/relacionadas": (400, erro400),
+            "/2664325/votacoes": (400, erro400),
+        }
+        base = _tramitacoes(
+            ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo1, estado1, rasc1, _, _ = rodar(
+                montar_rotas(tram_pec=base, rel_pec=_relacionadas(),
+                             falhas=falhas), tmp)
+            prop = resumo1["proposicoes"]["PEC 26/2026"]
+            self.assertFalse(prop["dados_completos"])
+            self.assertIsNone(prop["mudou"])
+            self.assertEqual(prop["fontes_falharam"],
+                             ["relacionadas", "tramitacoes", "votacoes"])
+            self.assertTrue(resumo1["dados_incompletos"])
+            self.assertIsNotNone(resumo1["aviso"])
+            self.assertFalse(resumo1["mudanca_detectada"])
+            self.assertFalse(rasc1["ha_alerta"])
+            self.assertIn("dados indisponíveis", rasc1["motivo"])
+            self.assertNotIn("hash", estado1["proposicoes"].get(
+                "PEC 26/2026", {}))
+            # O PL 6155 (fontes OK) fez baseline normal.
+            self.assertTrue(resumo1["proposicoes"]["PL 6155/2026"]
+                            ["dados_completos"])
+            # Corrida 2, agora com os dados OK -> baseline da PEC, sem alerta.
+            resumo2, _, rasc2, _, _ = rodar(
+                montar_rotas(tram_pec=base, rel_pec=_relacionadas()), tmp)
+            self.assertTrue(resumo2["proposicoes"]["PEC 26/2026"]
+                            .get("baseline"))
+            self.assertFalse(resumo2["mudanca_detectada"])
+            self.assertFalse(rasc2["ha_alerta"])
+
+    def test_h_pauta_400_e_sem_pauta(self):
+        """(h) Evento com pauta 400 -> 'sem pauta', não erro; o calendário
+        segue e a falha fica visível no resumo."""
+        erro400 = {"titulo": "Requisição inválida",
+                   "mensagem": "O evento não possui pauta.", "status": 400}
+        evento = {"id": 83197, "dataHoraInicio": "2026-12-11T14:00",
+                  "descricao": "Sessão Solene",
+                  "orgaos": [{"sigla": "PLEN"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, _, rasc, cal, _ = rodar(montar_rotas(
+                tram_pec=_tramitacoes(
+                    ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
+                rel_pec=_relacionadas(),
+                eventos=[evento], pauta=[],
+                falhas={"/eventos/": (400, erro400)}), tmp)
+            self.assertEqual(resumo["erros"], [])
+            self.assertEqual(resumo["pauta_sem_pauta"], [83197])
+            self.assertTrue(resumo["pauta_todas_400"])
+            self.assertEqual(cal["com_data"], [])
+            self.assertFalse(rasc["ha_alerta"])
+
+    def test_i_sem_dados_de_comparacao_sem_alerta(self):
+        """(i) Baseline OK; corrida com fontes 400 -> sem alerta e sem
+        'mudou'; o estado guardado não é corrompido e a corrida seguinte,
+        com os dados de volta e idênticos, não gera alerta falso."""
+        erro400 = {"titulo": "Requisição inválida",
+                   "mensagem": "Parâmetro inválido.", "status": 400}
+        base = _tramitacoes(
+            ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+        falhas = {"/2664325/tramitacoes": (400, erro400),
+                  "/2664325/relacionadas": (400, erro400),
+                  "/2664325/votacoes": (400, erro400)}
+        with tempfile.TemporaryDirectory() as tmp:
+            rodar(montar_rotas(tram_pec=base, rel_pec=_relacionadas()), tmp)
+            resumo2, estado2, rasc2, _, _ = rodar(
+                montar_rotas(tram_pec=base, rel_pec=_relacionadas(),
+                             falhas=falhas), tmp)
+            prop2 = resumo2["proposicoes"]["PEC 26/2026"]
+            self.assertFalse(prop2["dados_completos"])
+            self.assertIsNone(prop2["mudou"])
+            self.assertFalse(resumo2["mudanca_detectada"])
+            self.assertFalse(rasc2["ha_alerta"])
+            self.assertEqual(estado2["fila_alertas"], [])
+            # O hash guardado na baseline continua lá.
+            self.assertIn("hash", estado2["proposicoes"]["PEC 26/2026"])
+            # Corrida 3: dados de volta, idênticos -> sem mudança.
+            resumo3, _, rasc3, _, _ = rodar(
+                montar_rotas(tram_pec=base, rel_pec=_relacionadas()), tmp)
+            self.assertFalse(resumo3["mudanca_detectada"])
+            self.assertFalse(rasc3["ha_alerta"])
+            self.assertFalse(resumo3["proposicoes"]["PEC 26/2026"]["mudou"])
+
+    def test_j_ordem_local_por_dataHora(self):
+        """(j) A API devolve as tramitações em ordem crescente; o motor
+        ordena localmente e a mais recente continua sendo a última."""
+        asc = _tramitacoes(
+            ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"),
+            ("2026-12-11T21:40", "Aprovada em 2º turno.", "PLEN"))
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo1, estado1, _, _, _ = rodar(
+                montar_rotas(tram_pec=asc, rel_pec=_relacionadas()), tmp)
+            self.assertTrue(resumo1["baseline"])
+            ult = estado1["proposicoes"]["PEC 26/2026"]["ultima_tramitacao"]
+            self.assertEqual(ult["dataHora"], "2026-12-11T21:40")
+            self.assertIn("2º turno", ult["descricao"])
+            # Nova tramitação, ainda em ordem crescente -> alerta.
+            asc2 = _tramitacoes(
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"),
+                ("2026-12-11T21:40", "Aprovada em 2º turno.", "PLEN"),
+                ("2026-12-12T10:00", "Remetida ao Senado.", "PLEN"))
+            resumo2, _, rasc2, _, _ = rodar(
+                montar_rotas(tram_pec=asc2, rel_pec=_relacionadas()), tmp)
+            self.assertTrue(resumo2["mudanca_detectada"])
+            self.assertIn("Remetida ao Senado", rasc2["texto"])
 
     def test_referencia_fantasma_e_bandeiras(self):
         """O detector marca art. 149, § 5º e as palavras de risco."""

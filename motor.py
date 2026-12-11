@@ -25,6 +25,15 @@ O QUE ESTE SCRIPT NÃO FAZ:
   extraído com stdlib (camada 2 com PyMuPDF fica para depois).
 - Não acompanha comissões em v0: a pauta vigiada é só a do Plenário
   (órgão PLEN). Comissões (CCJ, CAE, CFT) ficam para a próxima versão.
+- Lição da primeira corrida real (11/12/2026 06:38 BRT): /tramitacoes,
+  /relacionadas, /votacoes e /eventos/{id}/pauta retornaram HTTP 400
+  enquanto /detalhe e /eventos davam 200. A API devolve 400 para
+  parâmetros que não reconhece (ex.: ordenarPor inválido) — por isso
+  este script não envia ordenarPor e ordena localmente por dataHora.
+  E uma fonte que falha nunca vira lista vazia silenciosa: a corrida
+  marca os dados como incompletos e preserva o estado anterior.
+  A sonda (sonda-api.py, workflow sonda-api.yml) chama as URLs exatas
+  e imprime o corpo do erro da API para o ajuste fino.
 
 Uso:
     python3 motor.py [--resultados DIR] [--dry-run true|false]
@@ -192,9 +201,12 @@ def camara_detalhe(client, pid):
     return status, (parse_json(corpo) or {}).get("dados") or {}
 
 
-def camara_tramitacoes(client, pid, itens=10):
+def camara_tramitacoes(client, pid, itens=100):
+    """Tramitações. Sem ordenarPor: a API devolve 400 para ordenarPor
+    que não reconhece (corrida real de 11/12/2026) — a ordenação por
+    dataHora é feita localmente em executar()."""
     url = (f"{CAMARA_API}/proposicoes/{pid}/tramitacoes"
-           f"?ordem=DESC&ordenarPor=dataHora&itens={itens}&pagina=1")
+           f"?itens={itens}&pagina=1")
     status, _ct, corpo = client.get(url)
     return status, (parse_json(corpo) or {}).get("dados") or []
 
@@ -206,10 +218,14 @@ def camara_relacionadas(client, pid, itens=100):
     return status, (parse_json(corpo) or {}).get("dados") or []
 
 
-def camara_votacoes(client, pid, itens=5):
-    """Votações da proposição. 404 = endpoint sem dados p/ ela (não é erro)."""
+def camara_votacoes(client, pid, itens=20):
+    """Votações da proposição. 404 = sem votos registrados (não é erro).
+    Sem ordenarPor: a API devolve 400 para ordenarPor que não reconhece
+    (corrida real de 11/12/2026) — a ordenação por dataHora é feita
+    localmente em executar(). O status é o que importa: quem chama
+    decide o que fazer com ele."""
     url = (f"{CAMARA_API}/proposicoes/{pid}/votacoes"
-           f"?ordem=DESC&ordenarPor=dataHora&itens={itens}&pagina=1")
+           f"?itens={itens}&pagina=1")
     status, _ct, corpo = client.get(url)
     if status != 200:
         return status, []
@@ -523,7 +539,8 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
     for prop in PROPOSICOES:
         apelido = prop["apelido"]
         anterior = estado["proposicoes"].get(apelido, {})
-        resumo = {"http": {}, "mudou": False, "novidades": []}
+        resumo = {"http": {}, "mudou": None, "novidades": [],
+                  "dados_completos": False, "fontes_falharam": []}
         resumo_props[apelido] = resumo
 
         # --- Resolver o id da Câmara (se ainda não conhecido) ---
@@ -536,6 +553,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
             if item and item.get("id"):
                 camara_id = item["id"]
             else:
+                resumo["fontes_falharam"] = ["buscar_id"]
                 erros.append(f"{apelido}: id da Câmara não resolvido "
                              f"(HTTP {status})")
                 continue
@@ -545,6 +563,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         resumo["http"]["detalhe"] = status
         http_log[f"{apelido}/detalhe"] = status
         if status != 200 or not detalhe:
+            resumo["fontes_falharam"] = ["detalhe"]
             erros.append(f"{apelido}: detalhe da Câmara falhou "
                          f"(HTTP {status})")
             continue
@@ -557,6 +576,14 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         status_vot, votacoes = camara_votacoes(client, camara_id)
         resumo["http"]["votacoes"] = status_vot
         http_log[f"{apelido}/votacoes"] = status_vot
+        # Ordenação local por dataHora (a API não recebe ordenarPor: ela
+        # devolve 400 para valores que não reconhece — ver sonda-api.py).
+        tramitacoes = sorted(tramitacoes,
+                             key=lambda t: t.get("dataHora") or "",
+                             reverse=True)
+        votacoes = sorted(votacoes,
+                          key=lambda v: v.get("dataHora") or "",
+                          reverse=True)
 
         ementa = detalhe.get("ementa") or ""
         status_prop = (detalhe.get("statusProposicao") or {}).get("descricao")
@@ -572,9 +599,11 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         http_log[f"{apelido}/senado"] = st_sen
         senado = {"situacao": None, "ementa": None, "tramitacoes": []}
         senado_bruto = None
+        senado_ok = False
         if st_sen == 200:
             dados_sen = parse_json(corpo_sen)
             if dados_sen is not None:
+                senado_ok = True
                 senado = extrair_senado(dados_sen)
                 if not senado["situacao"] and not senado["tramitacoes"]:
                     senado_bruto = corpo_sen.decode("utf-8", "replace")[:3000]
@@ -587,6 +616,31 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         if senado_bruto:
             resumo["senado_formato_nao_reconhecido"] = True
             resumo["senado_amostra"] = senado_bruto
+
+        # --- Portão de completude: sem os dados de comparação, não há
+        # baseline nem "sem mudança". Uma fonte que falhou (HTTP 400 na
+        # corrida de 11/12/2026) não pode virar lista vazia silenciosa:
+        # o estado anterior é preservado e a próxima corrida tenta de novo.
+        fontes_ok = {
+            "detalhe": True,
+            "tramitacoes": status_tram == 200,
+            "relacionadas": status_rel == 200,
+            "votacoes": status_vot in (200, 404),  # 404 = sem votos
+            "senado": senado_ok,
+        }
+        resumo["fontes_ok"] = fontes_ok
+        resumo["dados_completos"] = all(fontes_ok.values())
+        if not resumo["dados_completos"]:
+            resumo["fontes_falharam"] = sorted(
+                k for k, ok in fontes_ok.items() if not ok)
+            resumo["mudou"] = None
+            erros.append(
+                f"{apelido}: dados incompletos — "
+                + ", ".join(
+                    f"{k} HTTP {resumo['http'].get(k, '?')}"
+                    for k in resumo["fontes_falharam"])
+                + "; sem afirmação de mudança nesta corrida")
+            continue
 
         # --- Camada 1: hash canônico do estado ---
         canonico = json.dumps({
@@ -779,14 +833,24 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
     st_ev, eventos = camara_eventos(client, data_inicio, data_fim)
     http_log["eventos"] = st_ev
     pauta_nova = []
+    pauta_sem_pauta = []
+    total_plen = 0
     calendario_com_data = []
     for ev in eventos:
         orgaos = ev.get("orgaos") or []
         siglas = [o.get("sigla") for o in orgaos if isinstance(o, dict)]
         if "PLEN" not in siglas:
             continue  # v0: só o Plenário (comissões ficam p/ depois)
+        total_plen += 1
         st_pauta, pauta = camara_pauta(client, ev.get("id"))
         http_log[f"pauta/{ev.get('id')}"] = st_pauta
+        if st_pauta == 400:
+            # Evento sem pauta (ex.: sessão solene ou não deliberativa):
+            # a API responde 400 em vez de lista vazia. Não é erro — mas
+            # se TODAS as pautas falharem, o resumo sinaliza (pode ser
+            # parâmetro errado na URL; ver sonda-api.py).
+            pauta_sem_pauta.append(ev.get("id"))
+            continue
         if st_pauta != 200:
             erros.append(f"Pauta do evento {ev.get('id')} falhou "
                          f"(HTTP {st_pauta})")
@@ -858,18 +922,39 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         if apelido in em_pauta:
             continue
         est = estado["proposicoes"].get(apelido, {})
+        observacao = "sem data marcada na pauta do Plenário"
+        if st_ev != 200:
+            observacao = (f"pauta indisponível nesta corrida "
+                          f"(eventos HTTP {st_ev})")
         calendario_sem_data.append({
             "apelido": apelido,
             "status": est.get("status"),
             "data": None,
-            "observacao": "sem data marcada na pauta do Plenário",
+            "observacao": observacao,
         })
     calendario = {
         "atualizado_em": agora.isoformat(),
+        "eventos_ok": st_ev == 200,
         "com_data": sorted(calendario_com_data, key=lambda c: c["data"] or ""),
         "sem_data": calendario_sem_data,
     }
     salvar_json(os.path.join(dir_resultados, "calendario.json"), calendario)
+
+    # --- Completude geral da corrida (para o rascunho e o resumo) ---
+    dados_incompletos = any(
+        not r.get("dados_completos", True) for r in resumo_props.values()
+    ) or st_ev != 200
+    pauta_todas_400 = bool(total_plen) and \
+        len(pauta_sem_pauta) == total_plen
+    aviso = None
+    if dados_incompletos:
+        aviso = ("Fontes oficiais falharam nesta corrida — 'sem mudança' "
+                 "NÃO pode ser afirmado nem descartado; os dados anteriores "
+                 "foram preservados e a próxima corrida tenta de novo.")
+    if pauta_todas_400:
+        aviso = (aviso + " " if aviso else "") + (
+            "Todas as pautas retornaram 400 — pode ser evento sem pauta "
+            "ou parâmetro errado na URL da pauta (ver sonda-api.py).")
 
     # --- Rascunho: primeiro alerta da fila ---
     fila = estado.get("fila_alertas") or []
@@ -895,10 +980,14 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
             "fila_tamanho": len(fila),
         }
     else:
+        motivo = "nenhuma mudança real detectada nesta corrida"
+        if dados_incompletos:
+            motivo = ("dados indisponíveis — fontes oficiais falharam; "
+                      "mudança não pode ser afirmada nem descartada")
         rascunho = {
             "ha_alerta": False,
             "publicaria": False,
-            "motivo": "nenhuma mudança real detectada nesta corrida",
+            "motivo": motivo,
             "dry_run": dry_run,
             "fila_tamanho": 0,
         }
@@ -916,6 +1005,10 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         "quando": agora.isoformat(),
         "dry_run": dry_run,
         "baseline": baseline,
+        "dados_incompletos": dados_incompletos,
+        "aviso": aviso,
+        "pauta_sem_pauta": pauta_sem_pauta,
+        "pauta_todas_400": pauta_todas_400,
         "mudanca_detectada": bool(novos_alertas) or bool(pauta_nova),
         "novos_alertas": novos_alertas,
         "pauta_nova": pauta_nova,

@@ -47,6 +47,30 @@ qualquer mudança real vira alerta. Exceção: alerta de pauta (proposição
 que entrou na Ordem do Dia) dispara já na primeira corrida, porque fala
 de uma votação futura, não de uma mudança passada.
 
+**Baseline oca não existe:** se alguma fonte falhar (ex.: HTTP 400), a
+corrida marca os dados como incompletos (`dados_completos: false`,
+`mudou: null`), preserva o estado anterior e NÃO afirma "sem mudança".
+O hash só é calculado e guardado com todas as fontes em HTTP 200, e o
+alerta só nasce quando os dados de comparação existem de fato. Uma
+corrida com fontes falhando nunca estabelece baseline: a próxima
+corrida tenta de novo.
+
+**Pauta 400 = evento sem pauta:** a API responde 400 (em vez de lista
+vazia) para eventos sem pauta, como sessões solenes. O motor trata
+como "sem pauta", sem registrar erro — mas se TODAS as pautas
+retornarem 400, o resumo sinaliza (`pauta_todas_400: true`), porque
+pode ser parâmetro errado na URL.
+
+**Lição da primeira corrida real (11/12/2026 06:38 BRT):** `/tramitacoes`,
+`/relacionadas`, `/votacoes` e `/eventos/{id}/pauta` retornaram HTTP 400
+para PEC 26 e PL 6155, enquanto `/detalhe`, `/eventos` e o Senado davam
+200. A API valida os parâmetros e devolve 400 para os que não reconhece
+(ex.: `ordenarPor` inválido — confirmado em testes de campo de
+24/11/2026). Por isso o motor NÃO envia `ordenarPor` e ordena
+localmente por `dataHora`. A sonda (`sonda-api.py`, workflow
+`sonda-api.yml`) chama as URLs exatas e variantes no GitHub Actions e
+imprime o corpo do erro da API, para o ajuste fino dos parâmetros.
+
 **Um alerta por proposição mudada, por corrida.** Os alertas entram
 numa fila (`estado.json` → `fila_alertas`) e são publicados um por
 corrida — sem spam e sem perder alerta: se a postagem falhar ou estiver
@@ -160,7 +184,19 @@ a postagem direta na Página. O workflow `motor.yml` é o motor completo
 - `publicacao-teste.json` — resultado do teste de postagem (workflow
   `publicar-facebook.yml`): post de teste publicado, verificado e apagado.
 - `saude-token.json` — resultado da checagem semanal do token.
+- `sonda-api.json` — resultado da sonda da API da Câmara (workflow
+  `sonda-api.yml`): cada URL testada, HTTP e o corpo do erro da API.
 - `teste-apis.json` — resultado do teste de conectividade com as APIs.
+
+## Sonda da API da Câmara
+
+Quando o motor encontrar HTTP 400 (ou outro erro sistemático) nas APIs,
+a sonda descobre o motivo exato: Actions → Sonda API Câmara → Run
+workflow. Ela testa as URLs exatas que o motor monta e variantes (sem
+parâmetros, só com `itens`/`pagina`, com os `ordenarPor` antigos e
+alternativos) e grava tudo em `resultados/sonda-api.json`, incluindo o
+corpo do erro devolvido pela API. Arquivos: `sonda-api.py` (raiz) e
+`.github/workflows/sonda-api.yml`.
 
 ## Testes locais
 
@@ -168,12 +204,15 @@ a postagem direta na Página. O workflow `motor.yml` é o motor completo
 python3 -m unittest test_motor -v
 ```
 
-10 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
+14 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
 nada acontece; (b) nova tramitação gera alerta; (b2) votação com placar;
 (c) substitutivo em `/relacionadas`; (d) evento na pauta atualiza o
 calendário; (e) sem link oficial, rascunho sem postar; (f) dry_run nunca
-chama o POST do Facebook; extras: referência fantasma, bandeiras, placar
-e extrator do Senado em formato alternativo.
+chama o POST do Facebook; (g) fonte com 400, sem baseline oco;
+(h) pauta com 400 é "sem pauta", não erro; (i) sem dados de comparação,
+sem alerta e estado preservado; (j) ordenação local por dataHora;
+extras: referência fantasma, bandeiras, placar e extrator do Senado em
+formato alternativo.
 
 Limitação conhecida: as APIs da Câmara e do Senado são inalcançáveis
 desta VM (rede bloqueada), então os testes usam respostas simuladas. A
@@ -207,8 +246,10 @@ navegador (o push do conector GitHub dá 403):
 | `motor/motor.py` | `motor.py` (raiz) |
 | `motor/publicar.py` | `publicar.py` (raiz) |
 | `motor/test_motor.py` | `test_motor.py` (raiz) |
+| `motor/sonda-api.py` | `sonda-api.py` (raiz) |
 | `motor/motor.yml` | `.github/workflows/motor.yml` |
 | `motor/saude-token.yml` | `.github/workflows/saude-token.yml` |
+| `motor/sonda-api.yml` | `.github/workflows/sonda-api.yml` |
 | `motor/README.md` | `README.md` (raiz, substitui o atual) |
 
 ## Regras
