@@ -6,25 +6,210 @@ Senado), em linguagem simples, com a fonte oficial linkada em cada alerta.
 
 ## Como funciona
 
-1. **Motor de monitoramento** (GitHub Actions, custo R$ 0): consulta as APIs
-   oficiais da Câmara (`dadosabertos.camara.leg.br/api/v2`) e do Senado
-   (`legis.senado.leg.br/dadosabertos`), detecta mudanças reais em
-   proposições acompanhadas e extrai os links oficiais das respostas da API
-   — nenhum link é inventado.
-2. **Revisão humana**: nada é publicado sem aprovação.
-3. **Publicação**: os alertas aprovados vão para a página do Facebook
-   [De Olho no Texto](https://www.facebook.com/profile.php?id=61597665921242).
+1. **Motor de monitoramento** (`motor.py`, GitHub Actions, custo R$ 0):
+   consulta as APIs oficiais da Câmara (`dadosabertos.camara.leg.br/api/v2`)
+   e do Senado (`legis.senado.leg.br/dadosabertos`), detecta mudanças reais
+   em proposições acompanhadas e extrai os links oficiais das respostas da
+   API — nenhum link é inventado.
+2. **Alerta em rascunho**: quando há mudança real, o motor monta o alerta
+   no template fixo do projeto e o deixa na fila
+   (`resultados/alerta-rascunho.md`). Nada é publicado sem passar por aqui.
+3. **Publicação** (`publicar.py`): o workflow publica o primeiro alerta da
+   fila na página do Facebook
+   [De Olho no Texto](https://www.facebook.com/profile.php?id=61597665921242)
+   — **só com dry_run=false** (veja "Modo seguro" abaixo).
+
+## O motor (Fase 1)
+
+**O que ele vigia:** PEC 26/2026 (Câmara id 2664325) e PL 6155/2026
+(o id da Câmara é resolvido na hora pela busca por sigla/número/ano).
+Para cada proposição, ele consulta: detalhe (`/proposicoes/{id}`),
+tramitações (`/tramitacoes`), relacionadas (`/relacionadas` — é aqui que
+entram substitutivos e emendas, com ID próprio), votações (`/votacoes`) e
+o processo no Senado (`/processo` — os endpoints antigos `/materia`
+estão DEPRECADOS). A pauta do Plenário vem de `/eventos` +
+`/eventos/{id}/pauta` (só órgão PLEN em v0; comissões ficam para depois).
+
+**Camada 1 — vigia de metadados:** SHA-256 do estado canônico de cada
+proposição. Sem mudança, a corrida encerra sem baixar texto e sem gastar
+nada.
+
+**Camada 3 — detector determinístico:** diff estrutural (difflib) +
+bandeiras vermelhas por regex ("na forma da lei", "regulamento",
+"precatório", "CNJ", "BPC", "LOAS", "salário mínimo", "sem prazo",
+"suspensão", "escala", "jornada", "revogam-se") + verificador de
+referências fantasmas (tabela local, só com entradas verificadas — hoje
+só o art. 149, § 5º da Constituição, que ainda não existe).
+
+**Primeira corrida = BASELINE:** registra o estado atual e não gera
+alerta (não há estado anterior para comparar). A partir da segunda,
+qualquer mudança real vira alerta. Exceção: alerta de pauta (proposição
+que entrou na Ordem do Dia) dispara já na primeira corrida, porque fala
+de uma votação futura, não de uma mudança passada.
+
+**Um alerta por proposição mudada, por corrida.** Os alertas entram
+numa fila (`estado.json` → `fila_alertas`) e são publicados um por
+corrida — sem spam e sem perder alerta: se a postagem falhar ou estiver
+em dry_run, o alerta aguarda na fila para a próxima corrida.
+
+**Regras duras do motor:**
+- Nunca inventa link nem placar. O link oficial vem da API
+  (`urlInteiroTeor`, senão `uri`). Sem link oficial, o alerta fica como
+  rascunho (`publicaria: false`) e nunca é postado.
+- O placar só entra no alerta se a API de votações devolver os números.
+- `urlInteiroTeor` em PDF é registrado, mas o texto não é extraído com
+  stdlib (camada 2, com PyMuPDF, fica para depois). Em HTML, só o
+  verificador de referências fantasmas roda sobre o texto.
+- O motor nunca toca no Facebook: não há nenhuma referência à Graph API
+  no `motor.py` (garantido por teste). A postagem é só do `publicar.py`.
+
+## Cronograma
+
+Horários em UTC (Brasília = UTC-3), no workflow `motor.yml`:
+- ter a qui, 11:00–23:59 UTC (08:00–20:59 BRT): a cada 30 min
+- qua a sex, 00:00–04:59 UTC (ter a qui, 21:00–01:59 BRT): a cada 30 min
+- demais horários: a cada 2h
+
+Um grupo de concorrência impede duas corridas ao mesmo tempo; se a
+corrida de 2h cair dentro da janela de plenário, ela aguarda na fila e,
+ao rodar, já encontra o estado atualizado — sem alerta duplicado.
+
+## Modo seguro (dry_run)
+
+O padrão é **não postar**. O workflow só chama `publicar.py` quando
+`dry_run` é `'false'`:
+- Em `dry_run=true` (padrão): o motor detecta, monta o rascunho em
+  `resultados/alerta-rascunho.md` e acumula a fila. Nada vai para o
+  Facebook.
+- Para testar a postagem real: Actions → Motor De Olho no Texto → Run
+  workflow → `dry_run: false` (com um alerta na fila).
+- Para ligar a postagem real de vez: depois de validar, troque o padrão
+  `'true'` por `'false'` na linha `DRY_RUN: ${{ inputs.dry_run || 'true' }}`
+  do `motor.yml`.
+
+Sem o segredo `FACEBOOK_PAGE_TOKEN`, o motor segue detectando e
+salvando rascunhos; `publicar.py` registra o motivo e não posta.
+
+## Postagem direta
+
+O robô publica sozinho na Página via API oficial do Facebook (Graph API),
+sem passar pela Muse:
+
+- **Segredo:** `FACEBOOK_PAGE_TOKEN` — token de acesso da Página
+  (Page access token) com a permissão `pages_manage_posts`. Ele é gerado
+  a partir do aplicativo do Facebook criado para o projeto (Meta for
+  Developers) e convertido em token de longa duração da Página. O valor
+  vive **somente** nos segredos do repositório (Settings → Secrets and
+  variables → Actions). Nunca aparece em código, em log ou em arquivo.
+- **Como o robô resolve a Página:** o workflow chama
+  `GET https://graph.facebook.com/v21.0/me` com o token e usa o `id`
+  devolvido pela API — nenhum ID é fixado no código.
+- **Como publica:** `POST https://graph.facebook.com/v21.0/{page-id}/feed`
+  com `Authorization: Bearer` e o texto da mensagem. Depois verifica com
+  um GET no post e registra `post_id` e `permalink_url` em
+  `resultados/publicacao.json`.
+- **Teste:** o workflow `.github/workflows/publicar-facebook.yml` dispara
+  só manualmente (workflow_dispatch, com campo opcional de mensagem de
+  teste). Ele publica a mensagem de teste, verifica com um GET no post
+  retornado e **apaga o post em seguida** — nenhum teste fica no ar.
+  O resultado (post_id, verificado sim/não, apagado sim/não, HTTP status
+  de cada chamada) é salvo em `resultados/publicacao-teste.json`.
+- **Trava de segurança:** mesmo na postagem direta, só vale fonte oficial
+  com mudança real, no template fixo do projeto. O token pode ser revogado
+  a qualquer momento no Facebook; se isso acontecer, o workflow falha com
+  erro claro e nada é publicado.
+- **Saúde do token:** o workflow `.github/workflows/saude-token.yml`
+  roda todo domingo às 09:00 (Brasília) e registra em
+  `resultados/saude-token.json` se o token continua válido.
 
 ## Status
 
-Fase 1 — validação do motor. O workflow `teste-apis.yml` verifica se o runner
-do GitHub Actions alcança as APIs da Câmara e do Senado e extrai o link
-oficial da PEC 26/2026. O resultado fica em `resultados/teste-apis.json`.
+Fase 1 — motor v0 em validação. O workflow `teste-apis.yml` verifica se
+o runner do GitHub Actions alcança as APIs da Câmara e do Senado e extrai
+o link oficial da PEC 26/2026. O workflow `publicar-facebook.yml` testa
+a postagem direta na Página. O workflow `motor.yml` é o motor completo
+(detectar + rascunhar + postar com dry_run=false). O workflow
+`saude-token.yml` vigia a validade do token da Página.
 
 ## Estrutura
 
+- `motor.py` — o motor (stdlib, sem dependências)
+- `publicar.py` — publica o primeiro alerta da fila no Facebook
+- `test_motor.py` — testes locais (`python3 -m unittest test_motor -v`)
+- `.github/workflows/motor.yml` — o motor (cron + manual, dry_run)
+- `.github/workflows/saude-token.yml` — checagem semanal do token
 - `.github/workflows/teste-apis.yml` — workflow de teste de conectividade
+- `.github/workflows/publicar-facebook.yml` — workflow de teste da postagem direta no Facebook
 - `resultados/` — resultados das execuções do motor
+
+## O que cada arquivo em `resultados/` significa
+
+- `estado.json` — estado persistido do motor: hash de cada proposição,
+  última tramitação, relacionadas conhecidas, pauta conhecida e a fila de
+  alertas. É o que permite detectar mudança entre corridas.
+- `ultima-corrida.json` — resumo da última corrida: quando rodou, se era
+  baseline, se houve mudança, quais novidades, bandeiras, HTTP de cada
+  chamada, erros e o status da postagem.
+- `calendario.json` — votações próximas: `com_data` (na pauta do
+  Plenário, com data) e `sem_data` (acompanhadas, sem data marcada).
+- `alerta-rascunho.json` / `alerta-rascunho.md` — primeiro alerta da fila
+  (ou `{"ha_alerta": false}`): texto, link oficial, `publicaria`
+  (true/false), motivo e tamanho em caracteres.
+- `publicacao.json` — resultado da última tentativa de postagem: postado
+  sim/não, `post_id`, `permalink_url`, HTTP de cada chamada, erro.
+- `publicacao-teste.json` — resultado do teste de postagem (workflow
+  `publicar-facebook.yml`): post de teste publicado, verificado e apagado.
+- `saude-token.json` — resultado da checagem semanal do token.
+- `teste-apis.json` — resultado do teste de conectividade com as APIs.
+
+## Testes locais
+
+```
+python3 -m unittest test_motor -v
+```
+
+10 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
+nada acontece; (b) nova tramitação gera alerta; (b2) votação com placar;
+(c) substitutivo em `/relacionadas`; (d) evento na pauta atualiza o
+calendário; (e) sem link oficial, rascunho sem postar; (f) dry_run nunca
+chama o POST do Facebook; extras: referência fantasma, bandeiras, placar
+e extrator do Senado em formato alternativo.
+
+Limitação conhecida: as APIs da Câmara e do Senado são inalcançáveis
+desta VM (rede bloqueada), então os testes usam respostas simuladas. A
+primeira corrida real no GitHub Actions vai revelar o formato exato das
+respostas — o motor salva uma amostra bruta em `ultima-corrida.json`
+quando o formato do Senado não é reconhecido, para ajuste fino.
+
+## O que falta para ligar a postagem real
+
+1. Subir os arquivos novos para o repositório (veja "Como subir").
+2. Rodar o motor manualmente em dry_run (Actions → Motor De Olho no
+   Texto → Run workflow, `dry_run: true`) e conferir
+   `resultados/ultima-corrida.json` e `resultados/calendario.json`.
+   A primeira corrida é a baseline (sem alerta).
+3. Aguardar uma mudança real (ou forçar uma segunda corrida após uma
+   tramitação nova) e conferir o rascunho em
+   `resultados/alerta-rascunho.md`.
+4. Disparar uma vez com `dry_run: false` e conferir o post na Página e
+   `resultados/publicacao.json`.
+5. Só então trocar o padrão de `dry_run` para `'false'` no `motor.yml`
+   (linha `DRY_RUN: ${{ inputs.dry_run || 'true' }}`), para as corridas
+   do cron postarem sozinhas.
+
+## Como subir
+
+Os arquivos deste diretório (`motor/`) vão para o repositório pelo
+navegador (o push do conector GitHub dá 403):
+
+| Arquivo local | Destino no repositório |
+|---|---|
+| `motor/motor.py` | `motor.py` (raiz) |
+| `motor/publicar.py` | `publicar.py` (raiz) |
+| `motor/test_motor.py` | `test_motor.py` (raiz) |
+| `motor/motor.yml` | `.github/workflows/motor.yml` |
+| `motor/saude-token.yml` | `.github/workflows/saude-token.yml` |
+| `motor/README.md` | `README.md` (raiz, substitui o atual) |
 
 ## Regras
 
