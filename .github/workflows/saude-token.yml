@@ -1,0 +1,83 @@
+name: Saúde do token do Facebook
+
+# Checagem semanal do token da Página: chama GET /me com o segredo
+# FACEBOOK_PAGE_TOKEN e registra se o token continua válido. Se falhar
+# (token revogado, senha trocada, papel de admin perdido), o resultado
+# fica em resultados/saude-token.json e a Muse avisa o Guilherme para
+# gerar outro token. O token nunca aparece no log.
+#
+# Disparo: domingos, 12:00 UTC (09:00 em Brasília), ou manual.
+
+on:
+  schedule:
+    - cron: '0 12 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  saude-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar o token da Página
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: |
+          mkdir -p resultados
+          python3 - <<'EOF'
+          import json, os, urllib.request, urllib.error
+          from datetime import datetime, timezone
+
+          token = os.environ.get("FACEBOOK_PAGE_TOKEN") or ""
+          res = {
+              "quando": datetime.now(timezone.utc).isoformat(),
+              "ok": False,
+              "page_id": None,
+              "page_name": None,
+              "http": None,
+              "erro": None,
+          }
+          if not token:
+              res["erro"] = "segredo FACEBOOK_PAGE_TOKEN ausente ou vazio"
+              print("ERRO:", res["erro"])
+          else:
+              req = urllib.request.Request(
+                  "https://graph.facebook.com/v21.0/me?fields=id,name",
+                  headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      res["http"] = r.status
+                      dados = json.loads(r.read().decode("utf-8", "replace"))
+                  if r.status == 200 and dados.get("id"):
+                      res["ok"] = True
+                      res["page_id"] = dados["id"]
+                      res["page_name"] = dados.get("name")
+                      print("Token válido:", dados["id"], "-", dados.get("name"))
+                  else:
+                      res["erro"] = "GET /me sem id: " + json.dumps(dados)[:300]
+                      print("ERRO:", res["erro"])
+              except urllib.error.HTTPError as e:
+                  res["http"] = e.code
+                  res["erro"] = "GET /me falhou: " + e.read().decode("utf-8", "replace")[:300]
+                  print("ERRO:", res["erro"])
+              except Exception as e:
+                  res["http"] = 0
+                  res["erro"] = str(e)[:300]
+                  print("ERRO:", res["erro"])
+          with open("resultados/saude-token.json", "w", encoding="utf-8") as f:
+              json.dump(res, f, ensure_ascii=False, indent=2)
+          print(json.dumps(res, ensure_ascii=False, indent=2))
+          EOF
+
+      - name: Commitar resultado
+        if: always()
+        run: |
+          git config user.name "de-olho-no-texto-bot"
+          git config user.email "de-olho-no-texto-bot@users.noreply.github.com"
+          git add resultados/saude-token.json
+          git diff --cached --quiet || git commit -m "Saude do token do Facebook [skip ci]"
+          git push

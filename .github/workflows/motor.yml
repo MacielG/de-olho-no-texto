@@ -1,0 +1,82 @@
+name: Motor De Olho no Texto
+
+# Motor v0 (Fase 1): vigia a Câmara e o Senado, detecta mudança real e
+# monta o alerta no template fixo. Custo R$ 0, determinístico, sem IA.
+#
+# Cron (horários em UTC; Brasília = UTC-3):
+#   - ter a qui, 11:00–23:59 UTC = 08:00–20:59 BRT: a cada 30 min
+#   - qua a sex, 00:00–04:59 UTC = ter a qui, 21:00–01:59 BRT: a cada 30 min
+#   - demais horários: a cada 2h
+# A linha de 2h também dispara dentro da janela de plenário; o grupo de
+# concorrência abaixo impede duas corridas ao mesmo tempo (a segunda
+# aguarda na fila e, ao rodar, já encontra o estado atualizado — sem
+# alerta duplicado).
+#
+# MODO SEGURO (dry_run): o padrão é NÃO postar. O workflow só chama
+# publicar.py quando dry_run é 'false'. Para ligar a postagem real,
+# dispare manualmente com dry_run=false (Actions > Motor De Olho no
+# Texto > Run workflow) e, depois de validar, troque o padrão abaixo
+# ('true') por 'false'. Enquanto dry_run=true, o motor detecta, monta o
+# rascunho em resultados/alerta-rascunho.md e acumula a fila — nada vai
+# para o Facebook.
+#
+# O token da Página vive só no segredo FACEBOOK_PAGE_TOKEN. Sem ele, o
+# motor segue detectando e salvando rascunhos, e publicar.py registra o
+# motivo sem postar.
+
+on:
+  schedule:
+    - cron: '*/30 11-23 * * 2-4'
+    - cron: '*/30 0-4 * * 3-5'
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Modo de teste: true = só rascunho, não posta; false = posta o alerta'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+concurrency:
+  group: motor-de-olho-no-texto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    env:
+      DRY_RUN: ${{ inputs.dry_run || 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Rodar o motor
+        run: |
+          python3 motor.py --dry-run "$DRY_RUN"
+
+      - name: Mostrar resumo da corrida
+        if: always()
+        run: |
+          cat resultados/ultima-corrida.json
+
+      - name: Publicar o alerta no Facebook
+        if: ${{ env.DRY_RUN == 'false' }}
+        env:
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: |
+          python3 publicar.py
+
+      - name: Commitar estado e resultados
+        if: always()
+        run: |
+          git config user.name "de-olho-no-texto-bot"
+          git config user.email "de-olho-no-texto-bot@users.noreply.github.com"
+          git add resultados/
+          git diff --cached --quiet || git commit -m "Motor: corrida $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+          git push
