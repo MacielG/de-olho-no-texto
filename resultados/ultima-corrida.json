@@ -1,6 +1,6 @@
 {
-  "quando": "2026-12-12T20:50:17.474738+00:00",
-  "dry_run": true,
+  "quando": "2026-12-12T22:07:10.813562+00:00",
+  "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
   "aviso": null,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-12T20:50:17.474738+00:00"
+        "verificado_em": "2026-12-12T22:07:10.813562+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-12T20:50:17.474738+00:00"
+        "verificado_em": "2026-12-12T22:07:10.813562+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -118,7 +118,19 @@
     "fonte": null,
     "fila_tamanho": 0
   },
-  "postagem": null,
+  "postagem": {
+    "quando": "2026-12-12T22:07:27.372225+00:00",
+    "postado": false,
+    "alerta_id": null,
+    "post_id": null,
+    "permalink_url": null,
+    "page_id": null,
+    "page_name": null,
+    "fonte": null,
+    "http": {},
+    "motivo": "nenhum alerta na fila",
+    "erro": null
+  },
   "http": {
     "PEC 26/2026/detalhe": 200,
     "PEC 26/2026/tramitacoes": 200,
