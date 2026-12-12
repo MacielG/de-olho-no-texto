@@ -35,7 +35,7 @@
     },
     "PL 6155/2026": {
       "camara_id": 2662639,
-      "hash": "a52855a3da05602bf410a39fd121dde3f308e46c276b22c6b28cd50ece44da66",
+      "hash": "029c7097628e7aa681cd72f784153f2f6891eeb3d2eba9048c323232046f53a1",
       "status": null,
       "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
@@ -47,7 +47,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-11T23:58:51.778969+00:00"
+        "verificado_em": "2026-12-12T16:49:19.197861+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-11T14:08",
@@ -206,7 +206,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-12T01:28:07.953148+00:00",
+  "atualizado_em": "2026-12-12T16:49:19.197861+00:00",
   "ultimo_alerta": {
     "alerta_id": "004b045ee9b72a68",
     "apelido": "PL 6155/2026",
