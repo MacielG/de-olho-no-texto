@@ -1,17 +1,14 @@
 {
-  "atualizado_em": "2026-12-11T23:58:51.778969+00:00",
+  "atualizado_em": "2026-12-12T01:28:07.953148+00:00",
   "eventos_ok": true,
-  "com_data": [
+  "com_data": [],
+  "sem_data": [
     {
       "apelido": "PEC 26/2026",
-      "evento_id": 85725,
-      "data": "2026-12-11",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 30,
-      "via": "requerimento"
-    }
-  ],
-  "sem_data": [
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
     {
       "apelido": "PL 6155/2026",
       "status": null,

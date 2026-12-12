@@ -205,35 +205,14 @@
       "chave": "85725:2664325"
     }
   ],
-  "fila_alertas": [
-    {
-      "id": "004b045ee9b72a68",
-      "apelido": "PL 6155/2026",
-      "tipo": "relacionado",
-      "quando": "2026-12-11T23:58:51.778969+00:00",
-      "texto": "👀 DE OLHO NO TEXTO — PL 6155: big tech, banco e o detalhe escondido\n\nO QUE MUDOU: Entrou na tramitação um documento novo ligado a PL 6155/2026: RDF 1/0 — Redação Final ao PL 6155/2026. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\nQUEM GANHA E QUEM PERDE: O radar automático não detectou nenhum ponto de atenção neste trecho. A leitura detalhada depende de revisão.\n\nO QUE FAZER AGORA: Guarde este alerta e acompanhe a leitura detalhada do documento novo.\n\nFonte oficial: Câmara dos Deputados, PL 6155/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371\nLeitura automática dos textos oficiais; não substitui orientação jurídica.",
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PL 6155/2026",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-11T23:58:51.778969+00:00"
-      },
-      "tamanho": 720,
-      "bandeiras": [],
-      "fantasmas": []
-    }
-  ],
-  "atualizado_em": "2026-12-11T23:58:51.778969+00:00",
+  "fila_alertas": [],
+  "atualizado_em": "2026-12-12T01:28:07.953148+00:00",
   "ultimo_alerta": {
-    "alerta_id": "3fc34600790cbf6e",
-    "apelido": "PEC 26/2026",
-    "tipo": "pauta",
-    "post_id": "1481294121737811_122093811651588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093811651588864",
-    "quando": "2026-12-11T23:59:16.888369+00:00"
+    "alerta_id": "004b045ee9b72a68",
+    "apelido": "PL 6155/2026",
+    "tipo": "relacionado",
+    "post_id": "1481294121737811_122093838171588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093838171588864",
+    "quando": "2026-12-12T01:28:24.574120+00:00"
   }
 }

@@ -1,19 +1,19 @@
 {
-  "quando": "2026-12-11T23:59:16.888369+00:00",
+  "quando": "2026-12-12T01:28:24.574120+00:00",
   "postado": true,
-  "alerta_id": "3fc34600790cbf6e",
-  "post_id": "1481294121737811_122093811651588864",
-  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093811651588864",
+  "alerta_id": "004b045ee9b72a68",
+  "post_id": "1481294121737811_122093838171588864",
+  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122093838171588864",
   "page_id": "1481294121737811",
   "page_name": "De Olho no Texto",
   "fonte": {
     "orgao": "Câmara dos Deputados",
-    "proposicao": "PEC 26/2026",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+    "proposicao": "PL 6155/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
     "tipo_link": "inteiro_teor",
     "dominio_oficial": true,
     "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-11T15:51:44.050269+00:00"
+    "verificado_em": "2026-12-11T23:58:51.778969+00:00"
   },
   "http": {
     "me": 200,
