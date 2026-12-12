@@ -26,9 +26,9 @@ name: Motor De Olho no Texto
 
 on:
   schedule:
-    - cron: '*/30 11-23 * * 2-4'
-    - cron: '*/30 0-4 * * 3-5'
-    - cron: '0 */2 * * *'
+    - cron: '7,37 11-23 * * 2-4'
+    - cron: '7,37 0-4 * * 3-5'
+    - cron: '7 */2 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
