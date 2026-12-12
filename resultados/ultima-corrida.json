@@ -1,6 +1,6 @@
 {
-  "quando": "2026-12-12T16:49:19.197861+00:00",
-  "dry_run": false,
+  "quando": "2026-12-12T20:50:17.474738+00:00",
+  "dry_run": true,
   "baseline": false,
   "dados_incompletos": false,
   "aviso": null,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-12T16:49:19.197861+00:00"
+        "verificado_em": "2026-12-12T20:50:17.474738+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -66,7 +66,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
+      "mudou": false,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-12T16:49:19.197861+00:00"
+        "verificado_em": "2026-12-12T20:50:17.474738+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -103,16 +103,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     }
   },
   "calendario": {
@@ -127,19 +118,7 @@
     "fonte": null,
     "fila_tamanho": 0
   },
-  "postagem": {
-    "quando": "2026-12-12T16:49:38.141506+00:00",
-    "postado": false,
-    "alerta_id": null,
-    "post_id": null,
-    "permalink_url": null,
-    "page_id": null,
-    "page_name": null,
-    "fonte": null,
-    "http": {},
-    "motivo": "nenhum alerta na fila",
-    "erro": null
-  },
+  "postagem": null,
   "http": {
     "PEC 26/2026/detalhe": 200,
     "PEC 26/2026/tramitacoes": 200,
