@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-13T00:07:11.337398+00:00",
+  "quando": "2026-12-13T02:07:11.071306+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-13T00:07:11.337398+00:00"
+        "verificado_em": "2026-12-13T02:07:11.071306+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-13T00:07:11.337398+00:00"
+        "verificado_em": "2026-12-13T02:07:11.071306+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -119,7 +119,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-13T00:07:42.248974+00:00",
+    "quando": "2026-12-13T02:07:24.947682+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -151,10 +151,8 @@
     "pauta/85471/paginas": 1,
     "pauta/85719": 200,
     "pauta/85719/paginas": 1,
-    "pauta/85735": 504,
-    "pauta/85735/paginas": 0
+    "pauta/85735": 200,
+    "pauta/85735/paginas": 1
   },
-  "erros": [
-    "Pauta do evento 85735 falhou (HTTP 504)"
-  ]
+  "erros": []
 }
