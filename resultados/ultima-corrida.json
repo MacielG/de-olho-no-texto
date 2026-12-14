@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-14T14:07:25.212632+00:00",
+  "quando": "2026-12-14T14:37:25.084223+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-14T14:07:25.212632+00:00"
+        "verificado_em": "2026-12-14T14:37:25.084223+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -106,7 +106,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-14T14:07:25.212632+00:00"
+        "verificado_em": "2026-12-14T14:37:25.084223+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -130,7 +130,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-14T14:07:46.204607+00:00",
+    "quando": "2026-12-14T14:37:43.363677+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
