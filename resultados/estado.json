@@ -3,7 +3,7 @@
   "proposicoes": {
     "PEC 26/2026": {
       "camara_id": 2664325,
-      "hash": "e79881ad9c1d1fe8dc79cdfa67c67260c99161908d4f1deee45d88f5b7d9cfa5",
+      "hash": "518da7a35a0113c8410ba6e3350b28dce7b0ba65dc2fe3dd45d73b8d45188291",
       "status": null,
       "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
@@ -15,7 +15,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T14:57:07.871659+00:00"
+        "verificado_em": "2026-12-15T15:07:24.026619+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-11T10:00",
@@ -230,7 +230,7 @@
       "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-15T14:57:07.871659+00:00",
+  "atualizado_em": "2026-12-15T15:07:24.026619+00:00",
   "ultimo_alerta": {
     "alerta_id": "004b045ee9b72a68",
     "apelido": "PL 6155/2026",
