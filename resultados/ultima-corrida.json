@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-15T22:07:29.983249+00:00",
+  "quando": "2026-12-15T22:37:24.835912+00:00",
   "dry_run": false,
   "baseline": false,
-  "dados_incompletos": false,
-  "aviso": null,
+  "dados_incompletos": true,
+  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
@@ -13,97 +13,25 @@
   "proposicoes": {
     "PEC 26/2026": {
       "http": {
-        "detalhe": 200,
-        "tramitacoes": 200,
-        "relacionadas": 200,
-        "votacoes": 200,
-        "senado": 200
+        "detalhe": 0
       },
-      "mudou": false,
+      "mudou": null,
       "novidades": [],
-      "dados_completos": true,
-      "fontes_falharam": [],
-      "paginacao": {
-        "tramitacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "relacionadas": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "votacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        }
-      },
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PEC 26/2026",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T22:07:29.983249+00:00"
-      },
-      "fontes_ok": {
-        "detalhe": true,
-        "tramitacoes": true,
-        "relacionadas": true,
-        "votacoes": true,
-        "senado": true
-      }
+      "dados_completos": false,
+      "fontes_falharam": [
+        "detalhe"
+      ]
     },
     "PL 6155/2026": {
       "http": {
-        "detalhe": 200,
-        "tramitacoes": 200,
-        "relacionadas": 200,
-        "votacoes": 200,
-        "senado": 200
+        "detalhe": 0
       },
-      "mudou": false,
+      "mudou": null,
       "novidades": [],
-      "dados_completos": true,
-      "fontes_falharam": [],
-      "paginacao": {
-        "tramitacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "relacionadas": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        },
-        "votacoes": {
-          "paginas": 1,
-          "links": true,
-          "truncado": false
-        }
-      },
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PL 6155/2026",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T22:07:29.983249+00:00"
-      },
-      "fontes_ok": {
-        "detalhe": true,
-        "tramitacoes": true,
-        "relacionadas": true,
-        "votacoes": true,
-        "senado": true
-      }
+      "dados_completos": false,
+      "fontes_falharam": [
+        "detalhe"
+      ]
     }
   },
   "calendario": {
@@ -127,7 +55,7 @@
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-15T22:07:45.939532+00:00",
+    "quando": "2026-12-15T22:41:56.204733+00:00",
     "postado": false,
     "alerta_id": "461be5337793a999",
     "post_id": null,
@@ -151,23 +79,13 @@
     "erro": "POST /feed falhou: {\"error\":{\"message\":\"(#200) If posting to a group, requires app being installed in the group, and \\\\\\n          either publish_to_groups permission with user token, or both pages_read_engagement \\\\\\n          and pages_manage_posts permission with page token; If posting to a page, \\\\\\n          requ"
   },
   "http": {
-    "PEC 26/2026/detalhe": 200,
-    "PEC 26/2026/tramitacoes": 200,
-    "PEC 26/2026/relacionadas": 200,
-    "PEC 26/2026/votacoes": 200,
-    "PEC 26/2026/senado": 200,
-    "PL 6155/2026/detalhe": 200,
-    "PL 6155/2026/tramitacoes": 200,
-    "PL 6155/2026/relacionadas": 200,
-    "PL 6155/2026/votacoes": 200,
-    "PL 6155/2026/senado": 200,
-    "eventos": 200,
-    "pauta/83239": 200,
-    "pauta/83239/paginas": 1,
-    "pauta/83241": 200,
-    "pauta/83241/paginas": 1,
-    "pauta/85757": 200,
-    "pauta/85757/paginas": 1
+    "PEC 26/2026/detalhe": 0,
+    "PL 6155/2026/detalhe": 0,
+    "eventos": 0
   },
-  "erros": []
+  "erros": [
+    "PEC 26/2026: detalhe da Câmara falhou (HTTP 0)",
+    "PL 6155/2026: detalhe da Câmara falhou (HTTP 0)",
+    "Eventos da Câmara falharam (HTTP 0)"
+  ]
 }
