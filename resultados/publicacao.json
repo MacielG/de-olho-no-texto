@@ -1,13 +1,23 @@
 {
-  "quando": "2026-12-15T13:07:44.655576+00:00",
+  "quando": "2026-12-15T13:37:48.568535+00:00",
   "postado": false,
-  "alerta_id": null,
+  "alerta_id": "461be5337793a999",
   "post_id": null,
   "permalink_url": null,
   "page_id": null,
   "page_name": null,
-  "fonte": null,
-  "http": {},
-  "motivo": "nenhum alerta na fila",
-  "erro": null
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PEC 26/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-15T13:37:30.900143+00:00"
+  },
+  "http": {
+    "me": 401
+  },
+  "motivo": null,
+  "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AlOSsFuI_9Eh3XyK1O1WNit\"}}"
 }

@@ -3,7 +3,7 @@
   "proposicoes": {
     "PEC 26/2026": {
       "camara_id": 2664325,
-      "hash": "64e786b657423dd108f88a1b0473d985fff18ad757f05e4d6f5d0cf823fa6775",
+      "hash": "518da7a35a0113c8410ba6e3350b28dce7b0ba65dc2fe3dd45d73b8d45188291",
       "status": null,
       "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória, o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor, a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte, programa permanente de aperfeiçoamento da gestão de benefícios, a criação pela União de Fundo de Investimentos Estruturantes, a instituição do Conselho Federal de Governança Fiscal, mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública e a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
@@ -15,7 +15,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-14T21:07:25.049103+00:00"
+        "verificado_em": "2026-12-15T13:37:30.900143+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-11T10:00",
@@ -24,7 +24,8 @@
       },
       "relacionadas_conhecidas": [
         "2664343",
-        "2664586"
+        "2664586",
+        "2665248"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -205,8 +206,31 @@
       "chave": "85725:2664325"
     }
   ],
-  "fila_alertas": [],
-  "atualizado_em": "2026-12-15T13:07:30.640953+00:00",
+  "fila_alertas": [
+    {
+      "id": "461be5337793a999",
+      "apelido": "PEC 26/2026",
+      "tipo": "relacionado",
+      "quando": "2026-12-15T13:37:30.900143+00:00",
+      "texto": "👀 DE OLHO NO TEXTO — PEC 26: o ajuste fiscal\n\nO QUE MUDOU: Entrou na tramitação um documento novo ligado a PEC 26/2026: RDF 1/0 — Redação Final ao PEC 26/2026 (Fase 1 - CD). Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\nQUEM GANHA E QUEM PERDE: Pontos de atenção no texto oficial: o texto trata de precatórios. A leitura de quem ganha e quem perde com cada ponto depende de revisão — o alerta automático só marca onde olhar.\n\nO QUE FAZER AGORA: Guarde este alerta e acompanhe a leitura detalhada do documento novo.\n\nFonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278\nLeitura automática dos textos oficiais; não substitui orientação jurídica.",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PEC 26/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-15T13:37:30.900143+00:00"
+      },
+      "tamanho": 778,
+      "bandeiras": [
+        "precatório"
+      ],
+      "fantasmas": []
+    }
+  ],
+  "atualizado_em": "2026-12-15T13:37:30.900143+00:00",
   "ultimo_alerta": {
     "alerta_id": "004b045ee9b72a68",
     "apelido": "PL 6155/2026",

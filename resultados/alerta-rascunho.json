@@ -1,7 +1,23 @@
 {
-  "ha_alerta": false,
-  "publicaria": false,
-  "motivo": "nenhuma mudança real detectada nesta corrida",
+  "ha_alerta": true,
+  "alerta_id": "461be5337793a999",
+  "apelido": "PEC 26/2026",
+  "tipo": "relacionado",
+  "quando": "2026-12-15T13:37:30.900143+00:00",
+  "texto": "👀 DE OLHO NO TEXTO — PEC 26: o ajuste fiscal\n\nO QUE MUDOU: Entrou na tramitação um documento novo ligado a PEC 26/2026: RDF 1/0 — Redação Final ao PEC 26/2026 (Fase 1 - CD). Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\nQUEM GANHA E QUEM PERDE: Pontos de atenção no texto oficial: o texto trata de precatórios. A leitura de quem ganha e quem perde com cada ponto depende de revisão — o alerta automático só marca onde olhar.\n\nO QUE FAZER AGORA: Guarde este alerta e acompanhe a leitura detalhada do documento novo.\n\nFonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278\nLeitura automática dos textos oficiais; não substitui orientação jurídica.",
+  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PEC 26/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-15T13:37:30.900143+00:00"
+  },
+  "tamanho": 778,
+  "publicaria": true,
+  "motivo": null,
   "dry_run": false,
-  "fila_tamanho": 0
+  "fila_tamanho": 1
 }
