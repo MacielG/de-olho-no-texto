@@ -1,11 +1,11 @@
 {
-  "quando": "2026-12-15T22:41:56.204733+00:00",
+  "quando": "2026-12-15T23:07:45.404909+00:00",
   "postado": false,
   "alerta_id": "461be5337793a999",
   "post_id": null,
   "permalink_url": null,
-  "page_id": "3057722827895833",
-  "page_name": "Guilherme Maciel",
+  "page_id": null,
+  "page_name": null,
   "fonte": {
     "orgao": "Câmara dos Deputados",
     "proposicao": "PEC 26/2026",
@@ -16,9 +16,8 @@
     "verificado_em": "2026-12-15T13:37:30.900143+00:00"
   },
   "http": {
-    "me": 200,
-    "publicar": 403
+    "me": 401
   },
   "motivo": null,
-  "erro": "POST /feed falhou: {\"error\":{\"message\":\"(#200) If posting to a group, requires app being installed in the group, and \\\\\\n          either publish_to_groups permission with user token, or both pages_read_engagement \\\\\\n          and pages_manage_posts permission with page token; If posting to a page, \\\\\\n          requ"
+  "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: Session has expired on Tuesday, 15-Dec-26 15:00:00 PST. The current time is Tuesday, 15-Dec-26 15:07:45 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"AVIg4TXBPJIjwWz8PQINRKV\"}}"
 }
