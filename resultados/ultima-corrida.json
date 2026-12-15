@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-14T23:37:24.326651+00:00",
+  "quando": "2026-12-15T00:07:27.425910+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-14T23:37:24.326651+00:00"
+        "verificado_em": "2026-12-15T00:07:27.425910+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-14T23:37:24.326651+00:00"
+        "verificado_em": "2026-12-15T00:07:27.425910+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -119,7 +119,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-14T23:37:41.949333+00:00",
+    "quando": "2026-12-15T00:07:42.207773+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -147,12 +147,8 @@
     "pauta/83239/paginas": 1,
     "pauta/83241": 200,
     "pauta/83241/paginas": 1,
-    "pauta/85471": 200,
-    "pauta/85471/paginas": 1,
-    "pauta/85719": 200,
-    "pauta/85719/paginas": 1,
-    "pauta/85735": 200,
-    "pauta/85735/paginas": 1
+    "pauta/85757": 200,
+    "pauta/85757/paginas": 1
   },
   "erros": []
 }
