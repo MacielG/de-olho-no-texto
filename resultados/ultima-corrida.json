@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-15T16:37:24.737047+00:00",
+  "quando": "2026-12-15T17:07:26.077059+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T16:37:24.737047+00:00"
+        "verificado_em": "2026-12-15T17:07:26.077059+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T16:37:24.737047+00:00"
+        "verificado_em": "2026-12-15T17:07:26.077059+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -127,7 +127,7 @@
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-15T16:37:36.133972+00:00",
+    "quando": "2026-12-15T17:07:41.855527+00:00",
     "postado": false,
     "alerta_id": "461be5337793a999",
     "post_id": null,
@@ -147,7 +147,7 @@
       "me": 401
     },
     "motivo": null,
-    "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AEcSTyzEY8379qarMjL_lIT\"}}"
+    "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"Ax6BU97t3taQBe8CPmdWmJO\"}}"
   },
   "http": {
     "PEC 26/2026/detalhe": 200,
