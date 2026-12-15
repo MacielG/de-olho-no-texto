@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-15T19:37:39.138718+00:00",
+  "quando": "2026-12-15T20:07:39.497051+00:00",
   "postado": false,
   "alerta_id": "461be5337793a999",
   "post_id": null,
@@ -19,5 +19,5 @@
     "me": 401
   },
   "motivo": null,
-  "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"AFC3kQck9MCaQKfyWJdKUP0\"}}"
+  "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":460,\"fbtrace_id\":\"ABR4xpYn0YKRLDVdkRatwMo\"}}"
 }
