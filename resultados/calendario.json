@@ -1,19 +1,19 @@
 {
-  "atualizado_em": "2026-12-15T02:37:52.193491+00:00",
-  "eventos_ok": true,
+  "atualizado_em": "2026-12-15T03:07:53.905478+00:00",
+  "eventos_ok": false,
   "com_data": [],
   "sem_data": [
     {
       "apelido": "PEC 26/2026",
       "status": null,
       "data": null,
-      "observacao": "sem data marcada na pauta do Plenário"
+      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
     },
     {
       "apelido": "PL 6155/2026",
       "status": null,
       "data": null,
-      "observacao": "sem data marcada na pauta do Plenário"
+      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-15T02:37:52.193491+00:00",
+  "quando": "2026-12-15T03:07:53.905478+00:00",
   "dry_run": false,
   "baseline": false,
-  "dados_incompletos": false,
-  "aviso": null,
+  "dados_incompletos": true,
+  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T02:37:52.193491+00:00"
+        "verificado_em": "2026-12-15T03:07:53.905478+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-15T02:37:52.193491+00:00"
+        "verificado_em": "2026-12-15T03:07:53.905478+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -113,13 +113,13 @@
   "alerta": {
     "gerado": false,
     "publicaria": false,
-    "motivo": "nenhuma mudança real detectada nesta corrida",
+    "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
     "tamanho": null,
     "fonte": null,
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-15T02:38:06.119656+00:00",
+    "quando": "2026-12-15T03:08:09.753606+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -142,13 +142,9 @@
     "PL 6155/2026/relacionadas": 200,
     "PL 6155/2026/votacoes": 200,
     "PL 6155/2026/senado": 200,
-    "eventos": 200,
-    "pauta/83239": 200,
-    "pauta/83239/paginas": 1,
-    "pauta/83241": 200,
-    "pauta/83241/paginas": 1,
-    "pauta/85757": 200,
-    "pauta/85757/paginas": 1
+    "eventos": 0
   },
-  "erros": []
+  "erros": [
+    "Eventos da Câmara falharam (HTTP 0)"
+  ]
 }
