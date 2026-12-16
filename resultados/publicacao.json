@@ -1,25 +1,13 @@
 {
-  "quando": "2026-12-16T00:38:08.021232+00:00",
-  "postado": true,
-  "alerta_id": "461be5337793a999",
-  "post_id": "1481294121737811_122096732619588864",
-  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096732619588864",
-  "page_id": "1481294121737811",
-  "page_name": "De Olho no Texto",
-  "fonte": {
-    "orgao": "Câmara dos Deputados",
-    "proposicao": "PEC 26/2026",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278",
-    "tipo_link": "inteiro_teor",
-    "dominio_oficial": true,
-    "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-15T13:37:30.900143+00:00"
-  },
-  "http": {
-    "me": 200,
-    "publicar": 200,
-    "verificar": 200
-  },
-  "motivo": null,
+  "quando": "2026-12-16T01:08:05.565087+00:00",
+  "postado": false,
+  "alerta_id": null,
+  "post_id": null,
+  "permalink_url": null,
+  "page_id": null,
+  "page_name": null,
+  "fonte": null,
+  "http": {},
+  "motivo": "nenhum alerta na fila",
   "erro": null
 }
