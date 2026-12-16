@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T00:07:52.691328+00:00",
+  "quando": "2026-12-16T00:37:52.603354+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -48,7 +48,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T00:07:52.691328+00:00"
+        "verificado_em": "2026-12-16T00:37:52.603354+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +95,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T00:07:52.691328+00:00"
+        "verificado_em": "2026-12-16T00:37:52.603354+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -127,13 +127,13 @@
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-16T00:08:05.093850+00:00",
-    "postado": false,
+    "quando": "2026-12-16T00:38:08.021232+00:00",
+    "postado": true,
     "alerta_id": "461be5337793a999",
-    "post_id": null,
-    "permalink_url": null,
-    "page_id": null,
-    "page_name": null,
+    "post_id": "1481294121737811_122096732619588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096732619588864",
+    "page_id": "1481294121737811",
+    "page_name": "De Olho no Texto",
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PEC 26/2026",
@@ -144,10 +144,12 @@
       "verificado_em": "2026-12-15T13:37:30.900143+00:00"
     },
     "http": {
-      "me": 401
+      "me": 200,
+      "publicar": 200,
+      "verificar": 200
     },
     "motivo": null,
-    "erro": "GET /me falhou: {\"error\":{\"message\":\"Error validating access token: Session has expired on Tuesday, 15-Dec-26 15:00:00 PST. The current time is Tuesday, 15-Dec-26 16:08:05 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":463,\"fbtrace_id\":\"Aumd669fwDE78TPA-wdmNK3\"}}"
+    "erro": null
   },
   "http": {
     "PEC 26/2026/detalhe": 200,
