@@ -1,16 +1,16 @@
 {
-  "quando": "2026-12-16T17:37:24.184580+00:00",
+  "quando": "2026-12-16T18:07:31.615985+00:00",
   "dry_run": false,
   "baseline": false,
-  "dados_incompletos": true,
-  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
+  "dados_incompletos": false,
+  "aviso": null,
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "300db32a1dea9dfe",
-    "ef2354535c4c8d69"
+    "4df56a32a4500270",
+    "30b997bbc6165ff9"
   ],
   "pauta_nova": [],
   "pauta_baseline": [],
@@ -52,7 +52,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -70,10 +70,8 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
-      "novidades": [
-        "1 tramitação(ões) nova(s)"
-      ],
+      "mudou": false,
+      "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -101,7 +99,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -109,16 +107,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.\n-Apresentação de Proposição\n+Transformação em Norma Jurídica",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     },
     "PL 2338/2023": {
       "http": {
@@ -130,7 +119,7 @@
       },
       "mudou": true,
       "novidades": [
-        "6 tramitação(ões) nova(s)"
+        "4 documento(s) relacionado(s) novo(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -159,7 +148,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -174,7 +163,7 @@
         "http": 200,
         "extracao": "formato_nao_suportado"
       },
-      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.\n-Apresentação de Requerimento\n+Aprovação de Urgência (154, 155 ou 64 CF)",
+      "diff": "",
       "bandeiras": [
         "CNJ"
       ],
@@ -217,7 +206,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -230,21 +219,19 @@
     "PEC 32/2015": {
       "http": {
         "detalhe": 200,
-        "tramitacoes": 0,
+        "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "tramitacoes"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
-          "paginas": 0,
-          "links": false,
+          "paginas": 1,
+          "links": true,
           "truncado": false
         },
         "relacionadas": {
@@ -266,11 +253,11 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
-        "tramitacoes": false,
+        "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
         "senado": true
@@ -313,7 +300,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -331,8 +318,11 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
-      "novidades": [],
+      "mudou": true,
+      "novidades": [
+        "1 documento(s) relacionado(s) novo(s)",
+        "17 tramitação(ões) nova(s)"
+      ],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -360,7 +350,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -370,41 +360,50 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.\n-Recebimento - Relator(a)\n+Discussão (Plenário)",
+      "bandeiras": [],
+      "fantasmas": []
     }
   },
   "calendario": {
-    "com_data": 3,
+    "com_data": 4,
     "sem_data": 5
   },
   "alerta": {
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 616,
+    "tamanho": 554,
     "fonte": {
       "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 6155/2026",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "proposicao": "PL 2338/2023",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
       "verificado_em": "2026-12-16T17:37:24.184580+00:00"
     },
-    "fila_tamanho": 2
+    "fila_tamanho": 3
   },
   "postagem": {
-    "quando": "2026-12-16T17:38:03.634671+00:00",
+    "quando": "2026-12-16T18:08:10.160190+00:00",
     "postado": true,
-    "alerta_id": "300db32a1dea9dfe",
-    "post_id": "1481294121737811_122097330009588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097330009588864",
+    "alerta_id": "ef2354535c4c8d69",
+    "post_id": "1481294121737811_122097347841588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097347841588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
       "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 6155/2026",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "proposicao": "PL 2338/2023",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
@@ -440,7 +439,7 @@
     "PL 4675/2025/votacoes": 200,
     "PL 4675/2025/senado": 200,
     "PEC 32/2015/detalhe": 200,
-    "PEC 32/2015/tramitacoes": 0,
+    "PEC 32/2015/tramitacoes": 200,
     "PEC 32/2015/relacionadas": 200,
     "PEC 32/2015/votacoes": 200,
     "PEC 32/2015/senado": 200,
@@ -460,7 +459,5 @@
     "pauta/85774": 200,
     "pauta/85774/paginas": 1
   },
-  "erros": [
-    "PEC 32/2015: dados incompletos — tramitacoes HTTP 0; sem afirmação de mudança nesta corrida"
-  ]
+  "erros": []
 }

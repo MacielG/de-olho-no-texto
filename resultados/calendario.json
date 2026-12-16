@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T17:37:24.184580+00:00",
+  "atualizado_em": "2026-12-16T18:07:31.615985+00:00",
   "eventos_ok": true,
   "com_data": [
     {
@@ -17,6 +17,14 @@
       "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
       "ordem": 18,
       "via": "pauta"
+    },
+    {
+      "apelido": "PL 1893/2026",
+      "evento_id": 85774,
+      "data": "2026-12-16",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 26,
+      "via": "requerimento"
     },
     {
       "apelido": "PL 1893/2026",

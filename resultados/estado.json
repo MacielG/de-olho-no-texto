@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "0f938f91982258dc3c4a99f8155d18621adbdfd53f29752eae57233edf3088ec",
+      "hash": "023d3cbe415ab412a7bbcc718894e4427dab32a0539b6fb7fd3271731ff833f1",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,7 +208,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-16T12:00",
@@ -470,7 +470,11 @@
         "2666623",
         "2666624",
         "2666628",
-        "2666629"
+        "2666629",
+        "2666663",
+        "2666664",
+        "2666665",
+        "2666667"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -862,7 +866,7 @@
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
-      "hash": "bc5ad2a0aa9f4711ea0e9b7ca977c012710583f5eb8a05bb5ecebe2481b85384",
+      "hash": "c0cb6b481a7b718f5f563f8310c75556c77bf3bde3882d3b4dec7f19a0b1f0d4",
       "status": null,
       "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
@@ -874,12 +878,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-15T21:16",
-        "descricao": "Recebimento - Relator(a)",
-        "orgao": "MESA"
+        "dataHora": "2026-12-16T12:00",
+        "descricao": "Discussão (Plenário)",
+        "orgao": "PLEN"
       },
       "relacionadas_conhecidas": [
         "2617324",
@@ -943,7 +947,8 @@
         "2665823",
         "2665902",
         "2665903",
-        "2665925"
+        "2665925",
+        "2666668"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -984,11 +989,11 @@
   ],
   "fila_alertas": [
     {
-      "id": "ef2354535c4c8d69",
+      "id": "4df56a32a4500270",
       "apelido": "PL 2338/2023",
-      "tipo": "tramitacao",
-      "quando": "2026-12-16T17:37:24.184580+00:00",
-      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nNova tramitação em 16/12/2026 às 12:00: Aprovação de Urgência (154, 155 ou 64 CF) (PLEN).\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a próxima etapa.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "tipo": "relacionado",
+      "quando": "2026-12-16T18:07:31.615985+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: DTQ 1/0 — Destaque de Emenda - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
       "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
       "fonte": {
         "orgao": "Câmara dos Deputados",
@@ -997,22 +1002,42 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
       },
-      "tamanho": 554,
+      "tamanho": 698,
       "bandeiras": [
         "CNJ"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "30b997bbc6165ff9",
+      "apelido": "PL 1893/2026",
+      "tipo": "relacionado",
+      "quando": "2026-12-16T18:07:31.615985+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. André Figueiredo (PDT/CE) pela:\r\n• Comissão de Trabalho, que conclui pela aprovação das Emendas de Plenário nºs 1, 2 e 6, na forma da Subemen. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 1893/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T18:07:31.615985+00:00"
+      },
+      "tamanho": 938,
+      "bandeiras": [],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-16T17:37:24.184580+00:00",
+  "atualizado_em": "2026-12-16T18:07:31.615985+00:00",
   "ultimo_alerta": {
-    "alerta_id": "300db32a1dea9dfe",
-    "apelido": "PL 6155/2026",
+    "alerta_id": "ef2354535c4c8d69",
+    "apelido": "PL 2338/2023",
     "tipo": "tramitacao",
-    "post_id": "1481294121737811_122097330009588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097330009588864",
-    "quando": "2026-12-16T17:38:03.634671+00:00"
+    "post_id": "1481294121737811_122097347841588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097347841588864",
+    "quando": "2026-12-16T18:08:10.160190+00:00"
   }
 }
