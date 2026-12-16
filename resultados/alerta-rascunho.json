@@ -1,7 +1,23 @@
 {
-  "ha_alerta": false,
-  "publicaria": false,
-  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
+  "ha_alerta": true,
+  "alerta_id": "300db32a1dea9dfe",
+  "apelido": "PL 6155/2026",
+  "tipo": "tramitacao",
+  "quando": "2026-12-16T17:37:24.184580+00:00",
+  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 6155/2026 — PL 6155: big tech, banco e o detalhe escondido**\n\n📌 O que aconteceu\nNova tramitação em 15/12/2026 às 00:00: Transformação em Norma Jurídica (MESA).\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a próxima etapa.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PL 6155/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+  },
+  "tamanho": 616,
+  "publicaria": true,
+  "motivo": null,
   "dry_run": false,
-  "fila_tamanho": 0
+  "fila_tamanho": 2
 }

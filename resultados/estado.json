@@ -36,7 +36,7 @@
     },
     "PL 6155/2026": {
       "camara_id": 2662639,
-      "hash": "4ad3bf206c7d137091b7d7ef5fbb4395d680e1f4812f5a053f3740a5c34d098d",
+      "hash": "bb5c3ad5d66eadffaa5e06146d6212fa5c4c44107cd0d14326928733a41b767c",
       "status": null,
       "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
@@ -48,11 +48,11 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-11T14:08",
-        "descricao": "Apresentação de Proposição",
+        "dataHora": "2026-12-15T00:00",
+        "descricao": "Transformação em Norma Jurídica",
         "orgao": "MESA"
       },
       "relacionadas_conhecidas": [
@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "f479834ede19ea1586ee41bda5043d453e8c6428c483c8f385ecad064744da34",
+      "hash": "0f938f91982258dc3c4a99f8155d18621adbdfd53f29752eae57233edf3088ec",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,12 +208,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-15T19:52",
-        "descricao": "Apresentação de Requerimento",
-        "orgao": "MESA"
+        "dataHora": "2026-12-16T12:00",
+        "descricao": "Aprovação de Urgência (154, 155 ou 64 CF)",
+        "orgao": "PLEN"
       },
       "relacionadas_conhecidas": [
         "2489143",
@@ -982,14 +982,37 @@
       "chave": "85774:2617268"
     }
   ],
-  "fila_alertas": [],
-  "atualizado_em": "2026-12-16T17:07:31.072337+00:00",
+  "fila_alertas": [
+    {
+      "id": "ef2354535c4c8d69",
+      "apelido": "PL 2338/2023",
+      "tipo": "tramitacao",
+      "quando": "2026-12-16T17:37:24.184580+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nNova tramitação em 16/12/2026 às 12:00: Aprovação de Urgência (154, 155 ou 64 CF) (PLEN).\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a próxima etapa.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+      },
+      "tamanho": 554,
+      "bandeiras": [
+        "CNJ"
+      ],
+      "fantasmas": []
+    }
+  ],
+  "atualizado_em": "2026-12-16T17:37:24.184580+00:00",
   "ultimo_alerta": {
-    "alerta_id": "d6316bc1be68d51d",
-    "apelido": "PL 2338/2023",
-    "tipo": "relacionado",
-    "post_id": "1481294121737811_122097277161588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097277161588864",
-    "quando": "2026-12-16T16:08:02.540339+00:00"
+    "alerta_id": "300db32a1dea9dfe",
+    "apelido": "PL 6155/2026",
+    "tipo": "tramitacao",
+    "post_id": "1481294121737811_122097330009588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097330009588864",
+    "quando": "2026-12-16T17:38:03.634671+00:00"
   }
 }

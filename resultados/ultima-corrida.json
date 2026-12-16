@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T17:07:31.072337+00:00",
+  "quando": "2026-12-16T17:37:24.184580+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": true,
@@ -7,8 +7,11 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": false,
-  "novos_alertas": [],
+  "mudanca_detectada": true,
+  "novos_alertas": [
+    "300db32a1dea9dfe",
+    "ef2354535c4c8d69"
+  ],
   "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
@@ -49,7 +52,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -62,21 +65,21 @@
     "PL 6155/2026": {
       "http": {
         "detalhe": 200,
-        "tramitacoes": 0,
+        "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": null,
-      "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "tramitacoes"
+      "mudou": true,
+      "novidades": [
+        "1 tramitação(ões) nova(s)"
       ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
-          "paginas": 0,
-          "links": false,
+          "paginas": 1,
+          "links": true,
           "truncado": false
         },
         "relacionadas": {
@@ -98,15 +101,24 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
-        "tramitacoes": false,
+        "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.\n-Apresentação de Proposição\n+Transformação em Norma Jurídica",
+      "bandeiras": [],
+      "fantasmas": []
     },
     "PL 2338/2023": {
       "http": {
@@ -116,8 +128,10 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
-      "novidades": [],
+      "mudou": true,
+      "novidades": [
+        "6 tramitação(ões) nova(s)"
+      ],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -145,7 +159,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -153,7 +167,18 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.\n-Apresentação de Requerimento\n+Aprovação de Urgência (154, 155 ou 64 CF)",
+      "bandeiras": [
+        "CNJ"
+      ],
+      "fantasmas": []
     },
     "PL 4675/2025": {
       "http": {
@@ -192,7 +217,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -205,19 +230,21 @@
     "PEC 32/2015": {
       "http": {
         "detalhe": 200,
-        "tramitacoes": 200,
+        "tramitacoes": 0,
         "relacionadas": 200,
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
+      "mudou": null,
       "novidades": [],
-      "dados_completos": true,
-      "fontes_falharam": [],
+      "dados_completos": false,
+      "fontes_falharam": [
+        "tramitacoes"
+      ],
       "paginacao": {
         "tramitacoes": {
-          "paginas": 1,
-          "links": true,
+          "paginas": 0,
+          "links": false,
           "truncado": false
         },
         "relacionadas": {
@@ -239,11 +266,11 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
-        "tramitacoes": true,
+        "tramitacoes": false,
         "relacionadas": true,
         "votacoes": true,
         "senado": true
@@ -286,7 +313,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -333,7 +360,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:07:31.072337+00:00"
+        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -351,24 +378,44 @@
     "sem_data": 5
   },
   "alerta": {
-    "gerado": false,
-    "publicaria": false,
-    "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
-    "tamanho": null,
-    "fonte": null,
-    "fila_tamanho": 0
+    "gerado": true,
+    "publicaria": true,
+    "motivo": null,
+    "tamanho": 616,
+    "fonte": {
+      "orgao": "Câmara dos Deputados",
+      "proposicao": "PL 6155/2026",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "tipo_link": "inteiro_teor",
+      "dominio_oficial": true,
+      "origem": "api_camara_detalhe",
+      "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+    },
+    "fila_tamanho": 2
   },
   "postagem": {
-    "quando": "2026-12-16T17:08:15.544529+00:00",
-    "postado": false,
-    "alerta_id": null,
-    "post_id": null,
-    "permalink_url": null,
-    "page_id": null,
-    "page_name": null,
-    "fonte": null,
-    "http": {},
-    "motivo": "nenhum alerta na fila",
+    "quando": "2026-12-16T17:38:03.634671+00:00",
+    "postado": true,
+    "alerta_id": "300db32a1dea9dfe",
+    "post_id": "1481294121737811_122097330009588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097330009588864",
+    "page_id": "1481294121737811",
+    "page_name": "De Olho no Texto",
+    "fonte": {
+      "orgao": "Câmara dos Deputados",
+      "proposicao": "PL 6155/2026",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "tipo_link": "inteiro_teor",
+      "dominio_oficial": true,
+      "origem": "api_camara_detalhe",
+      "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+    },
+    "http": {
+      "me": 200,
+      "publicar": 200,
+      "verificar": 200
+    },
+    "motivo": null,
     "erro": null
   },
   "http": {
@@ -378,7 +425,7 @@
     "PEC 26/2026/votacoes": 200,
     "PEC 26/2026/senado": 200,
     "PL 6155/2026/detalhe": 200,
-    "PL 6155/2026/tramitacoes": 0,
+    "PL 6155/2026/tramitacoes": 200,
     "PL 6155/2026/relacionadas": 200,
     "PL 6155/2026/votacoes": 200,
     "PL 6155/2026/senado": 200,
@@ -393,7 +440,7 @@
     "PL 4675/2025/votacoes": 200,
     "PL 4675/2025/senado": 200,
     "PEC 32/2015/detalhe": 200,
-    "PEC 32/2015/tramitacoes": 200,
+    "PEC 32/2015/tramitacoes": 0,
     "PEC 32/2015/relacionadas": 200,
     "PEC 32/2015/votacoes": 200,
     "PEC 32/2015/senado": 200,
@@ -414,6 +461,6 @@
     "pauta/85774/paginas": 1
   },
   "erros": [
-    "PL 6155/2026: dados incompletos — tramitacoes HTTP 0; sem afirmação de mudança nesta corrida"
+    "PEC 32/2015: dados incompletos — tramitacoes HTTP 0; sem afirmação de mudança nesta corrida"
   ]
 }
