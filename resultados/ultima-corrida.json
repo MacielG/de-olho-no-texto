@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T15:37:24.930771+00:00",
+  "quando": "2026-12-16T16:07:26.103331+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,7 +9,7 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "258d587bf4b0310e"
+    "d6316bc1be68d51d"
   ],
   "pauta_nova": [],
   "pauta_baseline": [],
@@ -51,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -98,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -118,7 +118,7 @@
       },
       "mudou": true,
       "novidades": [
-        "4 documento(s) relacionado(s) novo(s)"
+        "2 documento(s) relacionado(s) novo(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -147,7 +147,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -205,7 +205,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -252,7 +252,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -299,7 +299,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -346,7 +346,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -367,7 +367,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 804,
+    "tamanho": 725,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 2338/2023",
@@ -375,16 +375,16 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+      "verificado_em": "2026-12-16T16:07:26.103331+00:00"
     },
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-16T15:37:58.588478+00:00",
+    "quando": "2026-12-16T16:08:02.540339+00:00",
     "postado": true,
-    "alerta_id": "258d587bf4b0310e",
-    "post_id": "1481294121737811_122097258963588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097258963588864",
+    "alerta_id": "d6316bc1be68d51d",
+    "post_id": "1481294121737811_122097277161588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097277161588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -394,7 +394,7 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T15:37:24.930771+00:00"
+      "verificado_em": "2026-12-16T16:07:26.103331+00:00"
     },
     "http": {
       "me": 200,
@@ -441,6 +441,8 @@
     "PL 1893/2026/votacoes": 200,
     "PL 1893/2026/senado": 200,
     "eventos": 200,
+    "pauta/83239": 200,
+    "pauta/83239/paginas": 1,
     "pauta/85774": 200,
     "pauta/85774/paginas": 1
   },
