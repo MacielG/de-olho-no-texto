@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T21:07:25.586925+00:00",
+  "quando": "2026-12-16T21:37:29.422521+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,8 +7,10 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": false,
-  "novos_alertas": [],
+  "mudanca_detectada": true,
+  "novos_alertas": [
+    "df185b01c2716064"
+  ],
   "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
@@ -49,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -96,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -143,7 +145,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -190,7 +192,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -237,7 +239,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -284,7 +286,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -302,8 +304,11 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
-      "novidades": [],
+      "mudou": true,
+      "novidades": [
+        "1 documento(s) relacionado(s) novo(s)",
+        "1 tramitação(ões) nova(s)"
+      ],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -331,7 +336,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:07:25.586925+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -341,7 +346,16 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.\n-Discussão (Plenário)\n+Recebimento - Redação Final",
+      "bandeiras": [],
+      "fantasmas": []
     }
   },
   "calendario": {
@@ -362,13 +376,13 @@
       "origem": "api_camara_detalhe",
       "verificado_em": "2026-12-16T18:07:31.615985+00:00"
     },
-    "fila_tamanho": 4
+    "fila_tamanho": 5
   },
   "postagem": {
-    "quando": "2026-12-16T21:08:09.917944+00:00",
+    "quando": "2026-12-16T21:38:11.721705+00:00",
     "postado": false,
     "alerta_id": "30b997bbc6165ff9",
-    "post_id": "1481294121737811_122097476067588864",
+    "post_id": "1481294121737811_122097495303588864",
     "permalink_url": null,
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
@@ -387,7 +401,7 @@
       "verificar": 200
     },
     "motivo": null,
-    "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097476067588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
+    "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097495303588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
   },
   "http": {
     "PEC 26/2026/detalhe": 200,

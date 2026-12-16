@@ -868,7 +868,7 @@
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
-      "hash": "d09777d0c1575661b7a3fc434361abd018ffe7533f55c639dbc4c12050af5e4b",
+      "hash": "030035d48acaa22a6e6b35fa011818cd60e67bf0e12493d7cf8361c2c4f8537d",
       "status": null,
       "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
@@ -880,12 +880,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T18:37:29.063057+00:00"
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-16T12:00",
-        "descricao": "Discussão (Plenário)",
-        "orgao": "PLEN"
+        "dataHora": "2026-12-16T18:27",
+        "descricao": "Recebimento - Redação Final",
+        "orgao": "MESA"
       },
       "relacionadas_conhecidas": [
         "2617324",
@@ -952,7 +952,8 @@
         "2665925",
         "2666668",
         "2666677",
-        "2666686"
+        "2666686",
+        "2666855"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1075,9 +1076,29 @@
         "CNJ"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "df185b01c2716064",
+      "apelido": "PL 1893/2026",
+      "tipo": "relacionado",
+      "quando": "2026-12-16T21:37:29.422521+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 1893/2026: RDF 1/0 — Redação Final ao PL 1893/2026. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 1893/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
+      },
+      "tamanho": 767,
+      "bandeiras": [],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-16T21:07:25.586925+00:00",
+  "atualizado_em": "2026-12-16T21:37:29.422521+00:00",
   "ultimo_alerta": {
     "alerta_id": "4df56a32a4500270",
     "apelido": "PL 2338/2023",
