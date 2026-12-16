@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "00dacc0d8a101d84e01fffb9df732ab2f89e9e14a6a468df4fa62022b0429631",
+      "hash": "6043d75c238c3c0ff6489291c746d0e2a056a2bd78e8c2927f6cf34783a70824",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,7 +208,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T13:37:25.456389+00:00"
+        "verificado_em": "2026-12-16T14:07:25.041266+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-15T19:52",
@@ -461,7 +461,9 @@
         "2665809",
         "2665839",
         "2665879",
-        "2666478"
+        "2666478",
+        "2666523",
+        "2666524"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -974,13 +976,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-16T13:37:25.456389+00:00",
+  "atualizado_em": "2026-12-16T14:07:25.041266+00:00",
   "ultimo_alerta": {
-    "alerta_id": "e714fa86720d112c",
+    "alerta_id": "db29890120622931",
     "apelido": "PL 2338/2023",
     "tipo": "relacionado",
-    "post_id": "1481294121737811_122097175815588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097175815588864",
-    "quando": "2026-12-16T13:38:05.591841+00:00"
+    "post_id": "1481294121737811_122097196101588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097196101588864",
+    "quando": "2026-12-16T14:08:05.461266+00:00"
   }
 }
