@@ -253,13 +253,16 @@ class TestMotor(unittest.TestCase):
             self.assertTrue(rasc["ha_alerta"])
             self.assertTrue(rasc["publicaria"])
             self.assertEqual(rasc["tipo"], "tramitacao")
-            self.assertIn("O QUE MUDOU:", rasc["texto"])
-            self.assertIn("QUEM GANHA E QUEM PERDE:", rasc["texto"])
-            self.assertIn("O QUE FAZER AGORA:", rasc["texto"])
+            self.assertIn("🚨 MUDOU NO CONGRESSO", rasc["texto"])
+            self.assertIn("**PEC 26/2026 —", rasc["texto"])
+            self.assertIn("📌 O que aconteceu", rasc["texto"])
+            self.assertIn("⚠️ O detalhe escondido", rasc["texto"])
+            self.assertIn("👀 Por que isso importa pra você", rasc["texto"])
+            self.assertIn("🔎 Confira você mesmo", rasc["texto"])
             self.assertIn("Fonte oficial:", rasc["texto"])
             self.assertIn("2º turno", rasc["texto"])
             self.assertIn(LINK_PEC, rasc["texto"])
-            self.assertLessEqual(len(rasc["texto"]), 900)
+            self.assertLessEqual(len(rasc["texto"]), 1200)
             self.assertEqual(len(estado["fila_alertas"]), 1)
 
     def test_b_fonte_registrada_no_pipeline(self):
@@ -382,8 +385,9 @@ class TestMotor(unittest.TestCase):
             self.assertIn("requerimento", rasc["texto"].lower())
 
     def test_rodape_honesto_sem_ia(self):
-        """O rodapé do alerta descreve o processo real: o motor v0 é
-        determinístico, sem IA — não pode dizer 'assistida por IA'."""
+        """A assinatura do modelo novo (aprovado em 15/12/2026) é um
+        slogan da página: não afirma IA nem revisão humana — o motor v0
+        é determinístico e o texto não pode dizer 'assistida por IA'."""
         with tempfile.TemporaryDirectory() as tmp:
             base = _tramitacoes(
                 ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
@@ -394,12 +398,59 @@ class TestMotor(unittest.TestCase):
             _, _, rasc, _, _ = rodar(
                 montar_rotas(tram_pec=novo, rel_pec=_relacionadas()), tmp)
             self.assertTrue(rasc["ha_alerta"])
-            self.assertIn("Leitura automática dos textos oficiais",
-                          rasc["texto"])
+            self.assertIn("*De Olho no Texto: a gente lê o texto oficial "
+                          "antes de virar lei", rasc["texto"])
             self.assertNotIn("assistida por IA", rasc["texto"])
             self.assertNotIn("inteligência artificial",
                              rasc["texto"].lower())
-            self.assertLessEqual(len(rasc["texto"]), 900)
+            self.assertLessEqual(len(rasc["texto"]), 1200)
+
+    def test_modelo_novo_com_ponto_de_atencao(self):
+        """Modelo aprovado em 15/12/2026, com ponto de atenção: todos os
+        blocos presentes, detalhe = ponto detectado, sem a frase antiga
+        'depende de revisão' e sem os rótulos do template anterior."""
+        texto = motor.montar_alerta(
+            "PEC 26/2026", "tema de teste", "tramitacao",
+            "Nova tramitação em 11/12/2026 às 21:40: aprovada em 2º "
+            "turno (PLEN).",
+            "Guarde este alerta e acompanhe a próxima etapa.",
+            [], [{"descricao": "o texto cita o art. 149, § 5º da "
+                               "Constituição, que ainda não existe"}],
+            LINK_PEC)
+        self.assertTrue(texto.startswith("🚨 MUDOU NO CONGRESSO"))
+        self.assertIn("**PEC 26/2026 — tema de teste**", texto)
+        self.assertIn("📌 O que aconteceu", texto)
+        self.assertIn("aprovada em 2º turno", texto)
+        self.assertIn("⚠️ O detalhe escondido", texto)
+        self.assertIn("art. 149, § 5º", texto)
+        self.assertIn("👀 Por que isso importa pra você", texto)
+        self.assertIn("Guarde este alerta", texto)
+        self.assertIn("🔎 Confira você mesmo", texto)
+        self.assertIn(f"Fonte oficial: Câmara dos Deputados — {LINK_PEC}",
+                      texto)
+        self.assertTrue(texto.endswith(motor.RODAPE))
+        self.assertNotIn("depende de revisão", texto)
+        self.assertNotIn("QUEM GANHA E QUEM PERDE", texto)
+        self.assertNotIn("O QUE MUDOU:", texto)
+        self.assertLessEqual(len(texto), 1200)
+
+    def test_modelo_novo_sem_ponto_de_atencao(self):
+        """Sem ponto detectado, o bloco ⚠️ traz a frase honesta do modelo
+        novo — nunca detalhe inventado nem 'depende de revisão'."""
+        texto = motor.montar_alerta(
+            "PL 6155/2026", "tema de teste", "tramitacao",
+            "Nova tramitação em 11/12/2026 às 10:00: recebido na "
+            "comissão (CFT).",
+            "Guarde este alerta e acompanhe a próxima etapa.",
+            [], [], LINK_PL)
+        self.assertIn("⚠️ O detalhe escondido", texto)
+        self.assertIn("Nenhum detalhe escondido detectado neste trecho",
+                      texto)
+        self.assertIn("o texto completo está na fonte oficial", texto)
+        self.assertNotIn("depende de revisão", texto)
+        self.assertIn(LINK_PL, texto)
+        self.assertTrue(texto.endswith(motor.RODAPE))
+        self.assertLessEqual(len(texto), 1200)
 
     def test_e_sem_link_oficial_rascunho_sem_postar(self):
         """(e) Sem urlInteiroTeor e sem uri -> rascunho, publicaria=false."""

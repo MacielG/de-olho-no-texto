@@ -171,12 +171,13 @@ REFERENCIAS_FANTASMA = [
      "não existe — só passa a existir se a PEC 26 for aprovada"),
 ]
 
-RODAPE = ("Leitura automática dos textos oficiais; não substitui "
-          "orientação jurídica.")
-# Nota sobre o rodapé: o template aprovado trazia "assistida por IA e
-# revisada", mas o motor v0 é determinístico (sem IA) — o rodapé descreve
-# o processo real. Quando a camada 4 (IA) existir, o rodapé passa a
-# descrever o processo real daquele momento.
+RODAPE = ("*De Olho no Texto: a gente lê o texto oficial antes de "
+          "virar lei, pra você não descobrir depois.*")
+# Nota sobre o rodapé: assinatura fixa do modelo aprovado pelo Guilherme
+# em 15/12/2026. É um slogan da página — não afirma IA nem revisão humana,
+# então continua honesto para o motor v0 determinístico. (O rodapé antigo
+# dizia "Leitura automática dos textos oficiais; não substitui orientação
+# jurídica" e saiu junto com o template antigo.)
 
 DOMINIOS_OFICIAIS = (
     "camara.leg.br",
@@ -517,42 +518,45 @@ def buscar_texto_inteiro(client, url):
 
 def montar_alerta(apelido, tema, tipo, fato, acao, bandeiras, fantasmas, link,
                   orgao="Câmara dos Deputados"):
-    """Monta o alerta no template fixo (700–900 caracteres, sem inventar
-    nada). Devolve o texto. O tamanho final é registrado no rascunho."""
+    """Monta o alerta no modelo aprovado pelo Guilherme em 15/12/2026
+    (até ~1.200 caracteres, sem inventar nada — todos os blocos vêm dos
+    campos existentes: fato, ação e pontos de atenção detectados).
+    Devolve o texto. O tamanho final é registrado no rascunho."""
     if fantasmas or bandeiras:
         pontos = [f["descricao"] for f in fantasmas]
         pontos += [b["fragmento"] for b in bandeiras]
-        ganha_perde = (
-            "Pontos de atenção no texto oficial: " + "; ".join(pontos) + ". "
-            "A leitura de quem ganha e quem perde com cada ponto depende de "
-            "revisão — o alerta automático só marca onde olhar.")
+        detalhe = "; ".join(pontos) + "."
     else:
-        ganha_perde = (
-            "O radar automático não detectou nenhum ponto de atenção neste "
-            "trecho. A leitura detalhada depende de revisão.")
+        detalhe = ("Nenhum detalhe escondido detectado neste trecho — "
+                   "o texto completo está na fonte oficial.")
     partes = [
-        f"👀 DE OLHO NO TEXTO — {tema}",
+        "🚨 MUDOU NO CONGRESSO",
+        f"**{apelido} — {tema}**",
         "",
-        f"O QUE MUDOU: {fato}",
+        "📌 O que aconteceu",
+        fato,
         "",
-        f"QUEM GANHA E QUEM PERDE: {ganha_perde}",
+        "⚠️ O detalhe escondido",
+        detalhe,
         "",
-        f"O QUE FAZER AGORA: {acao}",
+        "👀 Por que isso importa pra você",
+        acao,
         "",
-        f"Fonte oficial: {orgao}, {apelido} — {link}",
+        "🔎 Confira você mesmo",
+        f"Fonte oficial: {orgao} — {link}",
+        "",
         RODAPE,
     ]
     texto = "\n".join(partes)
-    # Encurta só o meio se passar de 900 caracteres; nunca corta o link
-    # nem o rodapé.
-    if len(texto) > 900:
-        excesso = len(texto) - 900
-        meio = ganha_perde
-        if len(meio) > excesso + 3:
-            ganha_perde = meio[:len(meio) - excesso - 3].rstrip() + "…"
+    # Encurta só o meio (o detalhe) se passar de 1.200 caracteres; nunca
+    # corta o link nem a assinatura.
+    if len(texto) > 1200:
+        excesso = len(texto) - 1200
+        if len(detalhe) > excesso + 3:
+            detalhe = detalhe[:len(detalhe) - excesso - 3].rstrip() + "…"
         else:
-            ganha_perde = "Veja os pontos de atenção na fonte oficial."
-        partes[4] = f"QUEM GANHA E QUEM PERDE: {ganha_perde}"
+            detalhe = "Veja os pontos de atenção na fonte oficial."
+        partes[7] = detalhe
         texto = "\n".join(partes)
     return texto
 
