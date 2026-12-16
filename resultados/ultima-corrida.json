@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T16:07:26.103331+00:00",
+  "quando": "2026-12-16T16:37:24.869195+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,10 +7,8 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": true,
-  "novos_alertas": [
-    "d6316bc1be68d51d"
-  ],
+  "mudanca_detectada": false,
+  "novos_alertas": [],
   "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
@@ -51,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -98,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -116,10 +114,8 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
-      "novidades": [
-        "2 documento(s) relacionado(s) novo(s)"
-      ],
+      "mudou": false,
+      "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -147,7 +143,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -155,18 +151,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [
-        "CNJ"
-      ],
-      "fantasmas": []
+      }
     },
     "PL 4675/2025": {
       "http": {
@@ -205,7 +190,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -252,7 +237,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -299,7 +284,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -346,7 +331,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T16:07:26.103331+00:00"
+        "verificado_em": "2026-12-16T16:37:24.869195+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -364,44 +349,24 @@
     "sem_data": 5
   },
   "alerta": {
-    "gerado": true,
-    "publicaria": true,
-    "motivo": null,
-    "tamanho": 725,
-    "fonte": {
-      "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 2338/2023",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-      "tipo_link": "inteiro_teor",
-      "dominio_oficial": true,
-      "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T16:07:26.103331+00:00"
-    },
-    "fila_tamanho": 1
+    "gerado": false,
+    "publicaria": false,
+    "motivo": "nenhuma mudança real detectada nesta corrida",
+    "tamanho": null,
+    "fonte": null,
+    "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-16T16:08:02.540339+00:00",
-    "postado": true,
-    "alerta_id": "d6316bc1be68d51d",
-    "post_id": "1481294121737811_122097277161588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097277161588864",
-    "page_id": "1481294121737811",
-    "page_name": "De Olho no Texto",
-    "fonte": {
-      "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 2338/2023",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-      "tipo_link": "inteiro_teor",
-      "dominio_oficial": true,
-      "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T16:07:26.103331+00:00"
-    },
-    "http": {
-      "me": 200,
-      "publicar": 200,
-      "verificar": 200
-    },
-    "motivo": null,
+    "quando": "2026-12-16T16:38:02.666375+00:00",
+    "postado": false,
+    "alerta_id": null,
+    "post_id": null,
+    "permalink_url": null,
+    "page_id": null,
+    "page_name": null,
+    "fonte": null,
+    "http": {},
+    "motivo": "nenhum alerta na fila",
     "erro": null
   },
   "http": {
