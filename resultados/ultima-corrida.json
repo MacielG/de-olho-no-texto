@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T03:07:53.614347+00:00",
+  "quando": "2026-12-16T03:37:51.929625+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -49,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -96,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -143,7 +143,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -190,7 +190,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -237,7 +237,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -284,7 +284,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -331,7 +331,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
+        "verificado_em": "2026-12-16T03:37:51.929625+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -349,44 +349,24 @@
     "sem_data": 5
   },
   "alerta": {
-    "gerado": true,
-    "publicaria": true,
-    "motivo": null,
-    "tamanho": 657,
-    "fonte": {
-      "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 1893/2026",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-      "tipo_link": "inteiro_teor",
-      "dominio_oficial": true,
-      "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T02:37:52.776616+00:00"
-    },
-    "fila_tamanho": 1
+    "gerado": false,
+    "publicaria": false,
+    "motivo": "nenhuma mudança real detectada nesta corrida",
+    "tamanho": null,
+    "fonte": null,
+    "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-16T03:08:29.673466+00:00",
-    "postado": true,
-    "alerta_id": "38ed5544b2ca0c14",
-    "post_id": "1481294121737811_122096801373588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096801373588864",
-    "page_id": "1481294121737811",
-    "page_name": "De Olho no Texto",
-    "fonte": {
-      "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 1893/2026",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-      "tipo_link": "inteiro_teor",
-      "dominio_oficial": true,
-      "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T02:37:52.776616+00:00"
-    },
-    "http": {
-      "me": 200,
-      "publicar": 200,
-      "verificar": 200
-    },
-    "motivo": null,
+    "quando": "2026-12-16T03:38:27.415221+00:00",
+    "postado": false,
+    "alerta_id": null,
+    "post_id": null,
+    "permalink_url": null,
+    "page_id": null,
+    "page_name": null,
+    "fonte": null,
+    "http": {},
+    "motivo": "nenhum alerta na fila",
     "erro": null
   },
   "http": {

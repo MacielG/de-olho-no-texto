@@ -1,25 +1,13 @@
 {
-  "quando": "2026-12-16T03:08:29.673466+00:00",
-  "postado": true,
-  "alerta_id": "38ed5544b2ca0c14",
-  "post_id": "1481294121737811_122096801373588864",
-  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096801373588864",
-  "page_id": "1481294121737811",
-  "page_name": "De Olho no Texto",
-  "fonte": {
-    "orgao": "Câmara dos Deputados",
-    "proposicao": "PL 1893/2026",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-    "tipo_link": "inteiro_teor",
-    "dominio_oficial": true,
-    "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-16T02:37:52.776616+00:00"
-  },
-  "http": {
-    "me": 200,
-    "publicar": 200,
-    "verificar": 200
-  },
-  "motivo": null,
+  "quando": "2026-12-16T03:38:27.415221+00:00",
+  "postado": false,
+  "alerta_id": null,
+  "post_id": null,
+  "permalink_url": null,
+  "page_id": null,
+  "page_name": null,
+  "fonte": null,
+  "http": {},
+  "motivo": "nenhum alerta na fila",
   "erro": null
 }
