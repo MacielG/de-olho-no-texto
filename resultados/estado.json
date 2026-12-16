@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "5ada51a5169524a91438db76c1129bb0868f95e7e954825c109abf9ebee16ed2",
+      "hash": "b89ebb5a1db148991985e7493887a0dc6b47651e5bfee10b8da22b26e004c589",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,10 +208,10 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:07:25.004020+00:00"
+        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-16T18:44",
+        "dataHora": "2026-12-16T19:12",
         "descricao": "Recebimento - Relator(a)",
         "orgao": "MESA"
       },
@@ -477,7 +477,8 @@
         "2666667",
         "2666697",
         "2666747",
-        "2666868"
+        "2666868",
+        "2666898"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -869,7 +870,7 @@
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
-      "hash": "030035d48acaa22a6e6b35fa011818cd60e67bf0e12493d7cf8361c2c4f8537d",
+      "hash": "2d45e27f559db8f2b18efd3d7cff49380e6d243ec00649c83c3dc50a0ea7683a",
       "status": null,
       "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
@@ -881,7 +882,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T21:37:29.422521+00:00"
+        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-16T18:27",
@@ -958,8 +959,8 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": null,
-        "ementa": null,
+        "situacao": "AGUARDANDO DESPACHO",
+        "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
         "tramitacoes": []
       }
     }
@@ -1119,9 +1120,31 @@
         "CNJ"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "643e9045408b9459",
+      "apelido": "PL 2338/2023",
+      "tipo": "relacionado",
+      "quando": "2026-12-16T22:37:30.053555+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: PRLP 2/0 — Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+      },
+      "tamanho": 805,
+      "bandeiras": [
+        "CNJ"
+      ],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-16T22:07:25.004020+00:00",
+  "atualizado_em": "2026-12-16T22:37:30.053555+00:00",
   "ultimo_alerta": {
     "alerta_id": "4df56a32a4500270",
     "apelido": "PL 2338/2023",
