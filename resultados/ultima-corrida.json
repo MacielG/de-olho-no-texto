@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T22:37:30.053555+00:00",
+  "quando": "2026-12-16T23:07:28.525887+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,10 +7,8 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": true,
-  "novos_alertas": [
-    "643e9045408b9459"
-  ],
+  "mudanca_detectada": false,
+  "novos_alertas": [],
   "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
@@ -51,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -98,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -116,11 +114,8 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
-      "novidades": [
-        "1 documento(s) relacionado(s) novo(s)",
-        "1 tramitação(ões) nova(s)"
-      ],
+      "mudou": false,
+      "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -148,7 +143,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -156,18 +151,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [
-        "CNJ"
-      ],
-      "fantasmas": []
+      }
     },
     "PL 4675/2025": {
       "http": {
@@ -206,7 +190,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -253,7 +237,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -300,7 +284,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -318,7 +302,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
+      "mudou": false,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -347,7 +331,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T22:37:30.053555+00:00"
+        "verificado_em": "2026-12-16T23:07:28.525887+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -355,16 +339,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     }
   },
   "calendario": {
@@ -388,10 +363,10 @@
     "fila_tamanho": 7
   },
   "postagem": {
-    "quando": "2026-12-16T22:38:18.660412+00:00",
+    "quando": "2026-12-16T23:08:08.307265+00:00",
     "postado": false,
     "alerta_id": "30b997bbc6165ff9",
-    "post_id": "1481294121737811_122097524769588864",
+    "post_id": "1481294121737811_122097539889588864",
     "permalink_url": null,
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
@@ -410,7 +385,7 @@
       "verificar": 200
     },
     "motivo": null,
-    "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097524769588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
+    "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097539889588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
   },
   "http": {
     "PEC 26/2026/detalhe": 200,
