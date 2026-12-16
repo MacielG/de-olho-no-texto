@@ -1,16 +1,16 @@
 🚨 MUDOU NO CONGRESSO
-**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**
+**PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
 📌 O que aconteceu
-Um requerimento sobre PL 1893/2026 entrou na pauta do Plenário da Câmara para 16/12/2026.
+Entrou na tramitação um documento novo ligado a PL 2338/2023: EMP 6/0 — Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
 
 ⚠️ O detalhe escondido
-Nenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.
+o texto envolve o CNJ.
 
 👀 Por que isso importa pra você
-A votação está marcada para 16/12/2026. Acompanhe o resultado aqui na página.
+Guarde este alerta e acompanhe a leitura detalhada do documento novo.
 
 🔎 Confira você mesmo
-Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560
+Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197
 
 *De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*
