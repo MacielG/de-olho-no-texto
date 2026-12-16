@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T12:37:24.125137+00:00",
+  "quando": "2026-12-16T13:07:25.883464+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -49,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -67,7 +67,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
+      "mudou": true,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -96,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -104,7 +104,16 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "",
+      "bandeiras": [],
+      "fantasmas": []
     },
     "PL 2338/2023": {
       "http": {
@@ -143,7 +152,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -190,7 +199,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -237,7 +246,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -284,7 +293,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -331,7 +340,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T12:37:24.125137+00:00"
+        "verificado_em": "2026-12-16T13:07:25.883464+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -357,7 +366,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-16T12:37:57.805834+00:00",
+    "quando": "2026-12-16T13:08:01.944700+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
