@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-16T18:08:10.160190+00:00",
+  "quando": "2026-12-16T18:38:18.799149+00:00",
   "postado": true,
-  "alerta_id": "ef2354535c4c8d69",
-  "post_id": "1481294121737811_122097347841588864",
-  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097347841588864",
+  "alerta_id": "4df56a32a4500270",
+  "post_id": "1481294121737811_122097378441588864",
+  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097378441588864",
   "page_id": "1481294121737811",
   "page_name": "De Olho no Texto",
   "fonte": {
@@ -13,7 +13,7 @@
     "tipo_link": "inteiro_teor",
     "dominio_oficial": true,
     "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+    "verificado_em": "2026-12-16T18:07:31.615985+00:00"
   },
   "http": {
     "me": 200,
