@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T01:37:57.063126+00:00",
+  "atualizado_em": "2026-12-16T02:07:55.855702+00:00",
   "eventos_ok": true,
   "com_data": [],
   "sem_data": [
@@ -11,6 +11,36 @@
     },
     {
       "apelido": "PL 6155/2026",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PL 2338/2023",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PL 4675/2025",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PEC 32/2015",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PL 2896/2022",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PL 1893/2026",
       "status": null,
       "data": null,
       "observacao": "sem data marcada na pauta do Plenário"

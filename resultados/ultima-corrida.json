@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T01:37:57.063126+00:00",
+  "quando": "2026-12-16T02:07:55.855702+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -10,6 +10,7 @@
   "mudanca_detectada": false,
   "novos_alertas": [],
   "pauta_nova": [],
+  "pauta_baseline": [],
   "proposicoes": {
     "PEC 26/2026": {
       "http": {
@@ -48,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T01:37:57.063126+00:00"
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -95,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T01:37:57.063126+00:00"
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -104,11 +105,256 @@
         "votacoes": true,
         "senado": true
       }
+    },
+    "PL 2338/2023": {
+      "http": {
+        "detalhe": 200,
+        "tramitacoes": 200,
+        "relacionadas": 200,
+        "votacoes": 200,
+        "senado": 200
+      },
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": true,
+      "fontes_falharam": [],
+      "paginacao": {
+        "tramitacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "relacionadas": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "votacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        }
+      },
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      },
+      "fontes_ok": {
+        "detalhe": true,
+        "tramitacoes": true,
+        "relacionadas": true,
+        "votacoes": true,
+        "senado": true
+      },
+      "baseline": true
+    },
+    "PL 4675/2025": {
+      "http": {
+        "detalhe": 200,
+        "tramitacoes": 200,
+        "relacionadas": 200,
+        "votacoes": 200,
+        "senado": 200
+      },
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": true,
+      "fontes_falharam": [],
+      "paginacao": {
+        "tramitacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "relacionadas": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "votacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        }
+      },
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 4675/2025",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      },
+      "fontes_ok": {
+        "detalhe": true,
+        "tramitacoes": true,
+        "relacionadas": true,
+        "votacoes": true,
+        "senado": true
+      },
+      "baseline": true
+    },
+    "PEC 32/2015": {
+      "http": {
+        "buscar_id": 200,
+        "detalhe": 200,
+        "tramitacoes": 200,
+        "relacionadas": 200,
+        "votacoes": 200,
+        "senado": 200
+      },
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": true,
+      "fontes_falharam": [],
+      "paginacao": {
+        "tramitacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "relacionadas": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "votacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        }
+      },
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1328804",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PEC 32/2015",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1328804",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      },
+      "fontes_ok": {
+        "detalhe": true,
+        "tramitacoes": true,
+        "relacionadas": true,
+        "votacoes": true,
+        "senado": true
+      },
+      "baseline": true
+    },
+    "PL 2896/2022": {
+      "http": {
+        "buscar_id": 200,
+        "detalhe": 200,
+        "tramitacoes": 200,
+        "relacionadas": 200,
+        "votacoes": 200,
+        "senado": 200
+      },
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": true,
+      "fontes_falharam": [],
+      "paginacao": {
+        "tramitacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "relacionadas": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "votacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        }
+      },
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2219764",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2896/2022",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2219764",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      },
+      "fontes_ok": {
+        "detalhe": true,
+        "tramitacoes": true,
+        "relacionadas": true,
+        "votacoes": true,
+        "senado": true
+      },
+      "baseline": true
+    },
+    "PL 1893/2026": {
+      "http": {
+        "buscar_id": 200,
+        "detalhe": 200,
+        "tramitacoes": 200,
+        "relacionadas": 200,
+        "votacoes": 200,
+        "senado": 200
+      },
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": true,
+      "fontes_falharam": [],
+      "paginacao": {
+        "tramitacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "relacionadas": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        },
+        "votacoes": {
+          "paginas": 1,
+          "links": true,
+          "truncado": false
+        }
+      },
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 1893/2026",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      },
+      "senado_formato_nao_reconhecido": true,
+      "senado_amostra": "[]",
+      "fontes_ok": {
+        "detalhe": true,
+        "tramitacoes": true,
+        "relacionadas": true,
+        "votacoes": true,
+        "senado": true
+      },
+      "baseline": true
     }
   },
   "calendario": {
     "com_data": 0,
-    "sem_data": 2
+    "sem_data": 7
   },
   "alerta": {
     "gerado": false,
@@ -119,7 +365,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-16T01:38:09.865065+00:00",
+    "quando": "2026-12-16T02:08:44.061118+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -142,6 +388,34 @@
     "PL 6155/2026/relacionadas": 200,
     "PL 6155/2026/votacoes": 200,
     "PL 6155/2026/senado": 200,
+    "PL 2338/2023/detalhe": 200,
+    "PL 2338/2023/tramitacoes": 200,
+    "PL 2338/2023/relacionadas": 200,
+    "PL 2338/2023/votacoes": 200,
+    "PL 2338/2023/senado": 200,
+    "PL 4675/2025/detalhe": 200,
+    "PL 4675/2025/tramitacoes": 200,
+    "PL 4675/2025/relacionadas": 200,
+    "PL 4675/2025/votacoes": 200,
+    "PL 4675/2025/senado": 200,
+    "PEC 32/2015/buscar_id": 200,
+    "PEC 32/2015/detalhe": 200,
+    "PEC 32/2015/tramitacoes": 200,
+    "PEC 32/2015/relacionadas": 200,
+    "PEC 32/2015/votacoes": 200,
+    "PEC 32/2015/senado": 200,
+    "PL 2896/2022/buscar_id": 200,
+    "PL 2896/2022/detalhe": 200,
+    "PL 2896/2022/tramitacoes": 200,
+    "PL 2896/2022/relacionadas": 200,
+    "PL 2896/2022/votacoes": 200,
+    "PL 2896/2022/senado": 200,
+    "PL 1893/2026/buscar_id": 200,
+    "PL 1893/2026/detalhe": 200,
+    "PL 1893/2026/tramitacoes": 200,
+    "PL 1893/2026/relacionadas": 200,
+    "PL 1893/2026/votacoes": 200,
+    "PL 1893/2026/senado": 200,
     "eventos": 200,
     "pauta/83239": 200,
     "pauta/83239/paginas": 1
