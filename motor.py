@@ -83,10 +83,11 @@ MAX_PAGINAS = 10
 # Ampliação de 15/12/2026 (5 alvos novos, decisão do Guilherme):
 # - PL 2338/2023 (id 2487262) e PL 4675/2025 (id 2562481): ids
 #   confirmados nas fichas oficiais da Câmara (fichadetramitacao).
-# - PEC 32/2015, PL 2896/2022 e PL 1893/2026: entram SEM id fixo de
-#   propósito — o motor resolve pela busca oficial (sigla/número/ano,
-#   o mesmo método da sonda) na primeira corrida e grava o id no
-#   estado; o id conferido é fixado aqui depois, nunca chutado.
+# - PEC 32/2015 (id 1228863), PL 2896/2022 (id 2340532) e PL 1893/2026
+#   (id 2617268): entraram sem id fixo e o motor resolveu pela busca
+#   oficial (sigla/número/ano, o mesmo método da sonda) na corrida de
+#   baseline de 15/12/2026 23:07 BRT; os ids foram conferidos pela
+#   ementa gravada no estado e fixados aqui — nunca chutados.
 PROPOSICOES = [
     {
         "apelido": "PEC 26/2026",
@@ -125,6 +126,7 @@ PROPOSICOES = [
         "siglaTipo": "PEC",
         "numero": 32,
         "ano": 2015,
+        "camara_id": 1228863,
         "tema": "PEC 32: maioridade penal aos 16",
     },
     {
@@ -132,6 +134,7 @@ PROPOSICOES = [
         "siglaTipo": "PL",
         "numero": 2896,
         "ano": 2022,
+        "camara_id": 2340532,
         "tema": "PL 2896: a quarentena de estatais e agências",
     },
     {
@@ -139,6 +142,7 @@ PROPOSICOES = [
         "siglaTipo": "PL",
         "numero": 1893,
         "ano": 2026,
+        "camara_id": 2617268,
         "tema": "PL 1893: negociação coletiva no serviço público",
     },
 ]
