@@ -1,10 +1,16 @@
-👀 DE OLHO NO TEXTO — PEC 26: o ajuste fiscal
+🚨 MUDOU NO CONGRESSO
+**PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
-O QUE MUDOU: Entrou na tramitação um documento novo ligado a PEC 26/2026: RDF 1/0 — Redação Final ao PEC 26/2026 (Fase 1 - CD). Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
+📌 O que aconteceu
+Um requerimento sobre PL 2338/2023 entrou na pauta do Plenário da Câmara para 16/12/2026.
 
-QUEM GANHA E QUEM PERDE: Pontos de atenção no texto oficial: o texto trata de precatórios. A leitura de quem ganha e quem perde com cada ponto depende de revisão — o alerta automático só marca onde olhar.
+⚠️ O detalhe escondido
+Nenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.
 
-O QUE FAZER AGORA: Guarde este alerta e acompanhe a leitura detalhada do documento novo.
+👀 Por que isso importa pra você
+A votação está marcada para 16/12/2026. Acompanhe o resultado aqui na página.
 
-Fonte oficial: Câmara dos Deputados, PEC 26/2026 — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3214278
-Leitura automática dos textos oficiais; não substitui orientação jurídica.
+🔎 Confira você mesmo
+Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197
+
+*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*
