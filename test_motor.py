@@ -19,6 +19,8 @@ Cenários cobertos:
   (k) URLs dos sub-endpoints sem nenhum parâmetro (sonda 11/12/2026)
   (l) paginação por links: item mais recente na 2ª página (tramit.)
   (m) paginação por links: voto mais recente na 2ª página (votação)
+  (n) alvo novo em sistema rodando: baseline de estreia sem alerta
+      de pauta (a inclusão de um alvo nunca posta na corrida de estreia)
 Extras: votação com placar, referência fantasma, bandeiras, link oficial,
 rodapé honesto (sem "assistida por IA" no v0 determinístico).
 """
@@ -155,6 +157,35 @@ def montar_rotas(tram_pec, rel_pec, vot_pec=(), eventos=(), pauta=(),
         "https://legis.senado.leg.br/dadosabertos/processo.json?sigla=PL&numero=6155&ano=2026",
         (200, "application/json", _json_bytes(
             {"Processo": {"Materia": {"SituacaoAtual": {"DescricaoSituacao": "Em tramitação"}}}}))))
+    # Rotas genéricas das demais proposições acompanhadas (fixture
+    # mínima válida: busca, detalhe, listas vazias e Senado genérico),
+    # para a suíte acompanhar a lista de alvos do motor quando ela
+    # crescer. O id fictício só é usado para alvo sem id fixo no código.
+    for i, prop in enumerate(motor.PROPOSICOES):
+        if prop["apelido"] in ("PEC 26/2026", "PL 6155/2026"):
+            continue
+        fid = prop.get("camara_id") or (9900000 + i)
+        base_prop = "https://dadosabertos.camara.leg.br/api/v2/proposicoes"
+        rotas.append((
+            f"{base_prop}?siglaTipo={prop['siglaTipo']}"
+            f"&numero={prop['numero']}&ano={prop['ano']}",
+            (200, "application/json", _json_bytes({"dados": [{"id": fid}]}))))
+        rotas.append((
+            f"{base_prop}/{fid}",
+            (200, "application/json", _json_bytes(
+                _detalhe(fid, f"Ementa fictícia de {prop['apelido']}.",
+                         link=LINK_PL)))))
+        for sub in ("tramitacoes", "relacionadas", "votacoes"):
+            rotas.append((
+                f"{base_prop}/{fid}/{sub}",
+                (200, "application/json", _json_bytes({"dados": []}))))
+        rotas.append((
+            "https://legis.senado.leg.br/dadosabertos/processo.json"
+            f"?sigla={prop['siglaTipo']}&numero={prop['numero']}"
+            f"&ano={prop['ano']}",
+            (200, "application/json", _json_bytes(
+                {"Processo": {"Materia": {"SituacaoAtual": {
+                    "DescricaoSituacao": "Em tramitação"}}}}))))
     rotas.append((
         "https://dadosabertos.camara.leg.br/api/v2/eventos?",
         (200, "application/json", _json_bytes({"dados": list(eventos)}))))
@@ -204,7 +235,8 @@ class TestMotor(unittest.TestCase):
             self.assertFalse(rasc2["ha_alerta"])
             self.assertEqual(rasc2["fila_tamanho"], 0)
             self.assertEqual(cal2["com_data"], [])
-            self.assertEqual(len(cal2["sem_data"]), 2)  # PEC 26 e PL 6155
+            self.assertEqual(len(cal2["sem_data"]),
+                             len(motor.PROPOSICOES))
 
     def test_b_nova_tramitacao_gera_alerta(self):
         """(b) Tramitação nova -> mudança detectada, alerta no template."""
@@ -314,7 +346,8 @@ class TestMotor(unittest.TestCase):
             self.assertEqual(cal["com_data"][0]["apelido"], "PEC 26/2026")
             self.assertEqual(cal["com_data"][0]["data"], "2026-12-11")
             self.assertEqual(cal["com_data"][0]["via"], "pauta")
-            self.assertEqual(len(cal["sem_data"]), 1)  # só o PL 6155
+            self.assertEqual(len(cal["sem_data"]),
+                             len(motor.PROPOSICOES) - 1)
             self.assertTrue(rasc["ha_alerta"])
             self.assertEqual(rasc["tipo"], "pauta")
             self.assertIn("pauta", rasc["texto"].lower())
@@ -680,6 +713,55 @@ class TestMotor(unittest.TestCase):
             self.assertTrue(resumo2["mudanca_detectada"])
             self.assertEqual(rasc2["tipo"], "votacao")
             self.assertIn("356 a 116", rasc2["texto"])
+
+    def test_n_alvo_novo_em_sistema_rodando_baseline_sem_alerta_pauta(self):
+        """(n) Alvo incluído num sistema já rodando: a corrida de
+        estreia dele é baseline completa — mesmo estando na pauta do
+        Plenário, NÃO gera alerta nem postagem; a entrada da pauta é
+        registrada como conhecida e o calendário a lista. Na corrida
+        seguinte, uma pauta NOVA do mesmo alvo alerta normalmente."""
+        base = _tramitacoes(
+            ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN"))
+        evento = {"id": 556, "dataHoraInicio": "2026-12-16T14:00",
+                  "descricao": "Sessão Deliberativa Extraordinária",
+                  "orgaos": [{"sigla": "PLEN"}]}
+        pauta_ia = [{"ordem": 1,
+                     "proposicao_": {"id": 2487262, "siglaTipo": "PL",
+                                     "numero": 2338, "ano": 2023}}]
+        erro400 = {"titulo": "Requisição inválida",
+                   "mensagem": "Parâmetro inválido.", "status": 400}
+        with tempfile.TemporaryDirectory() as tmp:
+            # Corrida 1: o PL 2338/2023 está fora do ar (ainda não
+            # "incluído"); os demais fazem a baseline global.
+            rodar(montar_rotas(
+                tram_pec=base, rel_pec=_relacionadas(),
+                falhas={"/proposicoes/2487262": (400, erro400)}), tmp)
+            # Corrida 2: o alvo "entra" e já está na pauta -> baseline
+            # silenciosa: sem alerta, fila vazia, pauta registrada.
+            resumo2, estado2, rasc2, cal2, _ = rodar(montar_rotas(
+                tram_pec=base, rel_pec=_relacionadas(),
+                eventos=[evento], pauta=pauta_ia), tmp)
+            self.assertTrue(resumo2["proposicoes"]["PL 2338/2023"]
+                            .get("baseline"))
+            self.assertEqual(len(resumo2["pauta_baseline"]), 1)
+            self.assertFalse(resumo2["mudanca_detectada"])
+            self.assertFalse(rasc2["ha_alerta"])
+            self.assertEqual(estado2["fila_alertas"], [])
+            self.assertEqual(len(cal2["com_data"]), 1)
+            self.assertEqual(cal2["com_data"][0]["apelido"],
+                             "PL 2338/2023")
+            # Corrida 3: pauta nova (outro evento) do mesmo alvo ->
+            # alerta de pauta normal.
+            evento2 = {"id": 557, "dataHoraInicio": "2026-12-17T14:00",
+                       "descricao": "Sessão Deliberativa Extraordinária",
+                       "orgaos": [{"sigla": "PLEN"}]}
+            resumo3, _, rasc3, _, _ = rodar(montar_rotas(
+                tram_pec=base, rel_pec=_relacionadas(),
+                eventos=[evento2], pauta=pauta_ia), tmp)
+            self.assertEqual(resumo3["pauta_baseline"], [])
+            self.assertTrue(rasc3["ha_alerta"])
+            self.assertEqual(rasc3["tipo"], "pauta")
+            self.assertEqual(rasc3["apelido"], "PL 2338/2023")
 
     def test_referencia_fantasma_e_bandeiras(self):
         """O detector marca art. 149, § 5º e as palavras de risco."""

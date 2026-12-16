@@ -80,6 +80,13 @@ MAX_PAGINAS = 10
 # 2662639, confirmado pela sonda de 11/12/2026 (busca por sigla/número/
 # ano). Se o id fixo falhar (detalhe 404), o motor resolve de novo pela
 # busca e grava o novo id no estado.
+# Ampliação de 15/12/2026 (5 alvos novos, decisão do Guilherme):
+# - PL 2338/2023 (id 2487262) e PL 4675/2025 (id 2562481): ids
+#   confirmados nas fichas oficiais da Câmara (fichadetramitacao).
+# - PEC 32/2015, PL 2896/2022 e PL 1893/2026: entram SEM id fixo de
+#   propósito — o motor resolve pela busca oficial (sigla/número/ano,
+#   o mesmo método da sonda) na primeira corrida e grava o id no
+#   estado; o id conferido é fixado aqui depois, nunca chutado.
 PROPOSICOES = [
     {
         "apelido": "PEC 26/2026",
@@ -96,6 +103,43 @@ PROPOSICOES = [
         "ano": 2026,
         "camara_id": 2662639,
         "tema": "PL 6155: big tech, banco e o detalhe escondido",
+    },
+    {
+        "apelido": "PL 2338/2023",
+        "siglaTipo": "PL",
+        "numero": 2338,
+        "ano": 2023,
+        "camara_id": 2487262,
+        "tema": "PL 2338: a lei da inteligência artificial",
+    },
+    {
+        "apelido": "PL 4675/2025",
+        "siglaTipo": "PL",
+        "numero": 4675,
+        "ano": 2025,
+        "camara_id": 2562481,
+        "tema": "PL 4675: concorrência nos mercados digitais",
+    },
+    {
+        "apelido": "PEC 32/2015",
+        "siglaTipo": "PEC",
+        "numero": 32,
+        "ano": 2015,
+        "tema": "PEC 32: maioridade penal aos 16",
+    },
+    {
+        "apelido": "PL 2896/2022",
+        "siglaTipo": "PL",
+        "numero": 2896,
+        "ano": 2022,
+        "tema": "PL 2896: a quarentena de estatais e agências",
+    },
+    {
+        "apelido": "PL 1893/2026",
+        "siglaTipo": "PL",
+        "numero": 1893,
+        "ano": 2026,
+        "tema": "PL 1893: negociação coletiva no serviço público",
     },
 ]
 
@@ -610,6 +654,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
     http_log = {}
     resumo_props = {}
     novos_alertas = []
+    baseline_nesta_corrida = set()
 
     for prop in PROPOSICOES:
         apelido = prop["apelido"]
@@ -797,6 +842,12 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
             # Primeira vez que vemos a proposição: só registra, sem alerta.
             estado["proposicoes"][apelido] = novo_estado_prop
             resumo["baseline"] = True
+            if not baseline:
+                # Proposição nova num sistema já rodando: a baseline
+                # dela também cobre a pauta desta corrida (ver o bloco
+                # da pauta) — incluir um alvo nunca gera postagem na
+                # corrida de estreia.
+                baseline_nesta_corrida.add(apelido)
             continue
 
         if hash_novo == anterior.get("hash"):
@@ -1028,7 +1079,20 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         erros.append(f"Eventos da Câmara falharam (HTTP {st_ev})")
 
     # Alertas de pauta (proposição entrou na Ordem do Dia).
+    # Exceção: proposição que fez baseline NESTA corrida (foi incluída
+    # agora num sistema já rodando) não gera alerta de pauta — a
+    # entrada já foi registrada como conhecida em silêncio no bloco
+    # acima, para a inclusão de um alvo novo nunca sair postando no
+    # meio do caminho. Numa instalação nova (baseline global), o
+    # comportamento é o original: a pauta do dia é notícia e alerta.
+    pauta_alertavel = []
+    pauta_baseline = []
     for entrada in pauta_nova:
+        if entrada["apelido"] in baseline_nesta_corrida:
+            pauta_baseline.append(entrada)
+        else:
+            pauta_alertavel.append(entrada)
+    for entrada in pauta_alertavel:
         apelido = entrada["apelido"]
         prop = next(p for p in PROPOSICOES if p["apelido"] == apelido)
         est_prop = estado["proposicoes"].get(apelido, {})
@@ -1175,9 +1239,10 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
         "pauta_sem_pauta": pauta_sem_pauta,
         "pauta_todas_400": pauta_todas_400,
         "paginacao_truncada": truncados,
-        "mudanca_detectada": bool(novos_alertas) or bool(pauta_nova),
+        "mudanca_detectada": bool(novos_alertas) or bool(pauta_alertavel),
         "novos_alertas": novos_alertas,
         "pauta_nova": pauta_nova,
+        "pauta_baseline": pauta_baseline,
         "proposicoes": resumo_props,
         "calendario": {"com_data": len(calendario["com_data"]),
                        "sem_data": len(calendario["sem_data"])},
