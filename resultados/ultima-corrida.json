@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-16T02:37:52.776616+00:00",
+  "quando": "2026-12-16T03:07:53.614347+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,29 +7,9 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": true,
-  "novos_alertas": [
-    "09c916be0e35e10c",
-    "38ed5544b2ca0c14"
-  ],
-  "pauta_nova": [
-    {
-      "apelido": "PL 2338/2023",
-      "evento_id": 85774,
-      "data": "2026-12-16",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 5,
-      "via": "requerimento"
-    },
-    {
-      "apelido": "PL 1893/2026",
-      "evento_id": 85774,
-      "data": "2026-12-16",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 24,
-      "via": "requerimento"
-    }
-  ],
+  "mudanca_detectada": false,
+  "novos_alertas": [],
+  "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
     "PEC 26/2026": {
@@ -69,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -116,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -163,7 +143,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -210,7 +190,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -257,7 +237,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -304,7 +284,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -322,7 +302,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
+      "mudou": false,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -351,7 +331,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
+        "verificado_em": "2026-12-16T03:07:53.614347+00:00"
       },
       "senado_formato_nao_reconhecido": true,
       "senado_amostra": "[]",
@@ -361,16 +341,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     }
   },
   "calendario": {
@@ -381,34 +352,34 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 651,
+    "tamanho": 657,
     "fonte": {
       "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 2338/2023",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "proposicao": "PL 1893/2026",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      "verificado_em": "2026-12-16T02:37:52.776616+00:00"
     },
-    "fila_tamanho": 2
+    "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-16T02:38:32.823416+00:00",
+    "quando": "2026-12-16T03:08:29.673466+00:00",
     "postado": true,
-    "alerta_id": "09c916be0e35e10c",
-    "post_id": "1481294121737811_122096789289588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096789289588864",
+    "alerta_id": "38ed5544b2ca0c14",
+    "post_id": "1481294121737811_122096801373588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096801373588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
       "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 2338/2023",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "proposicao": "PL 1893/2026",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+      "verificado_em": "2026-12-16T02:37:52.776616+00:00"
     },
     "http": {
       "me": 200,

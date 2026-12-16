@@ -972,35 +972,14 @@
       "chave": "85774:2617268"
     }
   ],
-  "fila_alertas": [
-    {
-      "id": "38ed5544b2ca0c14",
-      "apelido": "PL 1893/2026",
-      "tipo": "pauta",
-      "quando": "2026-12-16T02:37:52.776616+00:00",
-      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\n\n📌 O que aconteceu\nUm requerimento sobre PL 1893/2026 entrou na pauta do Plenário da Câmara para 16/12/2026.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nA votação está marcada para 16/12/2026. Acompanhe o resultado aqui na página.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PL 1893/2026",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:37:52.776616+00:00"
-      },
-      "tamanho": 657,
-      "bandeiras": [],
-      "fantasmas": []
-    }
-  ],
-  "atualizado_em": "2026-12-16T02:37:52.776616+00:00",
+  "fila_alertas": [],
+  "atualizado_em": "2026-12-16T03:07:53.614347+00:00",
   "ultimo_alerta": {
-    "alerta_id": "09c916be0e35e10c",
-    "apelido": "PL 2338/2023",
+    "alerta_id": "38ed5544b2ca0c14",
+    "apelido": "PL 1893/2026",
     "tipo": "pauta",
-    "post_id": "1481294121737811_122096789289588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096789289588864",
-    "quando": "2026-12-16T02:38:32.823416+00:00"
+    "post_id": "1481294121737811_122096801373588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096801373588864",
+    "quando": "2026-12-16T03:08:29.673466+00:00"
   }
 }

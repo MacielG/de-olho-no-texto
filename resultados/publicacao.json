@@ -1,19 +1,19 @@
 {
-  "quando": "2026-12-16T02:38:32.823416+00:00",
+  "quando": "2026-12-16T03:08:29.673466+00:00",
   "postado": true,
-  "alerta_id": "09c916be0e35e10c",
-  "post_id": "1481294121737811_122096789289588864",
-  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096789289588864",
+  "alerta_id": "38ed5544b2ca0c14",
+  "post_id": "1481294121737811_122096801373588864",
+  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122096801373588864",
   "page_id": "1481294121737811",
   "page_name": "De Olho no Texto",
   "fonte": {
     "orgao": "Câmara dos Deputados",
-    "proposicao": "PL 2338/2023",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+    "proposicao": "PL 1893/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
     "tipo_link": "inteiro_teor",
     "dominio_oficial": true,
     "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+    "verificado_em": "2026-12-16T02:37:52.776616+00:00"
   },
   "http": {
     "me": 200,
