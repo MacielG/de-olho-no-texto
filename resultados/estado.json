@@ -36,7 +36,7 @@
     },
     "PL 6155/2026": {
       "camara_id": 2662639,
-      "hash": "bb5c3ad5d66eadffaa5e06146d6212fa5c4c44107cd0d14326928733a41b767c",
+      "hash": "72bcf86c50b872fade2e3acf58afaefef54d2d2b8645c8e3ed74c9e61fc5bbe8",
       "status": null,
       "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
@@ -48,11 +48,11 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T17:37:24.184580+00:00"
+        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-15T00:00",
-        "descricao": "Transformação em Norma Jurídica",
+        "dataHora": "2026-12-17T15:29",
+        "descricao": "Apresentação de Proposição",
         "orgao": "MESA"
       },
       "relacionadas_conhecidas": [
@@ -185,7 +185,8 @@
         "2664798",
         "2664799",
         "2664832",
-        "2664833"
+        "2664833",
+        "2667332"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -196,7 +197,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "212308abf78cdb880e60723a7ce35a0957594d3a883feb8e0d67dc2e805ddc47",
+      "hash": "43c8243ea317c0bb7d8c46371d35cd740b9d2156b8014426bd7d22b68db9d0ba",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,7 +209,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
+        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-17T12:09",
@@ -520,7 +521,38 @@
         "2667251",
         "2667252",
         "2667253",
-        "2667254"
+        "2667254",
+        "2667329",
+        "2667330",
+        "2667343",
+        "2667344",
+        "2667350",
+        "2667354",
+        "2667356",
+        "2667357",
+        "2667358",
+        "2667359",
+        "2667364",
+        "2667366",
+        "2667367",
+        "2667368",
+        "2667369",
+        "2667370",
+        "2667371",
+        "2667372",
+        "2667373",
+        "2667374",
+        "2667375",
+        "2667376",
+        "2667377",
+        "2667378",
+        "2667379",
+        "2667380",
+        "2667388",
+        "2667389",
+        "2667390",
+        "2667394",
+        "2667395"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1043,16 +1075,69 @@
       "ordem": 8,
       "via": "pauta",
       "chave": "85794:2487262"
+    },
+    {
+      "apelido": "PL 2338/2023",
+      "evento_id": 85798,
+      "data": "2026-12-17",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 8,
+      "via": "pauta",
+      "chave": "85798:2487262"
     }
   ],
-  "fila_alertas": [],
-  "atualizado_em": "2026-12-17T17:10:57.552757+00:00",
+  "fila_alertas": [
+    {
+      "id": "68ba8ea7e4833cd1",
+      "apelido": "PL 2338/2023",
+      "tipo": "relacionado",
+      "quando": "2026-12-17T21:28:07.209839+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: DTQ 3/0 — Destaque de Emenda - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ; detalhes ficam para regulamento.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+      },
+      "tamanho": 731,
+      "bandeiras": [
+        "CNJ",
+        "regulamento"
+      ],
+      "fantasmas": []
+    },
+    {
+      "id": "d07b1f0979d63b39",
+      "apelido": "PL 2338/2023",
+      "tipo": "pauta",
+      "quando": "2026-12-17T21:28:07.209839+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nPL 2338/2023 entrou na pauta do Plenário da Câmara para 17/12/2026.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nA votação está marcada para 17/12/2026. Acompanhe o resultado aqui na página.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+      },
+      "tamanho": 629,
+      "bandeiras": [],
+      "fantasmas": []
+    }
+  ],
+  "atualizado_em": "2026-12-17T21:28:07.209839+00:00",
   "ultimo_alerta": {
-    "alerta_id": "2563961a57147ffa",
-    "apelido": "PL 2338/2023",
+    "alerta_id": "26fd9f7957cbda79",
+    "apelido": "PL 6155/2026",
     "tipo": "relacionado",
-    "post_id": "1481294121737811_122098293903588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098293903588864",
-    "quando": "2026-12-17T17:11:39.114400+00:00"
+    "post_id": "1481294121737811_122098462365588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098462365588864",
+    "quando": "2026-12-17T21:28:40.634949+00:00"
   }
 }

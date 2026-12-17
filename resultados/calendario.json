@@ -1,10 +1,18 @@
 {
-  "atualizado_em": "2026-12-17T17:10:57.552757+00:00",
+  "atualizado_em": "2026-12-17T21:28:07.209839+00:00",
   "eventos_ok": true,
   "com_data": [
     {
       "apelido": "PL 2338/2023",
       "evento_id": 85794,
+      "data": "2026-12-17",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 8,
+      "via": "pauta"
+    },
+    {
+      "apelido": "PL 2338/2023",
+      "evento_id": 85798,
       "data": "2026-12-17",
       "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
       "ordem": 8,
