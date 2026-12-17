@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-17T21:28:07.209839+00:00",
+  "quando": "2026-12-17T21:57:11.441329+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,20 +9,9 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "26fd9f7957cbda79",
-    "68ba8ea7e4833cd1",
-    "d07b1f0979d63b39"
+    "d0f2f15cb1158954"
   ],
-  "pauta_nova": [
-    {
-      "apelido": "PL 2338/2023",
-      "evento_id": 85798,
-      "data": "2026-12-17",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 8,
-      "via": "pauta"
-    }
-  ],
+  "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
     "PEC 26/2026": {
@@ -62,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -80,11 +69,8 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
-      "novidades": [
-        "1 documento(s) relacionado(s) novo(s)",
-        "2 tramitação(ões) nova(s)"
-      ],
+      "mudou": false,
+      "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -112,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -120,16 +106,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.\n-Transformação em Norma Jurídica\n+Apresentação de Proposição",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     },
     "PL 2338/2023": {
       "http": {
@@ -141,7 +118,8 @@
       },
       "mudou": true,
       "novidades": [
-        "31 documento(s) relacionado(s) novo(s)"
+        "1 documento(s) relacionado(s) novo(s)",
+        "1 tramitação(ões) nova(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -170,7 +148,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -229,7 +207,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -276,7 +254,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -323,7 +301,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -370,7 +348,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -389,11 +367,11 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 942,
+    "tamanho": 731,
     "fonte": {
       "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 6155/2026",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "proposicao": "PL 2338/2023",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
@@ -402,17 +380,17 @@
     "fila_tamanho": 3
   },
   "postagem": {
-    "quando": "2026-12-17T21:28:40.634949+00:00",
+    "quando": "2026-12-17T21:57:48.885513+00:00",
     "postado": true,
-    "alerta_id": "26fd9f7957cbda79",
-    "post_id": "1481294121737811_122098462365588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098462365588864",
+    "alerta_id": "68ba8ea7e4833cd1",
+    "post_id": "1481294121737811_122098476801588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098476801588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
       "orgao": "Câmara dos Deputados",
-      "proposicao": "PL 6155/2026",
-      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+      "proposicao": "PL 2338/2023",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
