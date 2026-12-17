@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "837bcb5ce8c491c2e60c9f75c6c974b1e099a487ab4616e1694aa90476743407",
+      "hash": "d119dcc6e1d451967e229e7a1f8ff9e39b1dcc184810169f15aa86c7e5f86d76",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,12 +208,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
+        "verificado_em": "2026-12-17T01:07:51.760929+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-16T19:12",
-        "descricao": "Recebimento - Relator(a)",
-        "orgao": "MESA"
+        "dataHora": "2026-12-16T21:41",
+        "descricao": "Designação de Relator(a)",
+        "orgao": "PLEN"
       },
       "relacionadas_conhecidas": [
         "2489143",
@@ -1216,9 +1216,31 @@
         "CNJ"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "3c87b5b15d6470b3",
+      "apelido": "PL 2338/2023",
+      "tipo": "tramitacao",
+      "quando": "2026-12-17T01:07:51.760929+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nNova tramitação em 16/12/2026 às 21:41: Designação de Relator(a) (PLEN).\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a próxima etapa.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-17T01:07:51.760929+00:00"
+      },
+      "tamanho": 537,
+      "bandeiras": [
+        "CNJ"
+      ],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-17T00:37:52.198178+00:00",
+  "atualizado_em": "2026-12-17T01:07:51.760929+00:00",
   "ultimo_alerta": {
     "alerta_id": "4df56a32a4500270",
     "apelido": "PL 2338/2023",
