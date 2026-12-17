@@ -1,27 +1,15 @@
 {
-  "quando": "2026-12-17T05:42:15.636813+00:00",
+  "quando": "2026-12-17T06:07:14.979129+00:00",
   "dry_run": false,
   "baseline": false,
-  "dados_incompletos": false,
-  "aviso": null,
+  "dados_incompletos": true,
+  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": true,
-  "novos_alertas": [
-    "f0c294512204a285",
-    "d07b1f0979d63b39"
-  ],
-  "pauta_nova": [
-    {
-      "apelido": "PL 2338/2023",
-      "evento_id": 85794,
-      "data": "2026-12-17",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 8,
-      "via": "pauta"
-    }
-  ],
+  "mudanca_detectada": false,
+  "novos_alertas": [],
+  "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
     "PEC 26/2026": {
@@ -61,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -108,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -121,21 +109,21 @@
     "PL 2338/2023": {
       "http": {
         "detalhe": 200,
-        "tramitacoes": 200,
+        "tramitacoes": 0,
         "relacionadas": 200,
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
-      "novidades": [
-        "4 documento(s) relacionado(s) novo(s)"
+      "mudou": null,
+      "novidades": [],
+      "dados_completos": false,
+      "fontes_falharam": [
+        "tramitacoes"
       ],
-      "dados_completos": true,
-      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
-          "paginas": 1,
-          "links": true,
+          "paginas": 0,
+          "links": false,
           "truncado": false
         },
         "relacionadas": {
@@ -157,27 +145,15 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
-        "tramitacoes": true,
+        "tramitacoes": false,
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [
-        "CNJ",
-        "regulamento"
-      ],
-      "fantasmas": []
+      }
     },
     "PL 4675/2025": {
       "http": {
@@ -216,7 +192,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -263,7 +239,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -310,7 +286,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -328,7 +304,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
+      "mudou": false,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -357,7 +333,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T06:07:14.979129+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -365,16 +341,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     }
   },
   "calendario": {
@@ -385,7 +352,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 899,
+    "tamanho": 629,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 2338/2023",
@@ -395,14 +362,14 @@
       "origem": "api_camara_detalhe",
       "verificado_em": "2026-12-17T05:42:15.636813+00:00"
     },
-    "fila_tamanho": 2
+    "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-17T05:42:48.605318+00:00",
+    "quando": "2026-12-17T06:08:03.522268+00:00",
     "postado": true,
-    "alerta_id": "f0c294512204a285",
-    "post_id": "1481294121737811_122097769347588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097769347588864",
+    "alerta_id": "d07b1f0979d63b39",
+    "post_id": "1481294121737811_122097791151588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097791151588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -435,7 +402,7 @@
     "PL 6155/2026/votacoes": 200,
     "PL 6155/2026/senado": 200,
     "PL 2338/2023/detalhe": 200,
-    "PL 2338/2023/tramitacoes": 200,
+    "PL 2338/2023/tramitacoes": 0,
     "PL 2338/2023/relacionadas": 200,
     "PL 2338/2023/votacoes": 200,
     "PL 2338/2023/senado": 200,
@@ -463,5 +430,7 @@
     "pauta/85794": 200,
     "pauta/85794/paginas": 1
   },
-  "erros": []
+  "erros": [
+    "PL 2338/2023: dados incompletos — tramitacoes HTTP 0; sem afirmação de mudança nesta corrida"
+  ]
 }
