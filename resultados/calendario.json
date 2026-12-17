@@ -1,40 +1,7 @@
 {
-  "atualizado_em": "2026-12-16T23:37:24.948510+00:00",
+  "atualizado_em": "2026-12-17T00:07:55.870086+00:00",
   "eventos_ok": true,
-  "com_data": [
-    {
-      "apelido": "PL 2338/2023",
-      "evento_id": 85774,
-      "data": "2026-12-16",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 5,
-      "via": "requerimento"
-    },
-    {
-      "apelido": "PL 2338/2023",
-      "evento_id": 85774,
-      "data": "2026-12-16",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 19,
-      "via": "pauta"
-    },
-    {
-      "apelido": "PL 1893/2026",
-      "evento_id": 85774,
-      "data": "2026-12-16",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 27,
-      "via": "requerimento"
-    },
-    {
-      "apelido": "PL 1893/2026",
-      "evento_id": 85774,
-      "data": "2026-12-16",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 27,
-      "via": "requerimento"
-    }
-  ],
+  "com_data": [],
   "sem_data": [
     {
       "apelido": "PEC 26/2026",
@@ -44,6 +11,12 @@
     },
     {
       "apelido": "PL 6155/2026",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PL 2338/2023",
       "status": null,
       "data": null,
       "observacao": "sem data marcada na pauta do Plenário"
@@ -62,6 +35,12 @@
     },
     {
       "apelido": "PL 2896/2022",
+      "status": null,
+      "data": null,
+      "observacao": "sem data marcada na pauta do Plenário"
+    },
+    {
+      "apelido": "PL 1893/2026",
       "status": null,
       "data": null,
       "observacao": "sem data marcada na pauta do Plenário"

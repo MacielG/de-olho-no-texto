@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "8657f05b2ccaa86c7960e5277222009afbc9eff80d4248e067425aab248cd914",
+      "hash": "0c06b80a35416c6e7ba1e6d284c04aed0fe2ba15214d7379a20a0ab01b7fd38d",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,7 +208,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T23:37:24.948510+00:00"
+        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-16T19:12",
@@ -479,7 +479,10 @@
         "2666747",
         "2666868",
         "2666898",
-        "2666986"
+        "2666986",
+        "2667015",
+        "2667017",
+        "2667019"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -490,7 +493,7 @@
     },
     "PL 4675/2025": {
       "camara_id": 2562481,
-      "hash": "8d5933f8dad664c7da0265b4f8244237447eada56a25d10419e8e76f3d7bc17f",
+      "hash": "ebbe9d29417532c561b83ddf462049fbef44576b28414035e6b2022a77fca55c",
       "status": null,
       "ementa": "Altera a Lei nº 12.529, de 30 de novembro de 2011, dispõe sobre os processos de designação de agentes econômicos de relevância sistêmica em mercados digitais e de determinação de obrigações especiais a agentes econômicos de relevância sistêmica e cria a Superintendência de Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
@@ -502,7 +505,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-09T00:00",
@@ -636,7 +639,7 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": "INCLUÍDA EM ORDEM DO DIA",
+        "situacao": "APROVADA",
         "ementa": "Altera a Lei nº 12.529, de 30 de novembro de 2011, a fim de dispor sobre os processos administrativos para designação de agentes econômicos de relevância sistêmica em mercados digitais e para estabelecimento de obrigações especiais a esses agentes e de criar a Superintendência Especial de Relevância Sistêmica, Livre Concorrência e Defesa do Consumidor em Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica (Cade).",
         "tramitacoes": []
       }
@@ -1165,9 +1168,31 @@
         "CNJ"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "a78f2005792c38e2",
+      "apelido": "PL 2338/2023",
+      "tipo": "relacionado",
+      "quando": "2026-12-17T00:07:55.870086+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: EMP 12/0 — Emenda aditiva que cria deveres de transparência para sistemas de recomendação e de publicidade direcionada, assegura interoperabilidade e portabilidade desde a concepção e fortalece a soberania digit. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+      },
+      "tamanho": 866,
+      "bandeiras": [
+        "CNJ"
+      ],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-16T23:37:24.948510+00:00",
+  "atualizado_em": "2026-12-17T00:07:55.870086+00:00",
   "ultimo_alerta": {
     "alerta_id": "4df56a32a4500270",
     "apelido": "PL 2338/2023",
