@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-17T16:26:12.942483+00:00",
+  "quando": "2026-12-17T17:10:57.552757+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,7 +9,7 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "d1809d5720ccdf76"
+    "2563961a57147ffa"
   ],
   "pauta_nova": [],
   "pauta_baseline": [],
@@ -51,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -98,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -118,8 +118,7 @@
       },
       "mudou": true,
       "novidades": [
-        "21 documento(s) relacionado(s) novo(s)",
-        "1 tramitação(ões) nova(s)"
+        "9 documento(s) relacionado(s) novo(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -148,7 +147,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -163,7 +162,7 @@
         "http": 200,
         "extracao": "formato_nao_suportado"
       },
-      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.\n-Designação de Relator(a)\n+Apresentação de Requerimento",
+      "diff": "",
       "bandeiras": [
         "CNJ",
         "regulamento"
@@ -207,7 +206,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -254,7 +253,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -301,7 +300,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -348,7 +347,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+        "verificado_em": "2026-12-17T17:10:57.552757+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -367,7 +366,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 838,
+    "tamanho": 741,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 2338/2023",
@@ -375,16 +374,16 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+      "verificado_em": "2026-12-17T17:10:57.552757+00:00"
     },
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-17T16:26:53.562312+00:00",
+    "quando": "2026-12-17T17:11:39.114400+00:00",
     "postado": true,
-    "alerta_id": "d1809d5720ccdf76",
-    "post_id": "1481294121737811_122098259331588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098259331588864",
+    "alerta_id": "2563961a57147ffa",
+    "post_id": "1481294121737811_122098293903588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098293903588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -394,7 +393,7 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-17T16:26:12.942483+00:00"
+      "verificado_em": "2026-12-17T17:10:57.552757+00:00"
     },
     "http": {
       "me": 200,
