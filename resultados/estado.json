@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "1c0fb30202030bddf30ba536c885765595751e565f426523f03bf2e295281015",
+      "hash": "89493ae5f9af82d67e71b0149852a541214ca23c2883b521a779a9e24ceab9e1",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,12 +208,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-17T16:26:12.942483+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-16T21:41",
-        "descricao": "Designação de Relator(a)",
-        "orgao": "PLEN"
+        "dataHora": "2026-12-17T12:09",
+        "descricao": "Apresentação de Requerimento",
+        "orgao": "MESA"
       },
       "relacionadas_conhecidas": [
         "2489143",
@@ -490,7 +490,28 @@
         "2667043",
         "2667046",
         "2667047",
-        "2667060"
+        "2667060",
+        "2667110",
+        "2667111",
+        "2667127",
+        "2667128",
+        "2667140",
+        "2667148",
+        "2667150",
+        "2667189",
+        "2667195",
+        "2667196",
+        "2667197",
+        "2667198",
+        "2667199",
+        "2667209",
+        "2667210",
+        "2667212",
+        "2667213",
+        "2667214",
+        "2667215",
+        "2667219",
+        "2667221"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1016,13 +1037,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-17T10:07:13.989380+00:00",
+  "atualizado_em": "2026-12-17T16:26:12.942483+00:00",
   "ultimo_alerta": {
-    "alerta_id": "d07b1f0979d63b39",
+    "alerta_id": "d1809d5720ccdf76",
     "apelido": "PL 2338/2023",
-    "tipo": "pauta",
-    "post_id": "1481294121737811_122097791151588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122097791151588864",
-    "quando": "2026-12-17T06:08:03.522268+00:00"
+    "tipo": "relacionado",
+    "post_id": "1481294121737811_122098259331588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098259331588864",
+    "quando": "2026-12-17T16:26:53.562312+00:00"
   }
 }
