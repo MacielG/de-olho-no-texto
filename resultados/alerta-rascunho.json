@@ -1,7 +1,7 @@
 {
   "ha_alerta": false,
   "publicaria": false,
-  "motivo": "fila esvaziada na correção do loop de repostagem de 16/12/2026 — alertas acumulados marcados como atendidos (já postados)",
+  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
   "dry_run": false,
   "fila_tamanho": 0
 }

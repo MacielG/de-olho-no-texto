@@ -1,25 +1,14 @@
 {
-  "quando": "2026-12-17T02:20:17.447433+00:00",
+  "quando": "2026-12-17T04:43:28.079798+00:00",
   "postado": false,
-  "alerta_id": "30b997bbc6165ff9",
-  "post_id": "1481294121737811_122097648789588864",
+  "alerta_id": null,
+  "post_id": null,
   "permalink_url": null,
-  "page_id": "1481294121737811",
-  "page_name": "De Olho no Texto",
-  "fonte": {
-    "orgao": "Câmara dos Deputados",
-    "proposicao": "PL 1893/2026",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-    "tipo_link": "inteiro_teor",
-    "dominio_oficial": true,
-    "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-16T18:07:31.615985+00:00"
-  },
-  "http": {
-    "me": 200,
-    "publicar": 200,
-    "verificar": 200
-  },
-  "motivo": null,
-  "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097648789588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
+  "page_id": null,
+  "page_name": null,
+  "fonte": null,
+  "http": {},
+  "motivo": "nenhum alerta na fila",
+  "erro": null,
+  "aviso": null
 }
