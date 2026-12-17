@@ -1,23 +1,7 @@
 {
-  "ha_alerta": true,
-  "alerta_id": "30b997bbc6165ff9",
-  "apelido": "PL 1893/2026",
-  "tipo": "relacionado",
-  "quando": "2026-12-16T18:07:31.615985+00:00",
-  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. André Figueiredo (PDT/CE) pela:\r\n• Comissão de Trabalho, que conclui pela aprovação das Emendas de Plenário nºs 1, 2 e 6, na forma da Subemen. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
-  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-  "fonte": {
-    "orgao": "Câmara dos Deputados",
-    "proposicao": "PL 1893/2026",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
-    "tipo_link": "inteiro_teor",
-    "dominio_oficial": true,
-    "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-16T18:07:31.615985+00:00"
-  },
-  "tamanho": 938,
-  "publicaria": true,
-  "motivo": null,
+  "ha_alerta": false,
+  "publicaria": false,
+  "motivo": "fila esvaziada na correção do loop de repostagem de 16/12/2026 — alertas acumulados marcados como atendidos (já postados)",
   "dry_run": false,
-  "fila_tamanho": 11
+  "fila_tamanho": 0
 }

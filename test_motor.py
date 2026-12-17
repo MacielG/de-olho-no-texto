@@ -846,6 +846,152 @@ class TestMotor(unittest.TestCase):
         self.assertEqual(achado["situacao"], "Aguardando votação.")
         self.assertEqual(achado["ementa"], "Teste.")
 
+    # --- publicar.py: normalização \r e idempotência (16/12/2026) ---
+
+    def _preparar_publicacao(self, tmp, texto, ultimo_alerta=None):
+        """Monta resultados/ mínimo para rodar publicar.main de verdade."""
+        rasc = {
+            "ha_alerta": True, "publicaria": True,
+            "alerta_id": "abc123abc123abc1", "apelido": "PL 1893/2026",
+            "tipo": "relacionado", "texto": texto,
+            "link_oficial": "https://www.camara.leg.br/x",
+            "fonte": {"orgao": "Câmara dos Deputados",
+                      "proposicao": "PL 1893/2026",
+                      "link": "https://www.camara.leg.br/x"},
+        }
+        with open(os.path.join(tmp, "alerta-rascunho.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(rasc, f, ensure_ascii=False)
+        estado = {"fila_alertas": [{"id": "abc123abc123abc1"}],
+                  "ultimo_alerta": ultimo_alerta}
+        with open(os.path.join(tmp, "estado.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(estado, f, ensure_ascii=False)
+
+    def _fake_graph(self, mensagem_devolvida, registro):
+        """urlopen falso da Graph API: /me, POST /feed, GET no post."""
+        class Resp:
+            def __init__(self, payload):
+                self.status = 200
+                self._corpo = json.dumps(payload).encode("utf-8")
+
+            def read(self):
+                return self._corpo
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def _fake(req, timeout=None):
+            url = req.full_url
+            metodo = req.get_method()
+            registro.append((metodo, url))
+            if "/me?" in url:
+                return Resp({"id": "111", "name": "Página Teste"})
+            if metodo == "POST" and url.endswith("/feed"):
+                corpo = req.data.decode("utf-8")
+                registro.append(("POST-corpo", corpo))
+                return Resp({"id": "111_999"})
+            if "111_999" in url:
+                return Resp({"id": "111_999",
+                             "message": mensagem_devolvida,
+                             "permalink_url": "https://fb.test/111_999"})
+            raise AssertionError("URL inesperada: " + url)
+
+        return _fake
+
+    def test_o_texto_com_cr_verifica_ok(self):
+        """(o) Texto com \r\n (vindo da API da Câmara): o Facebook devolve
+        sem \r; com a normalização, a verificação casa, postado=True e a
+        fila esvazia. Regressão do loop de repostagem de 16/12/2026."""
+        with tempfile.TemporaryDirectory() as tmp:
+            texto = "Linha um.\r\nLinha dois com • item.\rFim."
+            self._preparar_publicacao(tmp, texto)
+            registro = []
+            fake = self._fake_graph(
+                "Linha um.\nLinha dois com • item.\nFim.", registro)
+            real = urllib.request.urlopen
+            urllib.request.urlopen = fake
+            os.environ["FACEBOOK_PAGE_TOKEN"] = "token-de-teste"
+            try:
+                codigo = publicar.main(["--resultados", tmp])
+            finally:
+                urllib.request.urlopen = real
+                os.environ.pop("FACEBOOK_PAGE_TOKEN", None)
+            self.assertEqual(codigo, 0)
+            pub = json.load(open(os.path.join(tmp, "publicacao.json"),
+                                 encoding="utf-8"))
+            self.assertTrue(pub["postado"])
+            self.assertIsNone(pub["erro"])
+            self.assertEqual(pub["post_id"], "111_999")
+            # O POST já nasce normalizado (sem \r no corpo enviado).
+            corpos = [c for m, c in registro if m == "POST-corpo"]
+            self.assertEqual(len(corpos), 1)
+            self.assertNotIn("%0D", corpos[0])
+            estado = json.load(open(os.path.join(tmp, "estado.json"),
+                                    encoding="utf-8"))
+            self.assertEqual(estado["fila_alertas"], [])
+            self.assertEqual(estado["ultimo_alerta"]["post_id"], "111_999")
+
+    def test_p_verificacao_divergente_com_post_nao_reposta(self):
+        """(p) POST retornou post_id mas o GET devolve texto divergente:
+        o alerta é marcado como publicado (com aviso), sai da fila e o
+        código é 0 — nunca volta para repostagem."""
+        with tempfile.TemporaryDirectory() as tmp:
+            self._preparar_publicacao(tmp, "Texto esperado do alerta.")
+            registro = []
+            fake = self._fake_graph("Texto totalmente diferente.", registro)
+            real = urllib.request.urlopen
+            urllib.request.urlopen = fake
+            os.environ["FACEBOOK_PAGE_TOKEN"] = "token-de-teste"
+            try:
+                codigo = publicar.main(["--resultados", tmp])
+            finally:
+                urllib.request.urlopen = real
+                os.environ.pop("FACEBOOK_PAGE_TOKEN", None)
+            self.assertEqual(codigo, 0)
+            pub = json.load(open(os.path.join(tmp, "publicacao.json"),
+                                 encoding="utf-8"))
+            self.assertTrue(pub["postado"])
+            self.assertIn("não repostar", pub["aviso"])
+            posts = [1 for m, u in registro
+                     if m == "POST" and u.endswith("/feed")]
+            self.assertEqual(len(posts), 1)
+            estado = json.load(open(os.path.join(tmp, "estado.json"),
+                                    encoding="utf-8"))
+            self.assertEqual(estado["fila_alertas"], [])
+
+    def test_q_alerta_ja_publicado_nao_faz_post(self):
+        """(q) Alerta já consta como ultimo_alerta com post_id: publicar
+        remove da fila sem chamar o POST (idempotência pré-POST)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            ultimo = {"alerta_id": "abc123abc123abc1",
+                      "post_id": "111_555",
+                      "permalink_url": "https://fb.test/111_555"}
+            self._preparar_publicacao(tmp, "Texto qualquer.",
+                                      ultimo_alerta=ultimo)
+            registro = []
+            fake = self._fake_graph("tanto faz", registro)
+            real = urllib.request.urlopen
+            urllib.request.urlopen = fake
+            os.environ["FACEBOOK_PAGE_TOKEN"] = "token-de-teste"
+            try:
+                codigo = publicar.main(["--resultados", tmp])
+            finally:
+                urllib.request.urlopen = real
+                os.environ.pop("FACEBOOK_PAGE_TOKEN", None)
+            self.assertEqual(codigo, 0)
+            self.assertEqual(registro, [])  # nenhuma chamada HTTP
+            pub = json.load(open(os.path.join(tmp, "publicacao.json"),
+                                 encoding="utf-8"))
+            self.assertTrue(pub["postado"])
+            self.assertEqual(pub["post_id"], "111_555")
+            estado = json.load(open(os.path.join(tmp, "estado.json"),
+                                    encoding="utf-8"))
+            self.assertEqual(estado["fila_alertas"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

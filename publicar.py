@@ -14,6 +14,17 @@ Quando posta com sucesso, verifica o post com um GET, remove o alerta da
 fila em estado.json e registra o resultado em resultados/publicacao.json
 (e no resumo da corrida, resultados/ultima-corrida.json).
 
+Duas proteções (correção de 16/12/2026, loop de repostagem do PL 1893):
+- Normalização de quebras de linha: o texto da API da Câmara pode trazer
+  CRLF (\r\n); o Facebook descarta o \r ao publicar. O texto é normalizado
+  (CRLF/CR -> LF) ANTES do POST e a verificação compara os dois lados
+  normalizados — sem isso, a conferência byte a byte nunca casa.
+- Idempotência: se o POST retornou um post_id, o alerta é considerado
+  publicado e sai da fila MESMO se a verificação divergir (a divergência
+  vira aviso no resultado, nunca motivo para repostar). E se o alerta já
+  consta como ultimo_alerta com post_id, ele é removido da fila sem
+  novo POST.
+
 O token nunca é impresso no log: vai só no header Authorization, e o
 GitHub mascara segredos nos logs.
 
@@ -48,6 +59,12 @@ def _chamar(token, metodo, url, dados=None):
             return err.code, ""
     except Exception as exc:
         return 0, str(exc)
+
+
+def _normalizar_quebras(texto):
+    """CRLF/CR -> LF. O Facebook normaliza a quebra de linha ao publicar
+    (descarta o \\r); comparar sem normalizar gera divergência falsa."""
+    return (texto or "").replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _carregar_json(caminho):
@@ -89,6 +106,7 @@ def main(argv=None):
         "http": {},
         "motivo": None,
         "erro": None,
+        "aviso": None,
     }
 
     def registrar():
@@ -138,7 +156,32 @@ def main(argv=None):
         return 0
 
     resultado["alerta_id"] = rascunho.get("alerta_id")
-    texto = rascunho.get("texto") or ""
+    # Normaliza ANTES de qualquer uso: o POST já nasce com LF puro e a
+    # verificação compara texto normalizado dos dois lados.
+    texto = _normalizar_quebras(rascunho.get("texto") or "")
+
+    # Guarda de idempotência (pré-POST): se este alerta já foi publicado
+    # (ultimo_alerta com post_id), ele só está na fila por engano —
+    # remover sem repostar.
+    estado_pre = _carregar_json(os.path.join(dir_resultados, "estado.json"))
+    if isinstance(estado_pre, dict):
+        ultimo = estado_pre.get("ultimo_alerta") or {}
+        if (ultimo.get("alerta_id") == rascunho.get("alerta_id")
+                and ultimo.get("post_id")):
+            fila = estado_pre.get("fila_alertas") or []
+            estado_pre["fila_alertas"] = [
+                a for a in fila
+                if a.get("id") != rascunho.get("alerta_id")]
+            _salvar_json(os.path.join(dir_resultados, "estado.json"),
+                         estado_pre)
+            resultado["postado"] = True
+            resultado["post_id"] = ultimo.get("post_id")
+            resultado["permalink_url"] = ultimo.get("permalink_url")
+            resultado["motivo"] = ("alerta já publicado anteriormente — "
+                                   "removido da fila sem repostar")
+            print("Nada a postar:", resultado["motivo"])
+            registrar()
+            return 0
 
     # 1. Resolver a Página via GET /me (o id vem da API, não é fixado).
     status, corpo = _chamar(token, "GET", GRAPH + "/me?fields=id,name")
@@ -175,7 +218,8 @@ def main(argv=None):
     resultado["post_id"] = post_id
     print("Post publicado:", post_id)
 
-    # 3. Verificar com um GET no post.
+    # 3. Verificar com um GET no post. A comparação é feita com os dois
+    # lados normalizados (o Facebook devolve o texto sem \r).
     url = (GRAPH + "/" + urllib.parse.quote(post_id, safe="")
            + "?fields=id,message,created_time,permalink_url")
     status, corpo = _chamar(token, "GET", url)
@@ -184,16 +228,23 @@ def main(argv=None):
         ver = json.loads(corpo)
     except Exception:
         ver = {}
-    if status == 200 and ver.get("message") == texto:
+    if status == 200 and _normalizar_quebras(ver.get("message")) == texto:
         resultado["postado"] = True
         resultado["permalink_url"] = ver.get("permalink_url")
         print("Post verificado no ar:", ver.get("permalink_url"))
     else:
-        resultado["erro"] = ("GET no post falhou ou texto divergente: "
-                             + corpo[:300])
-        print("ERRO:", resultado["erro"])
-        registrar()
-        return 1
+        # Guarda de idempotência (pós-POST): o POST retornou post_id, ou
+        # seja, o post EXISTE. Marcar como publicado e tirar da fila —
+        # devolver o alerta à fila foi o que gerou o loop de repostagem
+        # de 16/12/2026 (10 posts idênticos). A divergência fica como
+        # aviso, nunca como motivo para repostar.
+        resultado["postado"] = True
+        resultado["permalink_url"] = ver.get("permalink_url")
+        resultado["aviso"] = (
+            "verificação divergiu ou falhou, mas o POST retornou post_id "
+            f"{post_id} — alerta marcado como publicado para não repostar. "
+            "Detalhe: " + corpo[:300])
+        print("AVISO:", resultado["aviso"])
 
     # 4. Tirar o alerta da fila (ele já foi publicado).
     estado = _carregar_json(os.path.join(dir_resultados, "estado.json"))
