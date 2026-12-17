@@ -1,7 +1,16 @@
 {
-  "atualizado_em": "2026-12-17T04:37:59.911602+00:00",
+  "atualizado_em": "2026-12-17T05:42:15.636813+00:00",
   "eventos_ok": true,
-  "com_data": [],
+  "com_data": [
+    {
+      "apelido": "PL 2338/2023",
+      "evento_id": 85794,
+      "data": "2026-12-17",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 8,
+      "via": "pauta"
+    }
+  ],
   "sem_data": [
     {
       "apelido": "PEC 26/2026",
@@ -11,12 +20,6 @@
     },
     {
       "apelido": "PL 6155/2026",
-      "status": null,
-      "data": null,
-      "observacao": "sem data marcada na pauta do Plenário"
-    },
-    {
-      "apelido": "PL 2338/2023",
       "status": null,
       "data": null,
       "observacao": "sem data marcada na pauta do Plenário"

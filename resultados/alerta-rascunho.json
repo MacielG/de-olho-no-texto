@@ -1,7 +1,23 @@
 {
-  "ha_alerta": false,
-  "publicaria": false,
-  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
+  "ha_alerta": true,
+  "alerta_id": "f0c294512204a285",
+  "apelido": "PL 2338/2023",
+  "tipo": "relacionado",
+  "quando": "2026-12-17T05:42:15.636813+00:00",
+  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: EMP 19/0 — Suprime o inciso XVI do art. 6º do Substitutivo e o inciso XXVI do art. 55-J da Lei nº 13.709, de 2018, acrescido pelo art. 40, e acrescenta artigo ao Substitutivo, para retirar do rol de alto risco o. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ; detalhes ficam para regulamento.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PL 2338/2023",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+  },
+  "tamanho": 899,
+  "publicaria": true,
+  "motivo": null,
   "dry_run": false,
-  "fila_tamanho": 0
+  "fila_tamanho": 2
 }
