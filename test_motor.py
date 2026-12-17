@@ -963,6 +963,58 @@ class TestMotor(unittest.TestCase):
                                     encoding="utf-8"))
             self.assertEqual(estado["fila_alertas"], [])
 
+    def test_r_limpeza_apaga_duplicados_listados(self):
+        """(r) Com resultados/limpeza-duplicados.json presente, publicar
+        apaga cada id via DELETE (token da Página), grava o resultado e
+        remove o arquivo de pedido — mesmo sem alerta na fila."""
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "alerta-rascunho.json"), "w",
+                      encoding="utf-8") as f:
+                json.dump({"ha_alerta": False}, f)
+            with open(os.path.join(tmp, "limpeza-duplicados.json"), "w",
+                      encoding="utf-8") as f:
+                json.dump({"post_ids": ["111_1", "111_2"]}, f)
+
+            class Resp:
+                def __init__(self, payload):
+                    self.status = 200
+                    self._corpo = json.dumps(payload).encode("utf-8")
+
+                def read(self):
+                    return self._corpo
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *a):
+                    return False
+
+            deletes = []
+
+            def _fake(req, timeout=None):
+                if "/me?" in req.full_url:
+                    return Resp({"id": "111", "name": "Página Teste"})
+                if req.get_method() == "DELETE":
+                    deletes.append(req.full_url)
+                    return Resp({"success": True})
+                raise AssertionError("chamada inesperada: " + req.full_url)
+
+            real = urllib.request.urlopen
+            urllib.request.urlopen = _fake
+            os.environ["FACEBOOK_PAGE_TOKEN"] = "token-de-teste"
+            try:
+                codigo = publicar.main(["--resultados", tmp])
+            finally:
+                urllib.request.urlopen = real
+                os.environ.pop("FACEBOOK_PAGE_TOKEN", None)
+            self.assertEqual(codigo, 0)
+            self.assertEqual(len(deletes), 2)
+            self.assertFalse(os.path.exists(
+                os.path.join(tmp, "limpeza-duplicados.json")))
+            res = json.load(open(os.path.join(
+                tmp, "limpeza-resultado.json"), encoding="utf-8"))
+            self.assertTrue(all(r["apagado"] for r in res["resultados"]))
+
     def test_q_alerta_ja_publicado_nao_faz_post(self):
         """(q) Alerta já consta como ultimo_alerta com post_id: publicar
         remove da fila sem chamar o POST (idempotência pré-POST)."""

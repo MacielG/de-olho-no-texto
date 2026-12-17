@@ -61,6 +61,59 @@ def _chamar(token, metodo, url, dados=None):
         return 0, str(exc)
 
 
+def _processar_limpeza(dir_resultados):
+    """Limpeza pontual de posts duplicados, quando pedida por arquivo.
+
+    Se existir resultados/limpeza-duplicados.json com {"post_ids": [...]},
+    apaga cada post via DELETE na Graph API (com o token da Página, que
+    só existe neste ambiente de execução), grava o desfecho em
+    resultados/limpeza-resultado.json e reescreve o arquivo de pedido só
+    com os ids que falharem (ou o remove, se todos apagarem). Sem o
+    arquivo, não faz nada. Nunca levanta exceção: limpeza não pode
+    derrubar a publicação. Criado para apagar os 9 duplicados do loop
+    de repostagem de 16/12/2026, mantendo o primeiro post do alerta.
+    """
+    caminho_pedido = os.path.join(dir_resultados, "limpeza-duplicados.json")
+    pedido = _carregar_json(caminho_pedido)
+    if not isinstance(pedido, dict) or not pedido.get("post_ids"):
+        return
+    token = os.environ.get("FACEBOOK_PAGE_TOKEN") or ""
+    if not token:
+        print("Limpeza: sem token — pedido mantido para a próxima corrida.")
+        return
+    try:
+        status, corpo = _chamar(token, "GET", GRAPH + "/me?fields=id,name")
+        if status != 200:
+            print("Limpeza: GET /me falhou — pedido mantido.")
+            return
+        resultados = []
+        restantes = []
+        for post_id in pedido["post_ids"]:
+            url = GRAPH + "/" + urllib.parse.quote(str(post_id), safe="")
+            st, resp = _chamar(token, "DELETE", url)
+            apagado = False
+            if st == 200:
+                try:
+                    apagado = bool(json.loads(resp).get("success"))
+                except Exception:
+                    apagado = False
+            resultados.append({"post_id": post_id, "http": st,
+                               "apagado": apagado})
+            if not apagado:
+                restantes.append(post_id)
+            print(f"Limpeza: DELETE {post_id} -> HTTP {st} "
+                  f"apagado={apagado}")
+        _salvar_json(os.path.join(dir_resultados, "limpeza-resultado.json"),
+                     {"quando": datetime.now(timezone.utc).isoformat(),
+                      "resultados": resultados})
+        if restantes:
+            _salvar_json(caminho_pedido, {"post_ids": restantes})
+        else:
+            os.remove(caminho_pedido)
+    except Exception as exc:  # limpeza nunca derruba o publicar
+        print("Limpeza: erro inesperado (ignorado):", exc)
+
+
 def _normalizar_quebras(texto):
     """CRLF/CR -> LF. O Facebook normaliza a quebra de linha ao publicar
     (descarta o \\r); comparar sem normalizar gera divergência falsa."""
@@ -92,6 +145,10 @@ def main(argv=None):
         else:
             print(f"argumento desconhecido: {argv[i]}", file=sys.stderr)
             return 2
+
+    # Limpeza pontual de duplicados (se pedida por arquivo) roda antes de
+    # tudo: independe de haver alerta na fila.
+    _processar_limpeza(dir_resultados)
 
     agora = datetime.now(timezone.utc).isoformat()
     resultado = {
