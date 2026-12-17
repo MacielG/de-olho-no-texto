@@ -196,7 +196,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "0c06b80a35416c6e7ba1e6d284c04aed0fe2ba15214d7379a20a0ab01b7fd38d",
+      "hash": "837bcb5ce8c491c2e60c9f75c6c974b1e099a487ab4616e1694aa90476743407",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -208,7 +208,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-16T19:12",
@@ -482,7 +482,11 @@
         "2666986",
         "2667015",
         "2667017",
-        "2667019"
+        "2667019",
+        "2667024",
+        "2667026",
+        "2667027",
+        "2667028"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1190,9 +1194,31 @@
         "CNJ"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "e403358ab8ad7537",
+      "apelido": "PL 2338/2023",
+      "tipo": "relacionado",
+      "quando": "2026-12-17T00:37:52.198178+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: EMP 15/0 — Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
+      },
+      "tamanho": 805,
+      "bandeiras": [
+        "CNJ"
+      ],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-17T00:07:55.870086+00:00",
+  "atualizado_em": "2026-12-17T00:37:52.198178+00:00",
   "ultimo_alerta": {
     "alerta_id": "4df56a32a4500270",
     "apelido": "PL 2338/2023",

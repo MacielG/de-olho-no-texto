@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-17T00:07:55.870086+00:00",
+  "quando": "2026-12-17T00:37:52.198178+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,7 +9,7 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "a78f2005792c38e2"
+    "e403358ab8ad7537"
   ],
   "pauta_nova": [],
   "pauta_baseline": [],
@@ -51,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -98,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -118,7 +118,7 @@
       },
       "mudou": true,
       "novidades": [
-        "3 documento(s) relacionado(s) novo(s)"
+        "4 documento(s) relacionado(s) novo(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -147,7 +147,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -176,7 +176,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
+      "mudou": false,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -205,7 +205,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -213,16 +213,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [],
-      "fantasmas": []
+      }
     },
     "PEC 32/2015": {
       "http": {
@@ -261,7 +252,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -308,7 +299,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -355,7 +346,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T00:07:55.870086+00:00"
+        "verificado_em": "2026-12-17T00:37:52.198178+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -384,13 +375,13 @@
       "origem": "api_camara_detalhe",
       "verificado_em": "2026-12-16T18:07:31.615985+00:00"
     },
-    "fila_tamanho": 9
+    "fila_tamanho": 10
   },
   "postagem": {
-    "quando": "2026-12-17T00:08:30.737713+00:00",
+    "quando": "2026-12-17T00:38:23.352735+00:00",
     "postado": false,
     "alerta_id": "30b997bbc6165ff9",
-    "post_id": "1481294121737811_122097565803588864",
+    "post_id": "1481294121737811_122097586839588864",
     "permalink_url": null,
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
@@ -409,7 +400,7 @@
       "verificar": 200
     },
     "motivo": null,
-    "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097565803588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
+    "erro": "GET no post falhou ou texto divergente: {\"id\":\"1481294121737811_122097586839588864\",\"message\":\"🚨 MUDOU NO CONGRESSO\\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\\n\\n📌 O que aconteceu\\nEntrou na tramitação um documento novo ligado a PL 1893/2026: PEP 1/0 — Parecer às Emendas de Plenário proferido pelo Relator Dep. And"
   },
   "http": {
     "PEC 26/2026/detalhe": 200,
