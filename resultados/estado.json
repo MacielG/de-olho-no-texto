@@ -1113,35 +1113,14 @@
       "chave": "85801:2487262"
     }
   ],
-  "fila_alertas": [
-    {
-      "id": "ee96cf88997477f4",
-      "apelido": "PL 2338/2023",
-      "tipo": "pauta",
-      "quando": "2026-12-18T01:21:35.892060+00:00",
-      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nPL 2338/2023 entrou na pauta do Plenário da Câmara para 18/12/2026.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nA votação está marcada para 18/12/2026. Acompanhe o resultado aqui na página.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PL 2338/2023",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
-      },
-      "tamanho": 629,
-      "bandeiras": [],
-      "fantasmas": []
-    }
-  ],
-  "atualizado_em": "2026-12-18T05:09:20.506726+00:00",
+  "fila_alertas": [],
+  "atualizado_em": "2026-12-18T06:07:18.033487+00:00",
   "ultimo_alerta": {
-    "alerta_id": "97a706aef035b968",
+    "alerta_id": "ee96cf88997477f4",
     "apelido": "PL 2338/2023",
-    "tipo": "relacionado",
-    "post_id": "1481294121737811_122098690161588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098690161588864",
-    "quando": "2026-12-18T05:10:04.727429+00:00"
+    "tipo": "pauta",
+    "post_id": "1481294121737811_122098772421588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098772421588864",
+    "quando": "2026-12-18T06:08:04.185353+00:00"
   }
 }

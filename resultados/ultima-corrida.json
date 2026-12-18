@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-18T05:09:20.506726+00:00",
+  "quando": "2026-12-18T06:07:18.033487+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -49,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -96,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -143,7 +143,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -190,7 +190,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -237,7 +237,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -284,7 +284,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -331,7 +331,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
+        "verificado_em": "2026-12-18T06:07:18.033487+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -350,7 +350,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 731,
+    "tamanho": 629,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 2338/2023",
@@ -360,14 +360,14 @@
       "origem": "api_camara_detalhe",
       "verificado_em": "2026-12-18T01:21:35.892060+00:00"
     },
-    "fila_tamanho": 2
+    "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-18T05:10:04.727429+00:00",
+    "quando": "2026-12-18T06:08:04.185353+00:00",
     "postado": true,
-    "alerta_id": "97a706aef035b968",
-    "post_id": "1481294121737811_122098690161588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098690161588864",
+    "alerta_id": "ee96cf88997477f4",
+    "post_id": "1481294121737811_122098772421588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098772421588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
