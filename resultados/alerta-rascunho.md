@@ -2,7 +2,7 @@
 **PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
 📌 O que aconteceu
-Entrou na tramitação um documento novo ligado a PL 2338/2023: REQ 4707/2026 — Requer retirada da Emenda de Plenário de nº 37 apresentada ao PL nº 2.338/2023.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
+Entrou na tramitação um documento novo ligado a PL 2338/2023: DTQ 5/0 — Destaque de Emenda - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
 
 ⚠️ O detalhe escondido
 o texto envolve o CNJ; detalhes ficam para regulamento.

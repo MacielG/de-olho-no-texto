@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-18T01:21:35.892060+00:00",
+  "quando": "2026-12-18T05:09:20.506726+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,21 +7,9 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": true,
-  "novos_alertas": [
-    "97a706aef035b968",
-    "ee96cf88997477f4"
-  ],
-  "pauta_nova": [
-    {
-      "apelido": "PL 2338/2023",
-      "evento_id": 85801,
-      "data": "2026-12-18",
-      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
-      "ordem": 6,
-      "via": "pauta"
-    }
-  ],
+  "mudanca_detectada": false,
+  "novos_alertas": [],
+  "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
     "PEC 26/2026": {
@@ -61,7 +49,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -108,7 +96,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -126,10 +114,8 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": true,
-      "novidades": [
-        "10 documento(s) relacionado(s) novo(s)"
-      ],
+      "mudou": false,
+      "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -157,7 +143,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -165,19 +151,7 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      },
-      "texto_inteiro": {
-        "presente": true,
-        "formato": "application/pdf",
-        "http": 200,
-        "extracao": "formato_nao_suportado"
-      },
-      "diff": "",
-      "bandeiras": [
-        "CNJ",
-        "regulamento"
-      ],
-      "fantasmas": []
+      }
     },
     "PL 4675/2025": {
       "http": {
@@ -216,7 +190,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -263,7 +237,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -310,7 +284,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -357,7 +331,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+        "verificado_em": "2026-12-18T05:09:20.506726+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -376,7 +350,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 783,
+    "tamanho": 731,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 2338/2023",
@@ -384,16 +358,16 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-17T21:57:11.441329+00:00"
+      "verificado_em": "2026-12-18T01:21:35.892060+00:00"
     },
-    "fila_tamanho": 3
+    "fila_tamanho": 2
   },
   "postagem": {
-    "quando": "2026-12-18T01:22:16.523573+00:00",
+    "quando": "2026-12-18T05:10:04.727429+00:00",
     "postado": true,
-    "alerta_id": "d0f2f15cb1158954",
-    "post_id": "1481294121737811_122098574889588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098574889588864",
+    "alerta_id": "97a706aef035b968",
+    "post_id": "1481294121737811_122098690161588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098690161588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -403,7 +377,7 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-17T21:57:11.441329+00:00"
+      "verificado_em": "2026-12-18T01:21:35.892060+00:00"
     },
     "http": {
       "me": 200,
