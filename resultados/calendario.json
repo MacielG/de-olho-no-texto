@@ -1,49 +1,52 @@
 {
-  "atualizado_em": "2026-12-18T00:57:47.885790+00:00",
-  "eventos_ok": false,
-  "com_data": [],
+  "atualizado_em": "2026-12-18T01:21:35.892060+00:00",
+  "eventos_ok": true,
+  "com_data": [
+    {
+      "apelido": "PL 2338/2023",
+      "evento_id": 85801,
+      "data": "2026-12-18",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 6,
+      "via": "pauta"
+    }
+  ],
   "sem_data": [
     {
       "apelido": "PEC 26/2026",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 6155/2026",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
-    },
-    {
-      "apelido": "PL 2338/2023",
-      "status": null,
-      "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 4675/2025",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PEC 32/2015",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 2896/2022",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 1893/2026",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     }
   ]
 }

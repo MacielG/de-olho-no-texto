@@ -197,7 +197,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "6d268b7f2fc5ee23f5cae78d75f589b4f2400a53eda42eb2cc976b0f39dcedaf",
+      "hash": "34b37eda3c25a534564f1425cb01475eee1db072225859bd7af45ae3ccd0577b",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -209,7 +209,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
+        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-17T18:31",
@@ -436,9 +436,16 @@
         "2638224",
         "2638506",
         "2640985",
+        "2640985",
+        "2641072",
         "2641072",
         "2641387",
+        "2641387",
         "2641396",
+        "2641396",
+        "2641396",
+        "2641432",
+        "2641432",
         "2641432",
         "2665150",
         "2665332",
@@ -553,7 +560,17 @@
         "2667390",
         "2667394",
         "2667395",
-        "2667397"
+        "2667397",
+        "2667411",
+        "2667412",
+        "2667413",
+        "2667417",
+        "2667418",
+        "2667426",
+        "2667430",
+        "2667431",
+        "2667432",
+        "2667433"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1085,15 +1102,24 @@
       "ordem": 8,
       "via": "pauta",
       "chave": "85798:2487262"
+    },
+    {
+      "apelido": "PL 2338/2023",
+      "evento_id": 85801,
+      "data": "2026-12-18",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 6,
+      "via": "pauta",
+      "chave": "85801:2487262"
     }
   ],
   "fila_alertas": [
     {
-      "id": "d0f2f15cb1158954",
+      "id": "97a706aef035b968",
       "apelido": "PL 2338/2023",
       "tipo": "relacionado",
-      "quando": "2026-12-17T21:57:11.441329+00:00",
-      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: REQ 4707/2026 — Requer retirada da Emenda de Plenário de nº 37 apresentada ao PL nº 2.338/2023.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ; detalhes ficam para regulamento.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "quando": "2026-12-18T01:21:35.892060+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: DTQ 5/0 — Destaque de Emenda - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ; detalhes ficam para regulamento.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
       "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
       "fonte": {
         "orgao": "Câmara dos Deputados",
@@ -1102,23 +1128,43 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:57:11.441329+00:00"
+        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
       },
-      "tamanho": 783,
+      "tamanho": 731,
       "bandeiras": [
         "CNJ",
         "regulamento"
       ],
       "fantasmas": []
+    },
+    {
+      "id": "ee96cf88997477f4",
+      "apelido": "PL 2338/2023",
+      "tipo": "pauta",
+      "quando": "2026-12-18T01:21:35.892060+00:00",
+      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nPL 2338/2023 entrou na pauta do Plenário da Câmara para 18/12/2026.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nA votação está marcada para 18/12/2026. Acompanhe o resultado aqui na página.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+      "fonte": {
+        "orgao": "Câmara dos Deputados",
+        "proposicao": "PL 2338/2023",
+        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+        "tipo_link": "inteiro_teor",
+        "dominio_oficial": true,
+        "origem": "api_camara_detalhe",
+        "verificado_em": "2026-12-18T01:21:35.892060+00:00"
+      },
+      "tamanho": 629,
+      "bandeiras": [],
+      "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-18T00:57:47.885790+00:00",
+  "atualizado_em": "2026-12-18T01:21:35.892060+00:00",
   "ultimo_alerta": {
-    "alerta_id": "d07b1f0979d63b39",
+    "alerta_id": "d0f2f15cb1158954",
     "apelido": "PL 2338/2023",
-    "tipo": "pauta",
-    "post_id": "1481294121737811_122098567497588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098567497588864",
-    "quando": "2026-12-18T01:09:50.993672+00:00"
+    "tipo": "relacionado",
+    "post_id": "1481294121737811_122098574889588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098574889588864",
+    "quando": "2026-12-18T01:22:16.523573+00:00"
   }
 }
