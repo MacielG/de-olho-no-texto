@@ -1089,26 +1089,6 @@
   ],
   "fila_alertas": [
     {
-      "id": "d07b1f0979d63b39",
-      "apelido": "PL 2338/2023",
-      "tipo": "pauta",
-      "quando": "2026-12-17T21:28:07.209839+00:00",
-      "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nPL 2338/2023 entrou na pauta do Plenário da Câmara para 17/12/2026.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nA votação está marcada para 17/12/2026. Acompanhe o resultado aqui na página.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
-      "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-      "fonte": {
-        "orgao": "Câmara dos Deputados",
-        "proposicao": "PL 2338/2023",
-        "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-        "tipo_link": "inteiro_teor",
-        "dominio_oficial": true,
-        "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
-      },
-      "tamanho": 629,
-      "bandeiras": [],
-      "fantasmas": []
-    },
-    {
       "id": "d0f2f15cb1158954",
       "apelido": "PL 2338/2023",
       "tipo": "relacionado",
@@ -1132,13 +1112,13 @@
       "fantasmas": []
     }
   ],
-  "atualizado_em": "2026-12-17T21:57:11.441329+00:00",
+  "atualizado_em": "2026-12-18T00:57:47.885790+00:00",
   "ultimo_alerta": {
-    "alerta_id": "68ba8ea7e4833cd1",
+    "alerta_id": "d07b1f0979d63b39",
     "apelido": "PL 2338/2023",
-    "tipo": "relacionado",
-    "post_id": "1481294121737811_122098476801588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098476801588864",
-    "quando": "2026-12-17T21:57:48.885513+00:00"
+    "tipo": "pauta",
+    "post_id": "1481294121737811_122098567497588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098567497588864",
+    "quando": "2026-12-18T01:09:50.993672+00:00"
   }
 }
