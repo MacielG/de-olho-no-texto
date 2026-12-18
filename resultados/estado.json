@@ -581,7 +581,7 @@
     },
     "PL 4675/2025": {
       "camara_id": 2562481,
-      "hash": "30d0c945adfffa2ad324f4a4ed7cfc33f2fd525585ed85404d2b769a01a702ce",
+      "hash": "fe5828ea286cf30a608886026f1840ea303c72f93bc550883bc8ba0597c6efb5",
       "status": null,
       "ementa": "Altera a Lei nº 12.529, de 30 de novembro de 2011, dispõe sobre os processos de designação de agentes econômicos de relevância sistêmica em mercados digitais e de determinação de obrigações especiais a agentes econômicos de relevância sistêmica e cria a Superintendência de Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
@@ -593,7 +593,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-18T15:21",
@@ -723,7 +723,8 @@
         "2662067",
         "2662068",
         "2662069",
-        "2665630"
+        "2665630",
+        "2667593"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1123,13 +1124,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-18T20:26:50.529207+00:00",
+  "atualizado_em": "2026-12-18T22:07:18.084290+00:00",
   "ultimo_alerta": {
-    "alerta_id": "ec0d57818802ffa9",
+    "alerta_id": "fe9155cc32a3faf8",
     "apelido": "PL 4675/2025",
-    "tipo": "tramitacao",
-    "post_id": "1481294121737811_122099504949588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122099504949588864",
-    "quando": "2026-12-18T20:27:35.767973+00:00"
+    "tipo": "relacionado",
+    "post_id": "1481294121737811_122099556861588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122099556861588864",
+    "quando": "2026-12-18T22:08:01.350020+00:00"
   }
 }

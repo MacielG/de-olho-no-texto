@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-18T20:26:50.529207+00:00",
+  "quando": "2026-12-18T22:07:18.084290+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,7 +9,7 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "ec0d57818802ffa9"
+    "fe9155cc32a3faf8"
   ],
   "pauta_nova": [],
   "pauta_baseline": [],
@@ -51,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -98,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -145,7 +145,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -165,7 +165,7 @@
       },
       "mudou": true,
       "novidades": [
-        "1 tramitação(ões) nova(s)"
+        "1 documento(s) relacionado(s) novo(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -194,7 +194,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -209,7 +209,7 @@
         "http": 200,
         "extracao": "formato_nao_suportado"
       },
-      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Altera a Lei nº 12.529, de 30 de novembro de 2011, dispõe sobre os processos de designação de agentes econômicos de relevância sistêmica em mercados digitais e de determinação de obrigações especiais a agentes econômicos de relevância sistêmica e cria a Superintendência de Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica\n-Expedição de Documento\n+Apresentação de Proposição",
+      "diff": "",
       "bandeiras": [],
       "fantasmas": []
     },
@@ -250,7 +250,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -297,7 +297,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -344,7 +344,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+        "verificado_em": "2026-12-18T22:07:18.084290+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -363,7 +363,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 608,
+    "tamanho": 806,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 4675/2025",
@@ -371,16 +371,16 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+      "verificado_em": "2026-12-18T22:07:18.084290+00:00"
     },
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-18T20:27:35.767973+00:00",
+    "quando": "2026-12-18T22:08:01.350020+00:00",
     "postado": true,
-    "alerta_id": "ec0d57818802ffa9",
-    "post_id": "1481294121737811_122099504949588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122099504949588864",
+    "alerta_id": "fe9155cc32a3faf8",
+    "post_id": "1481294121737811_122099556861588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122099556861588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -390,7 +390,7 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+      "verificado_em": "2026-12-18T22:07:18.084290+00:00"
     },
     "http": {
       "me": 200,
