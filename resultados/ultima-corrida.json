@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-18T18:07:19.394742+00:00",
+  "quando": "2026-12-18T20:26:50.529207+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,8 +7,10 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": false,
-  "novos_alertas": [],
+  "mudanca_detectada": true,
+  "novos_alertas": [
+    "ec0d57818802ffa9"
+  ],
   "pauta_nova": [],
   "pauta_baseline": [],
   "proposicoes": {
@@ -49,7 +51,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -96,7 +98,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -143,7 +145,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -161,8 +163,10 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
-      "novidades": [],
+      "mudou": true,
+      "novidades": [
+        "1 tramitação(ões) nova(s)"
+      ],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -190,7 +194,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -198,7 +202,16 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Altera a Lei nº 12.529, de 30 de novembro de 2011, dispõe sobre os processos de designação de agentes econômicos de relevância sistêmica em mercados digitais e de determinação de obrigações especiais a agentes econômicos de relevância sistêmica e cria a Superintendência de Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica\n-Expedição de Documento\n+Apresentação de Proposição",
+      "bandeiras": [],
+      "fantasmas": []
     },
     "PEC 32/2015": {
       "http": {
@@ -237,7 +250,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -284,7 +297,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -331,7 +344,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-18T18:07:19.394742+00:00"
+        "verificado_em": "2026-12-18T20:26:50.529207+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -347,24 +360,44 @@
     "sem_data": 6
   },
   "alerta": {
-    "gerado": false,
-    "publicaria": false,
-    "motivo": "nenhuma mudança real detectada nesta corrida",
-    "tamanho": null,
-    "fonte": null,
-    "fila_tamanho": 0
+    "gerado": true,
+    "publicaria": true,
+    "motivo": null,
+    "tamanho": 608,
+    "fonte": {
+      "orgao": "Câmara dos Deputados",
+      "proposicao": "PL 4675/2025",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
+      "tipo_link": "inteiro_teor",
+      "dominio_oficial": true,
+      "origem": "api_camara_detalhe",
+      "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+    },
+    "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-18T18:07:53.174307+00:00",
-    "postado": false,
-    "alerta_id": null,
-    "post_id": null,
-    "permalink_url": null,
-    "page_id": null,
-    "page_name": null,
-    "fonte": null,
-    "http": {},
-    "motivo": "nenhum alerta na fila",
+    "quando": "2026-12-18T20:27:35.767973+00:00",
+    "postado": true,
+    "alerta_id": "ec0d57818802ffa9",
+    "post_id": "1481294121737811_122099504949588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122099504949588864",
+    "page_id": "1481294121737811",
+    "page_name": "De Olho no Texto",
+    "fonte": {
+      "orgao": "Câmara dos Deputados",
+      "proposicao": "PL 4675/2025",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060",
+      "tipo_link": "inteiro_teor",
+      "dominio_oficial": true,
+      "origem": "api_camara_detalhe",
+      "verificado_em": "2026-12-18T20:26:50.529207+00:00"
+    },
+    "http": {
+      "me": 200,
+      "publicar": 200,
+      "verificar": 200
+    },
+    "motivo": null,
     "erro": null,
     "aviso": null
   },

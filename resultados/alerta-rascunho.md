@@ -1,16 +1,16 @@
 🚨 MUDOU NO CONGRESSO
-**PL 2338/2023 — PL 2338: a lei da inteligência artificial**
+**PL 4675/2025 — PL 4675: concorrência nos mercados digitais**
 
 📌 O que aconteceu
-PL 2338/2023 entrou na pauta do Plenário da Câmara para 21/12/2026.
+Nova tramitação em 18/12/2026 às 15:21: Apresentação de Proposição (MESA).
 
 ⚠️ O detalhe escondido
 Nenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.
 
 👀 Por que isso importa pra você
-A votação está marcada para 21/12/2026. Acompanhe o resultado aqui na página.
+Guarde este alerta e acompanhe a próxima etapa.
 
 🔎 Confira você mesmo
-Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197
+Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3003060
 
 *De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*
