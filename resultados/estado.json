@@ -1111,16 +1111,25 @@
       "ordem": 6,
       "via": "pauta",
       "chave": "85801:2487262"
+    },
+    {
+      "apelido": "PL 2338/2023",
+      "evento_id": 85802,
+      "data": "2026-12-21",
+      "evento": "Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)",
+      "ordem": 6,
+      "via": "pauta",
+      "chave": "85802:2487262"
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-18T10:07:19.730779+00:00",
+  "atualizado_em": "2026-12-18T12:07:19.663506+00:00",
   "ultimo_alerta": {
-    "alerta_id": "ee96cf88997477f4",
+    "alerta_id": "4f817628f148f8e3",
     "apelido": "PL 2338/2023",
     "tipo": "pauta",
-    "post_id": "1481294121737811_122098772421588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122098772421588864",
-    "quando": "2026-12-18T06:08:04.185353+00:00"
+    "post_id": "1481294121737811_122099069115588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122099069115588864",
+    "quando": "2026-12-18T12:08:02.817560+00:00"
   }
 }

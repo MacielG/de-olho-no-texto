@@ -2,13 +2,13 @@
 **PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
 📌 O que aconteceu
-PL 2338/2023 entrou na pauta do Plenário da Câmara para 18/12/2026.
+PL 2338/2023 entrou na pauta do Plenário da Câmara para 21/12/2026.
 
 ⚠️ O detalhe escondido
 Nenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.
 
 👀 Por que isso importa pra você
-A votação está marcada para 18/12/2026. Acompanhe o resultado aqui na página.
+A votação está marcada para 21/12/2026. Acompanhe o resultado aqui na página.
 
 🔎 Confira você mesmo
 Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197
