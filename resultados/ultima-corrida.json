@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-20T21:24:48.825453+00:00",
+  "quando": "2026-12-20T22:43:28.328287+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
-  "aviso": "A fonte DOU (sanção/publicação) falhou nesta corrida — a conferência ficou para a próxima e o estado da fonte foi preservado; 'sem sanção' NÃO pode ser afirmado.",
+  "aviso": null,
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
@@ -13,11 +13,11 @@
   "pauta_baseline": [],
   "dou": {
     "ativo": true,
-    "falhou": true,
+    "falhou": false,
     "proposicoes": {
       "PEC 26/2026": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -31,13 +31,25 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       },
       "PL 6155/2026": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -51,13 +63,25 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       },
       "PL 2338/2023": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -71,13 +95,25 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       },
       "PL 4675/2025": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -91,13 +127,25 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       },
       "PEC 32/2015": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -111,13 +159,25 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       },
       "PL 2896/2022": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -131,13 +191,25 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       },
       "PL 1893/2026": {
         "data": "2026-12-20",
-        "verificado": false,
+        "verificado": true,
         "baseline": true,
         "sancao_detectada": false,
         "buscas": [
@@ -151,9 +223,21 @@
             "itens": 0,
             "total": null,
             "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+          },
+          {
+            "data": "20/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 200
+            },
+            "paginas": 0,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": true,
+            "erro": null
           }
         ],
-        "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
+        "erro": null
       }
     }
   },
@@ -195,7 +279,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -242,7 +326,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -289,7 +373,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -336,7 +420,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -383,7 +467,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -430,7 +514,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -477,7 +561,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T21:24:48.825453+00:00"
+        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -501,7 +585,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-20T21:25:26.146575+00:00",
+    "quando": "2026-12-20T22:44:08.299882+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -554,13 +638,5 @@
     "pauta/85802": 200,
     "pauta/85802/paginas": 1
   },
-  "erros": [
-    "PEC 26/2026: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
-    "PL 6155/2026: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
-    "PL 2338/2023: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
-    "PL 4675/2025: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
-    "PEC 32/2015: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
-    "PL 2896/2022: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
-    "PL 1893/2026: fonte DOU — busca do DOU rejeitada ou falhou (HTTP 200); estado da fonte preservado, sem afirmação sobre sanção nesta corrida"
-  ]
+  "erros": []
 }

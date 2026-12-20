@@ -33,7 +33,10 @@
         "ementa": "Altera a Constituição Federal para dispor sobre transparência remuneratória; o incidente de conformidade no âmbito do Conselho Nacional de Justiça, a câmara de conciliação prévia para precatórios de elevado valor; a instituição pela União de contribuição de intervenção no domínio econômico sobre serviços digitais prestados por agentes econômicos de grande porte; programa permanente de aperfeiçoamento da gestão de benefícios; a criação pela União de Fundo de Investimentos Estruturantes; a instituição do Conselho Federal de Governança Fiscal; mecanismo de contenção de despesas acionado quando constatado o crescimento da dívida pública; a explicitação dos critérios para a concessão de benefícios da seguridade social nas vias administrativa e judicial; e dá outras providências.",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     },
     "PL 6155/2026": {
       "camara_id": 2662639,
@@ -195,7 +198,10 @@
         "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
@@ -581,7 +587,10 @@
         "ementa": "Dispõe sobre o uso da Inteligência Artificial.",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     },
     "PL 4675/2025": {
       "camara_id": 2562481,
@@ -736,7 +745,10 @@
         "ementa": "Altera a Lei nº 12.529, de 30 de novembro de 2011, a fim de dispor sobre os processos administrativos para designação de agentes econômicos de relevância sistêmica em mercados digitais e para estabelecimento de obrigações especiais a esses agentes e de criar a Superintendência Especial de Relevância Sistêmica, Livre Concorrência e Defesa do Consumidor em Mercados Digitais no âmbito do Conselho Administrativo de Defesa Econômica (Cade).",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     },
     "PEC 32/2015": {
       "camara_id": 1228863,
@@ -913,7 +925,10 @@
         "ementa": "Institui o Sistema Parlamentar de Governo e dá outras providências.",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     },
     "PL 2896/2022": {
       "camara_id": 2340532,
@@ -966,7 +981,10 @@
         "ementa": "Altera a Lei nº 13.303, de 30 de junho de 2016, para dispor sobre as vedações a serem observadas na indicação de pessoas para o conselho de administração e para a diretoria das estatais e sobre os gastos com publicidade e patrocínio da empresa pública e da sociedade de economia mista e suas subsidiárias, e a Lei nº 9.986, de 18 de julho de 2000, para dispor sobre as vedações a serem observadas na indicação de pessoas para o conselho diretor ou a diretoria colegiada das agências reguladoras.",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
@@ -1063,7 +1081,10 @@
         "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
         "tramitacoes": []
       },
-      "dou": {}
+      "dou": {
+        "ultima_data_conferida": "2026-12-20",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+      }
     }
   },
   "pauta_conhecida": [
@@ -1132,7 +1153,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-20T21:24:48.825453+00:00",
+  "atualizado_em": "2026-12-20T22:43:28.328287+00:00",
   "ultimo_alerta": {
     "alerta_id": "0520921cb3838b5c",
     "apelido": "PL 2338/2023",
