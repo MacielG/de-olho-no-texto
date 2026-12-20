@@ -94,6 +94,21 @@ conferido e o estado da fonte é preservado — falha nunca vira "sem
 sanção" silencioso. Risco conhecido: o WAF do portal rejeitou o POST
 por script a partir da VM de desenvolvimento em 20/12/2026; o fluxo de
 sessão reproduz o caminho do navegador que funcionou na prova da rota.
+**Plano B (20/12/2026, desenho §8):** a busca foi bloqueada pelo WAF
+também a partir do GitHub Actions (corrida das 14h08: HTTP 200 com
+zero itens, `verificado: false`) — quando a busca falha, a
+conferência do dia cai para a **varredura da edição pelo
+visualizador oficial**: o índice (`visualiza/index.jsp`) declara o
+total de páginas da Seção 1, cada página é um PDF de texto digital do
+servlet `INPDFViewer` (a URL precisa de `totalArquivos`, senão
+algumas páginas voltam como erro de captcha) e o texto é extraído
+por um extrator stdlib próprio (sem OCR — a página já nasce texto).
+Os mesmos sinais são procurados em janelas ao redor das âncoras, com
+a mesma confirmação conservadora; página que não responde torna a
+varredura incompleta e o dia não é marcado. A varredura é cacheada
+por edição dentro da corrida (os 7 alvos dividem a mesma leitura) e a
+edição regular da Seção 1 é a cobertura — edições extras (jornais
+600+) ficam fora, limitação registrada no desenho.
 
 **Regras duras do motor:**
 - Nunca inventa link nem placar. O link oficial vem da API
@@ -228,7 +243,7 @@ corpo do erro devolvido pela API. Arquivos: `sonda-api.py` (raiz) e
 python3 -m unittest test_motor -v
 ```
 
-33 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
+38 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
 nada acontece; (b) nova tramitação gera alerta; (b2) votação com placar;
 (c) substitutivo em `/relacionadas`; (d) evento na pauta atualiza o
 calendário; (e) sem link oficial, rascunho sem postar; (f) dry_run nunca
@@ -242,7 +257,13 @@ anti-repostagem; (s1–s6) fonte DOU: baseline da fonte sem alerta,
 sanção gera exatamente 1 alerta com o link do ato e não republica,
 busca sem resultado não muda o estado, rejeição do portal (WAF)
 preserva o estado e marca a fonte incompleta, antes do meio-dia a
-fonte não consulta, parser/extrator da busca;
+fonte não consulta, parser/extrator da busca; (s7–s11) Plano B da
+fonte DOU: com a busca no WAF, a varredura da edição pelo visualiza
+acha a sanção e alerta com o link da página (sem republicar), a
+varredura sem alvo confere o dia, página que não responde torna a
+varredura incompleta e preserva o estado, edição inexistente (fim de
+semana) é resposta válida do portal, e o extrator de PDF stdlib lê a
+página e ignora a sanção de outra proposição;
 extras: referência fantasma, bandeiras, placar e extrator do Senado em
 formato alternativo.
 

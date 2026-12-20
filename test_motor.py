@@ -35,7 +35,7 @@ Extras: votação com placar, referência fantasma, bandeiras, link oficial,
 rodapé honesto (sem "assistida por IA" no v0 determinístico).
 """
 
-from datetime import datetime, timezone  # noqa: E402
+from datetime import datetime, timedelta, timezone  # noqa: E402
 
 import json
 import os
@@ -1296,6 +1296,252 @@ class TestDou(unittest.TestCase):
         self.assertIsNone(motor.extrair_sancao_dou(
             "O Projeto de Lei nº 2.000, de 2026, sancionado, se "
             "transforma na Lei nº 15.301, de 2026.", prop))
+
+    # --- Plano B: varredura da edição pelo visualiza (desenho §8) ---
+
+    def _rodar_dou_varredura(self, paginas_por_data, tmp, agora,
+                             total_paginas=3, falhas_pagina=()):
+        """Busca SEMPRE bloqueada pelo WAF; a conferência depende da
+        varredura. paginas_por_data: {(data_br, numero): texto} —
+        página fora do dict sai com texto genérico sem alvos.
+        falhas_pagina: {(data_br, numero)} que respondem HTTP 500."""
+        rotas = montar_rotas(
+            tram_pec=_tramitacoes(
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
+            rel_pec=_relacionadas())
+        rotas.append(ROTA_DOU_INICIO)
+        datas = {data for data, _n in paginas_por_data}
+        datas |= {data for data, _n in falhas_pagina}
+        datas.add((agora - timedelta(hours=3)).strftime("%d/%m/%Y"))
+        for data_br in sorted(datas):
+            indice = (
+                "<html><head><title>Página 1 do Diário Oficial da "
+                "União - Seção 1</title></head><frameset>"
+                f'<frame src="../visualiza/navegaJornalSumario.jsp'
+                f'?jornal=515&pagina=1&data={data_br}'
+                f'&totalArquivos={total_paginas}">'
+                "</frameset></html>").encode("iso-8859-1")
+            rotas.append((
+                f"https://pesquisa.in.gov.br/imprensa/jsp/visualiza/"
+                f"index.jsp?jornal=515&pagina=1&data={data_br}",
+                (200, "text/html", indice)))
+            for numero in range(1, total_paginas + 1):
+                url_pdf = (
+                    f"https://pesquisa.in.gov.br/imprensa/servlet/"
+                    f"INPDFViewer?jornal=515&pagina={numero}"
+                    f"&data={data_br}&captchafield=firstAccess"
+                    f"&totalArquivos={total_paginas}")
+                if (data_br, numero) in falhas_pagina:
+                    rotas.append((url_pdf, (500, "text/html", b"erro")))
+                    continue
+                texto = paginas_por_data.get(
+                    (data_br, numero),
+                    "Atos do Poder Executivo. Portaria de pessoal. "
+                    "Nomeações e exonerações de servidores.")
+                rotas.append((url_pdf, (200, "application/pdf",
+                                        _pdf_pagina(texto))))
+
+        def handler_waf(url, campos):
+            return (200, "text/html",
+                    b"<html><head><title>Request Rejected</title>"
+                    b"</head><body>The requested URL was rejected."
+                    b"</body></html>")
+
+        client = FakeClientDou(rotas, handler_waf)
+        resumo = motor.executar(client, tmp, agora=agora, dry_run=True)
+        estado = json.load(open(os.path.join(tmp, "estado.json"),
+                                encoding="utf-8"))
+        rascunho = json.load(open(os.path.join(tmp, "alerta-rascunho.json"),
+                                  encoding="utf-8"))
+        return resumo, estado, rascunho, client
+
+    def test_s7_waf_varredura_acha_sancao_e_alerta(self):
+        """(s7) Busca bloqueada pelo WAF, mas a varredura da edição
+        pelo visualiza lê as páginas e acha a sanção: o dia é
+        conferido, o alerta sai com o link público do ato na página
+        certa e a fonte registrada como varredura. No dia seguinte a
+        mesma sanção, de novo via varredura, NÃO republica."""
+        with tempfile.TemporaryDirectory() as tmp:
+            # Dia 20: baseline — busca no WAF, varredura sem alvo.
+            resumo, estado, rasc, _ = self._rodar_dou_varredura(
+                {}, tmp, self.AGORA_20)
+            self.assertFalse(resumo["dou"]["falhou"])
+            info = resumo["dou"]["proposicoes"]["PL 1893/2026"]
+            self.assertTrue(info["verificado"])
+            self.assertTrue(info["baseline"])
+            vias = [b for b in info["buscas"]
+                    if b.get("via") == "varredura_visualiza"]
+            self.assertEqual(len(vias), 1)
+            self.assertEqual(vias[0]["paginas"], 3)
+            self.assertEqual(vias[0]["paginas_lidas"], 3)
+            self.assertFalse(rasc["ha_alerta"])
+            # Dia 21: a sanção está na página 3 da edição.
+            paginas = {("21/12/2026", 3): TRECHO_SANCAO_1893}
+            resumo, estado, rasc, _ = self._rodar_dou_varredura(
+                paginas, tmp, self.AGORA_21)
+            self.assertTrue(resumo["mudanca_detectada"])
+            self.assertEqual(len(estado["fila_alertas"]), 1)
+            alerta = estado["fila_alertas"][0]
+            link_ato = ("https://pesquisa.in.gov.br/imprensa/jsp/"
+                        "visualiza/index.jsp?jornal=515&pagina=3"
+                        "&data=21/12/2026")
+            self.assertEqual(alerta["tipo"], "sancao_publicada")
+            self.assertEqual(alerta["link_oficial"], link_ato)
+            self.assertEqual(alerta["fonte"]["origem"],
+                             "varredura_dou_visualiza_in_gov_br")
+            self.assertTrue(alerta["fonte"]["dominio_oficial"])
+            self.assertIn("Lei nº 15.300", rasc["texto"])
+            dou = estado["proposicoes"]["PL 1893/2026"]["dou"]
+            self.assertEqual(dou["ultima_data_conferida"], "2026-12-21")
+            self.assertEqual(dou["sancao"]["rotulo"], "Lei nº 15.300")
+            self.assertEqual(dou["sancao"]["pagina"], "3")
+            # Dia 22: a mesma sanção na edição do dia 22 — sem 2º alerta.
+            paginas22 = {("22/12/2026", 3): TRECHO_SANCAO_1893}
+            _, estado22, _, _ = self._rodar_dou_varredura(
+                paginas22, tmp, self.AGORA_22)
+            self.assertEqual(len(estado22["fila_alertas"]), 1)
+            self.assertEqual(estado22["fila_alertas"][0]["id"],
+                             alerta["id"])
+
+    def test_s8_waf_varredura_sem_alvo_confere_o_dia(self):
+        """(s8) Busca no WAF e varredura completa sem nenhum alvo: o
+        dia é marcado como conferido, sem erro, sem alerta e sem
+        sanção inventada."""
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, estado, rasc, _ = self._rodar_dou_varredura(
+                {}, tmp, self.AGORA_20)
+            info = resumo["dou"]["proposicoes"]["PL 1893/2026"]
+            self.assertTrue(info["verificado"])
+            self.assertIsNone(info["erro"])
+            self.assertFalse(info["sancao_detectada"])
+            self.assertFalse(resumo["dou"]["falhou"])
+            dou = estado["proposicoes"]["PL 1893/2026"]["dou"]
+            self.assertEqual(dou["ultima_data_conferida"], "2026-12-20")
+            self.assertNotIn("sancao", dou)
+            self.assertFalse(rasc["ha_alerta"])
+
+    def test_s9_varredura_incompleta_preserva_estado(self):
+        """(s9) Busca no WAF e UMA página da edição não responde: a
+        varredura é incompleta, o dia NÃO é marcado como conferido, o
+        erro nomeia a falha e nada é afirmado nem postado."""
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, estado, rasc, _ = self._rodar_dou_varredura(
+                {}, tmp, self.AGORA_20,
+                falhas_pagina={("20/12/2026", 2)})
+            self.assertTrue(resumo["dou"]["falhou"])
+            info = resumo["dou"]["proposicoes"]["PL 1893/2026"]
+            self.assertIsNotNone(info["erro"])
+            self.assertIn("incompleta", info["erro"])
+            self.assertFalse(info["verificado"])
+            self.assertFalse(rasc["ha_alerta"])
+            self.assertEqual(estado["fila_alertas"], [])
+            dou = estado["proposicoes"]["PL 1893/2026"].get("dou") or {}
+            self.assertNotIn("ultima_data_conferida", dou)
+            self.assertNotIn("sancao", dou)
+
+    def test_s10_varredura_edicao_inexistente(self):
+        """(s10) Fim de semana: o portal responde que não há arquivo
+        para a data (sem Seção 1). É resposta válida: a varredura
+        devolve ok com total_paginas=0 e edicao_inexistente=True."""
+        indice = (
+            "<html><head><title>Página Inexistente - Imprensa "
+            "Nacional</title></head><body>Os seguintes problemas "
+            "foram encontrados: - Não foi encontrado nenhuma arquivo "
+            "para os parâmetros informados.</body></html>"
+        ).encode("iso-8859-1")
+        rotas = [(
+            "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/"
+            "index.jsp?jornal=515&pagina=1&data=19/12/2026",
+            (200, "text/html", indice))]
+        client = FakeClientDou(rotas, _handler_dou({}))
+        ok, info, paginas = motor.dou_varrer_edicao(
+            client, "19/12/2026")
+        self.assertTrue(ok)
+        self.assertTrue(info["edicao_inexistente"])
+        self.assertEqual(info["total_paginas"], 0)
+        self.assertEqual(paginas, [])
+
+    def test_s11_extrator_pdf_e_achados_varredura(self):
+        """(s11) Unidades do Plano B: o extrator stdlib lê o texto de
+        um PDF de página (e devolve '' para o que não é PDF); os
+        achados da varredura confirmam a sanção DESTA proposição e
+        ignoram a de outra."""
+        texto = motor.extrair_texto_pdf(_pdf_pagina(
+            "LEI Nº 15.300, DE 21 DE DEZEMBRO DE 2026 Institui o "
+            "programa de teste."))
+        self.assertIn("LEI Nº 15.300, DE 21 DE DEZEMBRO DE 2026",
+                      texto)
+        self.assertIn("Institui o programa de teste.", texto)
+        self.assertEqual(motor.extrair_texto_pdf(b"nao e um pdf"), "")
+        self.assertEqual(motor.extrair_texto_pdf(b""), "")
+        prop = {"siglaTipo": "PL", "numero": 1893, "ano": 2026,
+                "apelido": "PL 1893/2026"}
+        paginas = [(1, "Atos diversos sem relação com o alvo."),
+                   (3, TRECHO_SANCAO_1893)]
+        achados = motor.dou_achados_varredura(
+            paginas, prop, None, "21/12/2026")
+        self.assertEqual(len(achados), 1)
+        self.assertEqual(achados[0]["rotulo"], "Lei nº 15.300")
+        self.assertEqual(achados[0]["pagina"], "3")
+        self.assertEqual(achados[0]["via"], "varredura_visualiza")
+        self.assertIn("pagina=3&data=21/12/2026", achados[0]["link"])
+        # Sanção de outra proposição na página não vira achado.
+        paginas_outra = [(2, "O Projeto de Lei nº 2.000, de 2026, "
+                             "sancionado, se transforma na Lei "
+                             "nº 15.301, de 2026.")]
+        self.assertEqual(motor.dou_achados_varredura(
+            paginas_outra, prop, None, "21/12/2026"), [])
+
+
+def _pdf_literal(texto):
+    """Texto -> string literal de PDF (escapes octais p/ não-ASCII)."""
+    partes = []
+    for ch in texto:
+        if ch in "()\\" or ord(ch) < 32:
+            partes.append(f"\\{ord(ch):03o}")
+        elif ord(ch) < 127:
+            partes.append(ch)
+        else:
+            partes.append(f"\\{ch.encode('cp1252')[0]:03o}")
+    return "".join(partes)
+
+
+def _pdf_pagina(texto):
+    """PDF mínimo de UMA página com o texto dado (fixture do Plano B):
+    fonte simples WinAnsi, stream sem compressão — o mesmo formato
+    essencial que o extrator lê nos PDFs reais do INPDFViewer."""
+    linhas = []
+    atual = ""
+    for palavra in texto.split(" "):
+        if len(atual) + len(palavra) + 1 > 88 and atual:
+            linhas.append(atual)
+            atual = palavra
+        else:
+            atual = f"{atual} {palavra}".strip()
+    if atual:
+        linhas.append(atual)
+    comandos = ["BT /F1 12 Tf"]
+    for i, linha in enumerate(linhas):
+        if i:
+            comandos.append("0 -16 Td")
+        comandos.append(f"({_pdf_literal(linha)}) Tj")
+    comandos.append("ET")
+    stream = "\n".join(comandos).encode("ascii")
+    objetos = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /Contents 4 0 R "
+        b"/Resources << /Font << /F1 5 0 R >> >> >>",
+        b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n"
+        + stream + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+        b"/Encoding /WinAnsiEncoding >>",
+    ]
+    saida = bytearray(b"%PDF-1.4\n")
+    for i, obj in enumerate(objetos, start=1):
+        saida += f"{i} 0 obj\n".encode() + obj + b"\nendobj\n"
+    saida += b"trailer << >>\n%%EOF\n"
+    return bytes(saida)
 
 
 if __name__ == "__main__":

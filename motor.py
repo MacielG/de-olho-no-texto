@@ -22,9 +22,12 @@ Camadas implementadas (conforme a consulta ao Gemini):
   link público do ato no DOU como fonte oficial. A estreia da fonte é
   baseline (registra sem alertar, como a pauta) e uma sanção já
   registrada nunca gera segundo alerta. Se a busca falhar (HTTP ou
-  bloqueio do portal), o estado da fonte é preservado e a conferência
-  fica para a próxima corrida — falha nunca vira "sem sanção"
-  silencioso.
+  bloqueio do portal), entra o Plano B (desenho §8): a varredura da
+  edição do dia pelo visualizador oficial (visualiza), página a
+  página, com os mesmos sinais e a mesma confirmação conservadora.
+  Se a varredura também falhar, o estado da fonte é preservado e a
+  conferência fica para a próxima corrida — falha nunca vira "sem
+  sanção" silencioso.
 
 O QUE ESTE SCRIPT NÃO FAZ:
 - Não publica nada no Facebook. Ele só detecta, monta o rascunho do
@@ -33,8 +36,10 @@ O QUE ESTE SCRIPT NÃO FAZ:
 - Não inventa link nem placar: o link oficial vem da API
   (urlInteiroTeor, senão uri). Sem link oficial, o alerta fica como
   rascunho (publicaria=false) e nunca é postado.
-- Não extrai PDF: urlInteiroTeor em PDF é registrado, mas o texto não é
-  extraído com stdlib (camada 2 com PyMuPDF fica para depois).
+- Não extrai PDF de inteiro teor: urlInteiroTeor em PDF é registrado,
+  mas o texto não é extraído (camada 2 com PyMuPDF fica para depois).
+  A única extração de PDF do motor é a das páginas do DOU no Plano B
+  da fonte DOU (texto digital do INPDFViewer, extrator stdlib próprio).
 - Não acompanha comissões em v0: a pauta vigiada é só a do Plenário
   (órgão PLEN). Comissões (CCJ, CAE, CFT) ficam para a próxima versão.
 - Lição da sonda (11/12/2026, 39 chamadas, 12×200 e 27×400): os
@@ -67,6 +72,7 @@ Primeira corrida = BASELINE: registra o estado atual e não gera alerta
 mudança real vira alerta.
 """
 
+import concurrent.futures
 import difflib
 import hashlib
 import http.cookiejar
@@ -78,6 +84,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
@@ -608,6 +615,530 @@ def dou_buscar(client, termo, data_br, jornal=DOU_JORNAL_SECAO1):
     return True, info
 
 
+# ------------------------------------------------------- DOU — Plano B
+
+# Plano B da fonte DOU (desenho DESENHO-INLABS-DOU.md, §8): quando a
+# busca legada (consulta.action) falha ou é bloqueada pelo WAF — a
+# corrida das 14h08 de 20/12/2026 provou que o bloqueio acontece
+# também a partir do GitHub Actions —, a conferência do dia cai para a
+# VARREDURA DA EDIÇÃO pelo visualizador oficial (visualiza/index.jsp):
+# o índice da edição declara o total de páginas (totalArquivos), cada
+# página é um PDF de TEXTO DIGITAL servido pelo servlet INPDFViewer
+# (sem login, sem sessão, sem notebook) e o texto é extraído só com a
+# stdlib — os PDFs da Imprensa Nacional saem do mesmo pipeline
+# (PDFsharp) com fontes de codificação conhecida e mapas ToUnicode;
+# NÃO é OCR, a página já nasce texto. Os mesmos sinais da busca
+# (§4/§6) são procurados no texto das páginas, em janelas ao redor das
+# âncoras, com a mesma confirmação conservadora de
+# extrair_sancao_dou. Página que não responde (2 tentativas) torna a
+# varredura incompleta: o dia NÃO é marcado como conferido e nada é
+# afirmado sobre sanção. Cobertura: a edição regular da Seção 1
+# (jornal 515; Seção 2 = 529 e Seção 3 = 530, onde sanção não se
+# publica). Edições extras têm jornais próprios (600+) e ficam fora
+# da varredura — limitação registrada no desenho, §8.
+DOU_VISUALIZA = ("https://pesquisa.in.gov.br/imprensa/jsp/visualiza/"
+                 "index.jsp")
+DOU_PDFVIEWER = ("https://pesquisa.in.gov.br/imprensa/servlet/"
+                 "INPDFViewer")
+DOU_VARREDURA_TRABALHADORES = 8
+
+# Cache da varredura por (jornal, data) DENTRO de uma corrida: os 7
+# alvos dividem a mesma edição — varrer uma vez por dia basta.
+# executar() limpa o cache no início de cada corrida.
+_VARREDURA_CACHE = {}
+
+
+# --- Extração de texto de PDF (stdlib) ---
+#
+# Extrator mínimo para os PDFs de página do DOU: objetos por regex,
+# streams FlateDecode via zlib, fontes simples pela codificação
+# declarada (WinAnsi + /Differences) e fontes Type0 pelo mapa
+# ToUnicode. Sem xref, sem imagens, sem OCR — se o PDF não tiver
+# camada de texto legível por este extrator, a página volta vazia e a
+# varredura registra isso (paginas_sem_texto), sem inventar conteúdo.
+
+_PDF_GLIFOS_BASE = (
+    "space exclamdown cent sterling currency yen brokenbar section "
+    "dieresis copyright ordfeminine guillemotleft logicalnot hyphen "
+    "registered macron degree plusminus twosuperior threesuperior "
+    "acute mu paragraph periodcentered cedilla onesuperior "
+    "ordmasculine guillemotright onequarter onehalf threequarters "
+    "questiondown Agrave Aacute Acircumflex Atilde Adieresis Aring "
+    "AE Ccedilla Egrave Eacute Ecircumflex Edieresis Igrave Iacute "
+    "Icircumflex Idieresis Eth Ntilde Ograve Oacute Ocircumflex "
+    "Otilde Odieresis multiply Oslash Ugrave Uacute Ucircumflex "
+    "Udieresis Yacute Thorn germandbls agrave aacute acircumflex "
+    "atilde adieresis aring ae ccedilla egrave eacute ecircumflex "
+    "edieresis igrave iacute icircumflex idieresis eth ntilde "
+    "ograve oacute ocircumflex otilde odieresis divide oslash "
+    "ugrave uacute ucircumflex udieresis yacute thorn ydieresis")
+
+_PDF_GLIFOS = {nome: chr(160 + i)
+               for i, nome in enumerate(_PDF_GLIFOS_BASE.split())}
+_PDF_GLIFOS.update({
+    "space": " ", "quotesingle": "'", "grave": "`", "bar": "|",
+    "comma": ",", "period": ".", "hyphen": "-", "minus": "-",
+    "Euro": "€", "bullet": "•", "endash": "–", "emdash": "—",
+    "quoteleft": "‘", "quoteright": "’", "quotedblleft": "“",
+    "quotedblright": "”", "dagger": "†", "trademark": "™",
+    "ellipsis": "…", "OE": "Œ", "oe": "œ", "Scaron": "Š",
+    "scaron": "š", "Ydieresis": "Ÿ", "Zcaron": "Ž", "zcaron": "ž",
+    "Ccircumflex": "Ĉ", "ccircumflex": "ĉ", "Gbreve": "Ğ",
+    "gbreve": "ğ", "Idotaccent": "İ", "dotlessi": "ı",
+    "Scedilla": "Ş", "scedilla": "ş", "florin": "ƒ",
+    "perthousand": "‰", "guilsinglleft": "‹", "guilsinglright": "›",
+})
+
+
+def _pdf_objetos(corpo):
+    objs = {}
+    for m in re.finditer(rb"(\d+)\s+(\d+)\s+obj\b", corpo):
+        fim = corpo.find(b"endobj", m.end())
+        if fim != -1:
+            objs[int(m.group(1))] = corpo[m.end():fim]
+    return objs
+
+
+def _pdf_stream(corpo_obj):
+    """Stream de um objeto: descompacta FlateDecode; stream sem
+    compressão volta cru; objeto sem stream devolve None."""
+    i = corpo_obj.find(b"stream")
+    if i == -1:
+        return None
+    inicio = i + 6
+    if corpo_obj[inicio:inicio + 2] == b"\r\n":
+        inicio += 2
+    elif corpo_obj[inicio:inicio + 1] in (b"\n", b"\r"):
+        inicio += 1
+    fim = corpo_obj.rfind(b"endstream")
+    bruto = corpo_obj[inicio:fim] if fim > inicio else b""
+    try:
+        return zlib.decompress(bruto)
+    except Exception:
+        return bruto
+
+
+def _pdf_tounicode(stream):
+    """Mapa código->texto de um stream ToUnicode (bfchar/bfrange)."""
+    mapa = {}
+    if not stream:
+        return mapa
+
+    def destino(hexs):
+        return "".join(chr(int(hexs[i:i + 4], 16))
+                       for i in range(0, len(hexs), 4))
+
+    texto = stream.decode("latin-1", "replace")
+    for bloco in re.finditer(r"beginbfchar(.*?)endbfchar", texto,
+                             re.DOTALL):
+        for m in re.finditer(r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>",
+                             bloco.group(1)):
+            mapa[int(m.group(1), 16)] = destino(m.group(2))
+    for bloco in re.finditer(r"beginbfrange(.*?)endbfrange", texto,
+                             re.DOTALL):
+        corpo = bloco.group(1)
+        for m in re.finditer(
+                r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>",
+                corpo):
+            a, b, c = (int(m.group(1), 16), int(m.group(2), 16),
+                       int(m.group(3), 16))
+            for codigo in range(a, b + 1):
+                mapa[codigo] = chr(c + codigo - a)
+        for m in re.finditer(
+                r"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[(.*?)\]",
+                corpo, re.DOTALL):
+            a = int(m.group(1), 16)
+            for i, item in enumerate(
+                    re.findall(r"<([0-9A-Fa-f]+)>", m.group(3))):
+                mapa[a + i] = destino(item)
+    return mapa
+
+
+def _pdf_mapa_encoding(objs, corpo_fonte):
+    """Mapa código->texto de uma fonte simples (1 byte) a partir do
+    /Encoding por referência com /Differences. Sem Differences, o mapa
+    é vazio e a decodificação cai para cp1252 (WinAnsi)."""
+    mapa = {}
+    m = re.search(rb"/Encoding\s+(\d+)\s+\d+\s+R", corpo_fonte)
+    if not m:
+        return mapa
+    enc = objs.get(int(m.group(1)), b"")
+    md = re.search(rb"/Differences\s*\[(.*?)\]", enc, re.DOTALL)
+    if not md:
+        return mapa
+    codigo = None
+    for tok in re.finditer(rb"(\d+)|/([A-Za-z0-9]+)", md.group(1)):
+        if tok.group(1) is not None:
+            codigo = int(tok.group(1))
+        elif codigo is not None:
+            nome = tok.group(2).decode("ascii", "replace")
+            if nome in _PDF_GLIFOS:
+                mapa[codigo] = _PDF_GLIFOS[nome]
+            codigo += 1
+    return mapa
+
+
+def _pdf_decodificar(bruto, fonte):
+    if fonte is None:
+        return bruto.decode("cp1252", "replace")
+    tipo, mapa = fonte
+    if tipo == "type0":
+        return "".join(
+            mapa.get(int.from_bytes(bruto[i:i + 2], "big"), "")
+            for i in range(0, len(bruto) - 1, 2))
+    return "".join(
+        mapa.get(b, bytes([b]).decode("cp1252", "replace"))
+        for b in bruto)
+
+
+def _pdf_literal(bruto):
+    """Desescapa uma string literal de PDF (parênteses/octais)."""
+    saida = bytearray()
+    i = 0
+    escapes = {ord("n"): 10, ord("r"): 13, ord("t"): 9, ord("b"): 8,
+               ord("f"): 12, 40: 40, 41: 41, 92: 92}
+    while i < len(bruto):
+        c = bruto[i]
+        if c != 0x5C:  # barra invertida
+            saida.append(c)
+            i += 1
+            continue
+        i += 1
+        if i >= len(bruto):
+            break
+        c = bruto[i]
+        if 0x30 <= c <= 0x37:  # octal, até 3 dígitos
+            digitos = bytes([c])
+            i += 1
+            for _ in range(2):
+                if i < len(bruto) and 0x30 <= bruto[i] <= 0x37:
+                    digitos += bytes([bruto[i]])
+                    i += 1
+                else:
+                    break
+            saida.append(int(digitos, 8))
+        elif c in escapes:
+            saida.append(escapes[c])
+            i += 1
+        elif c in (10, 13):  # quebra de linha escapada: some
+            if c == 13 and i + 1 < len(bruto) and bruto[i + 1] == 10:
+                i += 1
+            i += 1
+        else:
+            saida.append(c)
+            i += 1
+    return bytes(saida)
+
+
+def _pdf_fontes_do_dict(objs, dict_corpo, fontes):
+    for fm in re.finditer(rb"/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R",
+                          dict_corpo):
+        nome = fm.group(1).decode("ascii", "replace")
+        fobj = objs.get(int(fm.group(2)), b"")
+        mt = re.search(rb"/ToUnicode\s+(\d+)\s+\d+\s+R", fobj)
+        if mt:
+            fontes[nome] = ("type0", _pdf_tounicode(
+                _pdf_stream(objs.get(int(mt.group(1)), b""))))
+        elif b"/BaseFont" in fobj:
+            fontes[nome] = ("simple", _pdf_mapa_encoding(objs, fobj))
+
+
+def _pdf_fontes(objs, corpo):
+    """nome -> (tipo, mapa) dos /Font de um corpo (página ou XObject):
+    dicionário embutido (/Font<<...>>) ou por referência (/Font N R)."""
+    fontes = {}
+    for m in re.finditer(rb"/Font\s*<<(.*?)>>", corpo, re.DOTALL):
+        _pdf_fontes_do_dict(objs, m.group(1), fontes)
+    for m in re.finditer(rb"/Font\s+(\d+)\s+\d+\s+R", corpo):
+        _pdf_fontes_do_dict(objs, objs.get(int(m.group(1)), b""),
+                            fontes)
+    return fontes
+
+
+def _pdf_xobjects(objs, corpo):
+    xobjs = {}
+    for m in re.finditer(rb"/XObject\s*<<(.*?)>>", corpo, re.DOTALL):
+        for xm in re.finditer(rb"/([A-Za-z0-9_]+)\s+(\d+)\s+\d+\s+R",
+                              m.group(1)):
+            xobjs[xm.group(1).decode("ascii", "replace")] = \
+                int(xm.group(2))
+    return xobjs
+
+
+_PDF_TOKEN = re.compile(
+    rb"/(?P<fonte>[A-Za-z0-9_]+)\s+[\d.]+\s+Tf"
+    rb"|\((?P<lit>(?:\\.|[^\\()])*)\)\s*Tj"
+    rb"|<(?P<hex>[0-9A-Fa-f]+)>\s*Tj"
+    rb"|\[(?P<arr>(?:\\.|[^\]\\])*)\]\s*TJ"
+    rb"|(?P<do>/[A-Za-z0-9_]+\s+Do)"
+    rb"|(?P<nl>T\*|[-0-9.]+\s+[-0-9.]+\s+T[dD])",
+    re.DOTALL)
+
+
+def _pdf_processar(objs, stream, fontes, xobjs, saida, profundidade=0):
+    if stream is None or profundidade > 6:
+        return
+    atual = [None]
+
+    def texto_de(bruto):
+        return _pdf_decodificar(bruto, fontes.get(atual[0]))
+
+    for m in _PDF_TOKEN.finditer(stream):
+        if m.group("fonte"):
+            atual[0] = m.group("fonte").decode("ascii", "replace")
+        elif m.group("lit") is not None:
+            saida.append(texto_de(_pdf_literal(m.group("lit"))))
+        elif m.group("hex"):
+            try:
+                saida.append(texto_de(
+                    bytes.fromhex(m.group("hex").decode("ascii"))))
+            except Exception:
+                pass
+        elif m.group("arr") is not None:
+            for lm in re.finditer(
+                    rb"\((?:\\.|[^\\()])*\)|<([0-9A-Fa-f]+)>",
+                    m.group("arr"), re.DOTALL):
+                tok = lm.group(0)
+                if tok.startswith(b"<"):
+                    try:
+                        saida.append(texto_de(bytes.fromhex(
+                            lm.group(1).decode("ascii"))))
+                    except Exception:
+                        pass
+                else:
+                    saida.append(texto_de(_pdf_literal(tok[1:-1])))
+        elif m.group("do"):
+            nome = m.group("do")[1:-3].decode(
+                "ascii", "replace").strip()
+            ref = xobjs.get(nome)
+            if ref is not None:
+                corpo = objs.get(ref, b"")
+                if b"Form" in corpo[:200]:
+                    nf = dict(fontes)
+                    nf.update(_pdf_fontes(objs, corpo))
+                    nx = dict(xobjs)
+                    nx.update(_pdf_xobjects(objs, corpo))
+                    _pdf_processar(objs, _pdf_stream(corpo), nf, nx,
+                                   saida, profundidade + 1)
+        elif m.group("nl"):
+            saida.append("\n")
+
+
+def extrair_texto_pdf(corpo):
+    """Texto de um PDF de página do DOU (INPDFViewer), só com a
+    stdlib. Devolve '' quando o corpo não é PDF ou não tem camada de
+    texto legível por este extrator — nunca inventa conteúdo."""
+    if not corpo or not corpo.startswith(b"%PDF"):
+        return ""
+    objs = _pdf_objetos(corpo)
+    saida = []
+    for _num, corpo_obj in objs.items():
+        enxuto = corpo_obj.replace(b" ", b"")
+        if b"/Type/Page" not in enxuto and b"/Type /Page" not in corpo_obj:
+            continue
+        fontes = _pdf_fontes(objs, corpo_obj)
+        xobjs = _pdf_xobjects(objs, corpo_obj)
+        refs = []
+        m = re.search(rb"/Contents\s+(\d+)\s+\d+\s+R", corpo_obj)
+        if m:
+            refs = [int(m.group(1))]
+        else:
+            m2 = re.search(rb"/Contents\s*\[([^\]]*)\]", corpo_obj)
+            if m2:
+                refs = [int(x) for x in re.findall(
+                    rb"(\d+)\s+\d+\s+R", m2.group(1))]
+        for ref in refs:
+            _pdf_processar(objs, _pdf_stream(objs.get(ref, b"")),
+                           fontes, xobjs, saida)
+    return "".join(saida)
+
+
+# --- Varredura da edição pelo visualizador oficial ---
+
+def _dou_baixar_pagina(client, jornal, data_br, numero, total):
+    """Baixa e extrai o texto de UMA página da edição (2 tentativas).
+    Devolve (numero, texto|None): None = a página não respondeu como
+    PDF — a varredura inteira é dada como incompleta. Cada fio usa o
+    próprio HttpClient (o opener com cookies não é compartilhável
+    entre fios); clientes de teste (fakes) são usados como estão.
+    O parâmetro totalArquivos é OBRIGATÓRIO na prática: sem ele o
+    servlet devolve a página de erro de captcha para algumas páginas
+    da edição (provado em 20/12/2026: págs. 132 e 205 de 18/12 só
+    vieram como PDF com totalArquivos na URL — é o formato dos links
+    do próprio portal)."""
+    url = (f"{DOU_PDFVIEWER}?jornal={jornal}&pagina={numero}"
+           f"&data={data_br}&captchafield=firstAccess"
+           f"&totalArquivos={total}")
+    cliente = HttpClient(timeout=client.timeout) \
+        if isinstance(client, HttpClient) else client
+    for _ in range(2):
+        status, _ct, corpo = cliente.get(
+            url, headers={"Accept": "application/pdf"})
+        if status == 200 and corpo and corpo.startswith(b"%PDF"):
+            return numero, extrair_texto_pdf(corpo)
+    return numero, None
+
+
+def dou_varrer_edicao(client, data_br, jornal=DOU_JORNAL_SECAO1):
+    """Varre a edição de um dia pelo visualizador oficial: o índice
+    (visualiza/index.jsp) declara o total de páginas e cada página é
+    baixada do INPDFViewer e lida. Devolve (ok, info, paginas), com
+    paginas = [(numero, texto)].
+
+    ok=False — índice que falha/é bloqueado, formato inesperado ou
+    alguma página sem resposta: NADA se afirma sobre o dia.
+    Edição inexistente (o portal responde que não há arquivo para a
+    data — fim de semana/feriado sem Seção 1) é resposta válida do
+    portal: ok=True com total_paginas=0 e edicao_inexistente=True."""
+    info = {"http": {}, "total_paginas": None, "paginas_lidas": 0,
+            "paginas_sem_texto": 0, "paginas_falha": [],
+            "edicao_inexistente": False, "erro": None}
+    url_indice = (f"{DOU_VISUALIZA}?jornal={jornal}&pagina=1"
+                  f"&data={data_br}")
+    status, _ct, corpo = client.get(
+        url_indice, headers={"Accept": "text/html"})
+    info["http"]["indice"] = status
+    texto_indice = _decodificar_pagina(corpo or b"")
+    if status != 200 or "Request Rejected" in texto_indice:
+        info["erro"] = (f"índice da edição do DOU falhou ou foi "
+                        f"bloqueado (HTTP {status})")
+        return False, info, []
+    m = re.search(r"totalArquivos=(\d+)", texto_indice)
+    if not m:
+        if "nao foi encontrado nenhuma arquivo" in \
+                _sem_acento(texto_indice):
+            info["edicao_inexistente"] = True
+            info["total_paginas"] = 0
+            return True, info, []
+        info["erro"] = ("índice da edição do DOU sem totalArquivos "
+                        "(formato inesperado)")
+        return False, info, []
+    total = int(m.group(1))
+    info["total_paginas"] = total
+    paginas = []
+    with concurrent.futures.ThreadPoolExecutor(
+            max_workers=DOU_VARREDURA_TRABALHADORES) as executor:
+        futuros = [executor.submit(_dou_baixar_pagina, client, jornal,
+                                   data_br, n, total)
+                   for n in range(1, total + 1)]
+        for futuro in concurrent.futures.as_completed(futuros):
+            numero, texto = futuro.result()
+            if texto is None:
+                info["paginas_falha"].append(numero)
+            else:
+                paginas.append((numero, texto))
+                if not texto.strip():
+                    info["paginas_sem_texto"] += 1
+    paginas.sort(key=lambda par: par[0])
+    info["paginas_lidas"] = len(paginas)
+    if info["paginas_falha"]:
+        falhas = sorted(info["paginas_falha"])
+        lista = ", ".join(str(n) for n in falhas[:10])
+        if len(falhas) > 10:
+            lista += ", …"
+        info["erro"] = (
+            f"varredura da edição de {data_br} incompleta: "
+            f"{len(falhas)} página(s) não responderam ({lista})")
+        return False, info, []
+    return True, info, paginas
+
+
+def _janelas_texto(texto, posicoes, raio=700):
+    """Janelas de ±raio caracteres ao redor das posições-âncora,
+    fundidas quando se sobrepõem — o equivalente, no texto integral
+    da página, ao trecho que a busca devolve ao redor do termo."""
+    intervalos = []
+    for pos in sorted(posicoes):
+        ini, fim = max(0, pos - raio), min(len(texto), pos + raio)
+        if intervalos and ini <= intervalos[-1][1]:
+            intervalos[-1] = (intervalos[-1][0],
+                              max(intervalos[-1][1], fim))
+        else:
+            intervalos.append((ini, fim))
+    return [texto[ini:fim] for ini, fim in intervalos]
+
+
+def dou_achados_varredura(paginas, prop, lei_conhecida, data_br,
+                          jornal=DOU_JORNAL_SECAO1):
+    """Procura a sanção/promulgação de UMA proposição no texto das
+    páginas da edição varrida. Mesma confirmação conservadora da
+    busca (extrair_sancao_dou), aplicada a janelas ao redor das
+    âncoras (número da proposição, lei conhecida, padrão 'transforma
+    na Lei'); com a lei conhecida, o cabeçalho do próprio ato
+    ('LEI Nº X, DE …' + 'sancion…') também confirma. Devolve achados
+    no formato dos itens da busca ({link, jornal, pagina, data,
+    trecho} + {rotulo, numero, tipo}), marcados com
+    via='varredura_visualiza'."""
+    num_fmt = _numero_formatado(prop["numero"])
+    achados = []
+    rotulos_vistos = set()
+    for numero_pagina, texto in paginas:
+        if not texto:
+            continue
+        ancoras = [m.start() for m in
+                   re.finditer(re.escape(num_fmt), texto)]
+        if lei_conhecida:
+            ancoras += [m.start() for m in
+                        re.finditer(re.escape(lei_conhecida), texto)]
+        ancoras += [m.start() for m in re.finditer(
+            r"transforma(?:-se)?\s+na\s+Lei", texto)]
+        if not ancoras:
+            continue
+        for janela in _janelas_texto(texto, ancoras):
+            sancao = None
+            if lei_conhecida and re.search(
+                    r"LEI\s+N[ºo]\s*" + re.escape(lei_conhecida) +
+                    r"\s*,\s*DE", janela) and \
+                    "sancion" in _sem_acento(janela):
+                sancao = {"rotulo": f"Lei nº {lei_conhecida}",
+                          "numero": lei_conhecida, "tipo": "lei"}
+            if sancao is None:
+                sancao = extrair_sancao_dou(janela, prop,
+                                            lei_conhecida)
+            if not sancao or sancao["rotulo"] in rotulos_vistos:
+                continue
+            rotulos_vistos.add(sancao["rotulo"])
+            # O trecho guardado é centrado na evidência da sanção
+            # (o padrão 'transforma na Lei', o cabeçalho do ato ou o
+            # rótulo resultante), não no começo da janela.
+            pos = janela.find("transforma")
+            if pos < 0:
+                m_rot = re.search(
+                    r"(?:LEI|Emenda Constitucional)\s+N[ºo]\s*" +
+                    re.escape(sancao["numero"]) + r"\b", janela)
+                pos = m_rot.start() if m_rot else janela.find(
+                    sancao["numero"])
+            if pos < 0:
+                pos = 0
+            trecho = re.sub(r"\s+", " ", janela[
+                max(0, pos - 350):pos + 450]).strip()
+            achados.append({
+                "link": (f"{DOU_VISUALIZA}?jornal={jornal}"
+                         f"&pagina={numero_pagina}&data={data_br}"),
+                "jornal": jornal,
+                "pagina": str(numero_pagina),
+                "data": data_br,
+                "trecho": trecho[:800],
+                "via": "varredura_visualiza",
+                **sancao,
+            })
+    return achados
+
+
+def _dou_fallback_varredura(client, data_br, prop, lei_conhecida):
+    """Plano B de UM dia para UMA proposição, sobre a varredura
+    cacheada da edição (a mesma edição serve aos 7 alvos da corrida).
+    Devolve (ok, info_da_varredura, achados)."""
+    chave = (DOU_JORNAL_SECAO1, data_br)
+    if chave not in _VARREDURA_CACHE:
+        _VARREDURA_CACHE[chave] = dou_varrer_edicao(client, data_br)
+    ok, info_v, paginas = _VARREDURA_CACHE[chave]
+    if not ok:
+        return False, info_v, []
+    return True, info_v, dou_achados_varredura(
+        paginas, prop, lei_conhecida, data_br)
+
+
 def extrair_sancao_dou(trecho, prop, lei_conhecida=None):
     """Confirma, no trecho de um resultado da busca, que o ato é a
     sanção (ou promulgação) DESTA proposição. Conservador: exige o
@@ -747,7 +1278,6 @@ def conferir_dou(client, estado, prop, hoje, agora):
                 "itens": len(res["itens"]), "total": res["total"],
                 "erro": res["erro"]})
             if not ok:
-                info["erro"] = res["erro"]
                 falhou = True
                 break
             for item in res["itens"]:
@@ -756,7 +1286,28 @@ def conferir_dou(client, estado, prop, hoje, agora):
                 if sancao:
                     achados.append({**item, **sancao})
         if falhou:
-            break  # o dia não é marcado; a próxima corrida tenta de novo
+            # Plano B (desenho §8): a busca falhou ou foi bloqueada
+            # pelo WAF — a conferência do dia cai para a varredura da
+            # edição pelo visualizador oficial. Se a varredura ler a
+            # edição inteira, o dia vale como conferido (e os achados
+            # dela substituem os da busca parcial); se ela também
+            # falhar, o dia NÃO é marcado e o erro volta nomeado.
+            ok_v, info_v, achados_v = _dou_fallback_varredura(
+                client, data_br, prop, lei_conhecida)
+            info["buscas"].append({
+                "data": data_br, "via": "varredura_visualiza",
+                "http": info_v["http"],
+                "paginas": info_v["total_paginas"],
+                "paginas_lidas": info_v["paginas_lidas"],
+                "paginas_sem_texto": info_v["paginas_sem_texto"],
+                "edicao_inexistente": info_v["edicao_inexistente"],
+                "erro": info_v["erro"]})
+            if not ok_v:
+                info["erro"] = info_v["erro"]
+                break  # o dia não é marcado; a próxima corrida tenta
+            achados = achados_v
+            info["erro"] = None
+            falhou = False
         dou["ultima_data_conferida"] = data.isoformat()
         info["verificado"] = True
         for achado in achados:
@@ -778,9 +1329,13 @@ def conferir_dou(client, estado, prop, hoje, agora):
             if baseline:
                 continue  # estreia da fonte: registra, não alerta
             link = achado["link"]
+            origem_fonte = (
+                "varredura_dou_visualiza_in_gov_br"
+                if achado.get("via") == "varredura_visualiza"
+                else "busca_dou_pesquisa_in_gov_br")
             fonte_dou = montar_fonte(
                 "Diário Oficial da União", apelido, link, "ato_dou",
-                agora.isoformat(), "busca_dou_pesquisa_in_gov_br")
+                agora.isoformat(), origem_fonte)
             bandeiras = escanear_bandeiras(achado["trecho"])
             fantasmas = escanear_fantasmas(achado["trecho"])
             if re.search(r"\bveto", achado["trecho"], re.IGNORECASE):
@@ -1578,6 +2133,7 @@ def executar(client, dir_resultados, agora=None, dry_run=True):
     resumo_dou = {}
     dou_ativo = False
     dou_falhou = False
+    _VARREDURA_CACHE.clear()  # a varredura do Plano B é por corrida
     if getattr(client, "post_form", None) is not None:
         agora_brt = agora - timedelta(hours=3)
         if agora_brt.hour >= DOU_HORA_MINIMA_BRT:
