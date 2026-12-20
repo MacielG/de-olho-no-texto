@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-20T08:07:17.509312+00:00",
+  "quando": "2026-12-20T10:07:17.453458+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -11,6 +11,11 @@
   "novos_alertas": [],
   "pauta_nova": [],
   "pauta_baseline": [],
+  "dou": {
+    "ativo": false,
+    "falhou": false,
+    "proposicoes": {}
+  },
   "proposicoes": {
     "PEC 26/2026": {
       "http": {
@@ -49,7 +54,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -96,7 +101,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -143,7 +148,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -190,7 +195,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -237,7 +242,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -284,7 +289,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -331,7 +336,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T08:07:17.509312+00:00"
+        "verificado_em": "2026-12-20T10:07:17.453458+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -355,7 +360,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-20T08:07:56.081947+00:00",
+    "quando": "2026-12-20T10:08:00.626306+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
