@@ -21,9 +21,21 @@ Cenários cobertos:
   (m) paginação por links: voto mais recente na 2ª página (votação)
   (n) alvo novo em sistema rodando: baseline de estreia sem alerta
       de pauta (a inclusão de um alvo nunca posta na corrida de estreia)
+  (s1) fonte DOU: estreia é baseline — sanção achada no dia da estreia
+      é registrada, mas NÃO alerta
+  (s2) fonte DOU: sanção publicada no DOU -> exatamente 1 alerta
+      `sancao_publicada` com o link público do ato; reexecução no mesmo
+      dia não reconsulta e no dia seguinte não republica
+  (s3) fonte DOU: busca sem resultado avança a data conferida, sem
+      alerta e sem erro
+  (s4) fonte DOU: portal rejeita (WAF) -> fonte marcada incompleta,
+      estado preservado, sem alerta e sem "sem sanção" silencioso
+  (s5) fonte DOU: antes do meio-dia de Brasília a fonte nem consulta
 Extras: votação com placar, referência fantasma, bandeiras, link oficial,
 rodapé honesto (sem "assistida por IA" no v0 determinístico).
 """
+
+from datetime import datetime, timezone  # noqa: E402
 
 import json
 import os
@@ -203,6 +215,73 @@ def montar_rotas(tram_pec, rel_pec, vot_pec=(), eventos=(), pauta=(),
             novas.append((padrao, substituida))
         rotas = novas
     return rotas
+
+
+class FakeClientDou(FakeClient):
+    """FakeClient + post_form, para a fonte DOU (pesquisa.in.gov.br).
+
+    handler_post(url, campos) -> (status, content_type, corpo).
+    Sem post_form o motor nem tenta a fonte DOU — é assim que os
+    testes antigos (FakeClient puro) ficam determinísticos em
+    qualquer horário.
+    """
+
+    def __init__(self, rotas, handler_post):
+        super().__init__(rotas)
+        self.handler_post = handler_post
+        self.posts = []
+
+    def post_form(self, url, campos, headers=None, encoding="iso-8859-1"):
+        self.posts.append((url, dict(campos)))
+        return self.handler_post(url, campos)
+
+
+def _dou_pagina(itens, total=None):
+    """Página de resultados da busca do DOU (fixture, ISO-8859-1).
+    itens: lista de (pagina, data_br, trecho)."""
+    if total is None:
+        total = len(itens)
+    partes = [
+        "<html><head><title>Diário Oficial da União - busca</title>"
+        "</head><body>",
+        f"<div>{total} itens encontrados.</div>",
+    ]
+    for pagina, data_br, trecho in itens:
+        partes.append(
+            '<div class="item">'
+            f'<a href="../jsp/visualiza/index.jsp?jornal=515'
+            f'&pagina={pagina}&data={data_br}">Diário Oficial da '
+            f'União - Seção 1</a><p>{trecho}</p></div>')
+    partes.append("</body></html>")
+    return "".join(partes).encode("iso-8859-1")
+
+
+# Trecho de resultado como a busca devolve para o ato de sanção do
+# PL 1893/2026 (o padrão real: "sancionado, se transforma na Lei nº …").
+TRECHO_SANCAO_1893 = (
+    "Atos do Poder Executivo. Faço saber que o Congresso Nacional "
+    "decreta e eu sanciono a seguinte lei, oriunda do Projeto de Lei "
+    "nº 1.893, de 2026: o projeto, após sancionado, se transforma na "
+    "Lei nº 15.300, de 19 de dezembro de 2026.")
+TERMO_1893 = "Projeto de Lei nº 1.893, de 2026"
+ROTA_DOU_INICIO = (
+    "https://pesquisa.in.gov.br/imprensa/core/start.action",
+    (200, "text/html",
+     "<html><body>Busca - Diário Oficial da União</body></html>"
+     .encode("iso-8859-1")))
+
+
+def _handler_dou(paginas):
+    """paginas: dict {(termo, data_br): corpo_bytes}. Chave ausente =
+    busca respondida com 0 itens."""
+    def handler(url, campos):
+        chave = (campos.get("edicao.txtPesquisa"),
+                 campos.get("edicao.dtInicio"))
+        corpo = paginas.get(chave)
+        if corpo is None:
+            corpo = _dou_pagina([], total=0)
+        return 200, "text/html", corpo
+    return handler
 
 
 def rodar(rotas, tmp, dry_run=True):
@@ -1043,6 +1122,180 @@ class TestMotor(unittest.TestCase):
             estado = json.load(open(os.path.join(tmp, "estado.json"),
                                     encoding="utf-8"))
             self.assertEqual(estado["fila_alertas"], [])
+
+
+class TestDou(unittest.TestCase):
+    """Fonte DOU (sanção/publicação) — desenho DESENHO-INLABS-DOU.md."""
+
+    # 15:00 UTC = 12:00 em Brasília (a partir do meio-dia a fonte roda).
+    AGORA_20 = datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc)
+    AGORA_21 = datetime(2026, 12, 21, 15, 0, tzinfo=timezone.utc)
+    AGORA_22 = datetime(2026, 12, 22, 15, 0, tzinfo=timezone.utc)
+
+    def _rodar_dou(self, paginas, tmp, agora, handler=None):
+        rotas = montar_rotas(
+            tram_pec=_tramitacoes(
+                ("2026-12-10T23:00", "Aprovada em 1º turno.", "PLEN")),
+            rel_pec=_relacionadas())
+        rotas.append(ROTA_DOU_INICIO)
+        client = FakeClientDou(rotas, handler or _handler_dou(paginas))
+        resumo = motor.executar(client, tmp, agora=agora, dry_run=True)
+        estado = json.load(open(os.path.join(tmp, "estado.json"),
+                                encoding="utf-8"))
+        rascunho = json.load(open(os.path.join(tmp, "alerta-rascunho.json"),
+                                  encoding="utf-8"))
+        return resumo, estado, rascunho, client
+
+    def test_s1_baseline_da_fonte_nao_alerta(self):
+        """(s1) Estreia da fonte DOU com a sanção já no DOU do dia:
+        registra a sanção no estado, mas NÃO gera alerta (baseline)."""
+        paginas = {(TERMO_1893, "20/12/2026"): _dou_pagina(
+            [(3, "20/12/2026", TRECHO_SANCAO_1893)])}
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, estado, rasc, _ = self._rodar_dou(
+                paginas, tmp, self.AGORA_20)
+            self.assertTrue(resumo["dou"]["ativo"])
+            self.assertFalse(resumo["dou"]["falhou"])
+            info = resumo["dou"]["proposicoes"]["PL 1893/2026"]
+            self.assertTrue(info["baseline"])
+            self.assertTrue(info["sancao_detectada"])
+            self.assertFalse(rasc["ha_alerta"])
+            self.assertEqual(estado["fila_alertas"], [])
+            dou = estado["proposicoes"]["PL 1893/2026"]["dou"]
+            self.assertEqual(dou["ultima_data_conferida"], "2026-12-20")
+            self.assertEqual(dou["sancao"]["rotulo"], "Lei nº 15.300")
+            self.assertEqual(dou["lei_numero"], "15.300")
+
+    def test_s2_sancao_gera_um_alerta_e_nao_republica(self):
+        """(s2) Sanção publicada no dia seguinte à baseline: exatamente
+        1 alerta sancao_publicada, com o link público do ato e a fonte
+        do DOU registrada. Reexecução no mesmo dia nem reconsulta;
+        no dia seguinte, a mesma sanção não gera 2º alerta."""
+        link_ato = ("https://pesquisa.in.gov.br/imprensa/jsp/visualiza/"
+                    "index.jsp?jornal=515&pagina=3&data=21/12/2026")
+        with tempfile.TemporaryDirectory() as tmp:
+            # Dia 20: baseline da fonte, DOU sem nada.
+            self._rodar_dou({}, tmp, self.AGORA_20)
+            # Dia 21: a sanção saiu no DOU.
+            paginas = {(TERMO_1893, "21/12/2026"): _dou_pagina(
+                [(3, "21/12/2026", TRECHO_SANCAO_1893)])}
+            resumo, estado, rasc, _ = self._rodar_dou(
+                paginas, tmp, self.AGORA_21)
+            self.assertTrue(resumo["mudanca_detectada"])
+            self.assertEqual(len(estado["fila_alertas"]), 1)
+            alerta = estado["fila_alertas"][0]
+            self.assertEqual(alerta["tipo"], "sancao_publicada")
+            self.assertEqual(alerta["apelido"], "PL 1893/2026")
+            self.assertEqual(alerta["link_oficial"], link_ato)
+            self.assertTrue(rasc["ha_alerta"])
+            self.assertTrue(rasc["publicaria"])
+            self.assertIn("Lei nº 15.300", rasc["texto"])
+            self.assertIn("Diário Oficial da União de 21/12/2026",
+                          rasc["texto"])
+            self.assertIn(f"Fonte oficial: Diário Oficial da União — "
+                          f"{link_ato}", rasc["texto"])
+            self.assertEqual(alerta["fonte"]["orgao"],
+                             "Diário Oficial da União")
+            self.assertTrue(alerta["fonte"]["dominio_oficial"])
+            self.assertLessEqual(len(rasc["texto"]), 1200)
+            # Reexecução no mesmo dia: a fonte nem reconsulta.
+            _, estado3, _, client3 = self._rodar_dou(
+                paginas, tmp, self.AGORA_21)
+            self.assertEqual(client3.posts, [])
+            self.assertEqual(len(estado3["fila_alertas"]), 1)
+            # Dia 22: a mesma sanção aparece de novo na busca — o
+            # registro existente impede o 2º alerta.
+            paginas22 = {(TERMO_1893, "22/12/2026"): _dou_pagina(
+                [(3, "22/12/2026", TRECHO_SANCAO_1893)])}
+            _, estado4, _, _ = self._rodar_dou(
+                paginas22, tmp, self.AGORA_22)
+            self.assertEqual(len(estado4["fila_alertas"]), 1)
+            self.assertEqual(estado4["fila_alertas"][0]["id"],
+                             alerta["id"])
+
+    def test_s3_busca_sem_resultado_nao_muda_estado(self):
+        """(s3) Busca respondida com 0 itens: a data é marcada como
+        conferida, sem alerta, sem erro e sem sanção inventada."""
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, estado, rasc, _ = self._rodar_dou(
+                {}, tmp, self.AGORA_20)
+            info = resumo["dou"]["proposicoes"]["PL 1893/2026"]
+            self.assertTrue(info["verificado"])
+            self.assertIsNone(info["erro"])
+            self.assertFalse(info["sancao_detectada"])
+            self.assertFalse(resumo["dou"]["falhou"])
+            dou = estado["proposicoes"]["PL 1893/2026"]["dou"]
+            self.assertEqual(dou["ultima_data_conferida"], "2026-12-20")
+            self.assertNotIn("sancao", dou)
+            self.assertFalse(rasc["ha_alerta"])
+            self.assertIn("hash", estado["proposicoes"]["PL 1893/2026"])
+
+    def test_s4_waf_preserva_estado_e_marca_incompleto(self):
+        """(s4) O portal rejeita a busca (página 'Request Rejected' do
+        WAF): a fonte é marcada como falha, a data NÃO é marcada como
+        conferida, o estado da tramitação fica intacto e nada é
+        postado nem afirmado sobre sanção."""
+        waf = (200, "text/html",
+               b"<html><head><title>Request Rejected</title></head>"
+               b"<body>The requested URL was rejected.</body></html>")
+
+        def handler_waf(url, campos):
+            return waf
+
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, estado, rasc, _ = self._rodar_dou(
+                {}, tmp, self.AGORA_20, handler=handler_waf)
+            self.assertTrue(resumo["dou"]["ativo"])
+            self.assertTrue(resumo["dou"]["falhou"])
+            info = resumo["dou"]["proposicoes"]["PL 1893/2026"]
+            self.assertIsNotNone(info["erro"])
+            self.assertIn("DOU", resumo["aviso"])
+            self.assertTrue(any("DOU" in e for e in resumo["erros"]))
+            self.assertFalse(rasc["ha_alerta"])
+            self.assertEqual(estado["fila_alertas"], [])
+            dou = estado["proposicoes"]["PL 1893/2026"].get("dou") or {}
+            self.assertNotIn("ultima_data_conferida", dou)
+            self.assertNotIn("sancao", dou)
+            # A tramitação fez a baseline normalmente (hash presente):
+            # a falha do DOU não apaga nem contamina as outras fontes.
+            self.assertIn("hash", estado["proposicoes"]["PL 1893/2026"])
+
+    def test_s5_antes_do_meio_dia_nao_consulta(self):
+        """(s5) Antes do meio-dia de Brasília a edição do dia ainda
+        não é conferida: a fonte fica inativa e nenhum POST sai."""
+        cedo = datetime(2026, 12, 20, 10, 0, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            resumo, estado, _, client = self._rodar_dou(
+                {}, tmp, cedo)
+            self.assertFalse(resumo["dou"]["ativo"])
+            self.assertEqual(client.posts, [])
+            self.assertNotIn("dou",
+                             estado["proposicoes"]["PL 1893/2026"])
+
+    def test_s6_extrator_e_parser_dou(self):
+        """Unidades: o parser extrai link/página/data do resultado e o
+        extrator só confirma sanção com o marcador + a proposição."""
+        itens, total = motor.analisar_resultados_dou(
+            _dou_pagina([(3, "21/12/2026", TRECHO_SANCAO_1893)])
+            .decode("iso-8859-1"),
+            "https://pesquisa.in.gov.br/imprensa/core/consulta.action")
+        self.assertEqual(total, 1)
+        self.assertEqual(len(itens), 1)
+        self.assertEqual(itens[0]["pagina"], "3")
+        self.assertEqual(itens[0]["data"], "21/12/2026")
+        self.assertTrue(itens[0]["link"].startswith(
+            "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/"))
+        prop = {"siglaTipo": "PL", "numero": 1893, "ano": 2026}
+        sancao = motor.extrair_sancao_dou(itens[0]["trecho"], prop)
+        self.assertEqual(sancao["rotulo"], "Lei nº 15.300")
+        # Sem marcador de sanção, não confirma.
+        self.assertIsNone(motor.extrair_sancao_dou(
+            "Projeto de Lei nº 1.893, de 2026 segue em tramitação.",
+            prop))
+        # Sanção de OUTRA proposição não confirma.
+        self.assertIsNone(motor.extrair_sancao_dou(
+            "O Projeto de Lei nº 2.000, de 2026, sancionado, se "
+            "transforma na Lei nº 15.301, de 2026.", prop))
 
 
 if __name__ == "__main__":
