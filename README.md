@@ -76,6 +76,25 @@ numa fila (`estado.json` → `fila_alertas`) e são publicados um por
 corrida — sem spam e sem perder alerta: se a postagem falhar ou estiver
 em dry_run, o alerta aguarda na fila para a próxima corrida.
 
+**Fonte DOU — sanção/publicação (20/12/2026, `DESENHO-INLABS-DOU.md`):**
+uma vez por dia, na primeira corrida a partir do meio-dia de Brasília,
+o motor confere a Seção 1 do Diário Oficial da União pela busca pública
+sem login da Imprensa Nacional (`pesquisa.in.gov.br` — GET da página de
+busca para a sessão + POST do formulário, o fluxo completo). Procura,
+por proposição, o ato de sanção: o padrão "sancionado, se transforma na
+Lei nº …" e o número da lei resultante quando a tramitação já o
+registra (para PEC, a promulgação como Emenda Constitucional). Sanção
+confirmada no trecho do resultado vira alerta `sancao_publicada` com o
+link público do ato (`visualiza/index.jsp?jornal=515&pagina=N&data=…`)
+como fonte oficial. A estreia da fonte é **baseline** (registra sem
+alertar, como a pauta), a sanção registrada fica em
+`estado.json → proposicoes[apelido].dou` e nunca gera segundo alerta, e
+se a busca falhar (HTTP ou bloqueio do portal) o dia não é marcado como
+conferido e o estado da fonte é preservado — falha nunca vira "sem
+sanção" silencioso. Risco conhecido: o WAF do portal rejeitou o POST
+por script a partir da VM de desenvolvimento em 20/12/2026; o fluxo de
+sessão reproduz o caminho do navegador que funcionou na prova da rota.
+
 **Regras duras do motor:**
 - Nunca inventa link nem placar. O link oficial vem da API
   (`urlInteiroTeor`, senão `uri`). Sem link oficial, o alerta fica como
@@ -209,13 +228,21 @@ corpo do erro devolvido pela API. Arquivos: `sonda-api.py` (raiz) e
 python3 -m unittest test_motor -v
 ```
 
-14 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
+33 testes, sem tocar na API real e sem postar nada: (a) sem mudança,
 nada acontece; (b) nova tramitação gera alerta; (b2) votação com placar;
 (c) substitutivo em `/relacionadas`; (d) evento na pauta atualiza o
 calendário; (e) sem link oficial, rascunho sem postar; (f) dry_run nunca
 chama o POST do Facebook; (g) fonte com 400, sem baseline oco;
 (h) pauta com 400 é "sem pauta", não erro; (i) sem dados de comparação,
 sem alerta e estado preservado; (j) ordenação local por dataHora;
+(k) URLs sem parâmetros nos sub-endpoints; (l/m) paginação por links;
+(n) alvo novo em sistema rodando faz baseline sem alerta de pauta;
+(o–r) publicar.py: normalização de quebras de linha e idempotência
+anti-repostagem; (s1–s6) fonte DOU: baseline da fonte sem alerta,
+sanção gera exatamente 1 alerta com o link do ato e não republica,
+busca sem resultado não muda o estado, rejeição do portal (WAF)
+preserva o estado e marca a fonte incompleta, antes do meio-dia a
+fonte não consulta, parser/extrator da busca;
 extras: referência fantasma, bandeiras, placar e extrator do Senado em
 formato alternativo.
 
