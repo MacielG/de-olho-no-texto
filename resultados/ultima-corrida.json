@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-21T02:07:31.892995+00:00",
+  "quando": "2026-12-21T04:07:30.968154+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": true,
@@ -12,73 +12,9 @@
   "pauta_nova": [],
   "pauta_baseline": [],
   "dou": {
-    "ativo": true,
+    "ativo": false,
     "falhou": false,
-    "proposicoes": {
-      "PEC 26/2026": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      },
-      "PL 6155/2026": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      },
-      "PL 2338/2023": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      },
-      "PL 4675/2025": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      },
-      "PEC 32/2015": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      },
-      "PL 2896/2022": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      },
-      "PL 1893/2026": {
-        "data": "2026-12-20",
-        "verificado": true,
-        "baseline": false,
-        "sancao_detectada": false,
-        "buscas": [],
-        "erro": null,
-        "ja_conferido_hoje": true
-      }
-    }
+    "proposicoes": {}
   },
   "proposicoes": {
     "PEC 26/2026": {
@@ -172,7 +108,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-21T02:19:36.488010+00:00",
+    "quando": "2026-12-21T04:19:33.318176+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
