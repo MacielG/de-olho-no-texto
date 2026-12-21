@@ -2,7 +2,7 @@
 **PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
 📌 O que aconteceu
-Entrou na tramitação um documento novo ligado a PL 2338/2023: REQ 4712/2026 — Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
+Entrou na tramitação um documento novo ligado a PL 2338/2023: RPD 33/0 — Requerimento de Adiamento da Votação Matéria Urgente - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
 
 ⚠️ O detalhe escondido
 o texto envolve o CNJ; detalhes ficam para regulamento.
