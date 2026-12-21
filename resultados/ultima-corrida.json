@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-21T15:38:05.248396+00:00",
+  "quando": "2026-12-21T16:07:23.411956+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -9,7 +9,7 @@
   "paginacao_truncada": [],
   "mudanca_detectada": true,
   "novos_alertas": [
-    "452ed51690aa3991"
+    "3d289d3d96371775"
   ],
   "pauta_nova": [],
   "pauta_baseline": [],
@@ -120,7 +120,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -167,7 +167,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -187,7 +187,7 @@
       },
       "mudou": true,
       "novidades": [
-        "1 documento(s) relacionado(s) novo(s)"
+        "2 documento(s) relacionado(s) novo(s)"
       ],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -216,7 +216,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -275,7 +275,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -322,7 +322,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -369,7 +369,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -416,7 +416,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -435,7 +435,7 @@
     "gerado": true,
     "publicaria": true,
     "motivo": null,
-    "tamanho": 838,
+    "tamanho": 758,
     "fonte": {
       "orgao": "Câmara dos Deputados",
       "proposicao": "PL 2338/2023",
@@ -443,16 +443,16 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+      "verificado_em": "2026-12-21T16:07:23.411956+00:00"
     },
     "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-21T15:38:46.024747+00:00",
+    "quando": "2026-12-21T16:08:08.654714+00:00",
     "postado": true,
-    "alerta_id": "452ed51690aa3991",
-    "post_id": "1481294121737811_122102329815588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122102329815588864",
+    "alerta_id": "3d289d3d96371775",
+    "post_id": "1481294121737811_122102352615588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122102352615588864",
     "page_id": "1481294121737811",
     "page_name": "De Olho no Texto",
     "fonte": {
@@ -462,7 +462,7 @@
       "tipo_link": "inteiro_teor",
       "dominio_oficial": true,
       "origem": "api_camara_detalhe",
-      "verificado_em": "2026-12-21T15:38:05.248396+00:00"
+      "verificado_em": "2026-12-21T16:07:23.411956+00:00"
     },
     "http": {
       "me": 200,
