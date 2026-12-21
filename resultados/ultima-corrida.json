@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-21T08:42:58.475070+00:00",
+  "quando": "2026-12-21T10:07:18.638794+00:00",
   "dry_run": false,
   "baseline": false,
-  "dados_incompletos": true,
-  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
+  "dados_incompletos": false,
+  "aviso": null,
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
@@ -23,14 +23,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -56,14 +54,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     },
     "PL 6155/2026": {
@@ -72,14 +70,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -105,14 +101,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     },
     "PL 2338/2023": {
@@ -121,14 +117,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -154,14 +148,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     },
     "PL 4675/2025": {
@@ -170,14 +164,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -203,14 +195,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     },
     "PEC 32/2015": {
@@ -219,14 +211,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -252,14 +242,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     },
     "PL 2896/2022": {
@@ -268,14 +258,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -301,14 +289,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     },
     "PL 1893/2026": {
@@ -317,14 +305,12 @@
         "tramitacoes": 200,
         "relacionadas": 200,
         "votacoes": 200,
-        "senado": 0
+        "senado": 200
       },
-      "mudou": null,
+      "mudou": false,
       "novidades": [],
-      "dados_completos": false,
-      "fontes_falharam": [
-        "senado"
-      ],
+      "dados_completos": true,
+      "fontes_falharam": [],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -350,14 +336,14 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T08:42:58.475070+00:00"
+        "verificado_em": "2026-12-21T10:07:18.638794+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
         "relacionadas": true,
         "votacoes": true,
-        "senado": false
+        "senado": true
       }
     }
   },
@@ -368,13 +354,13 @@
   "alerta": {
     "gerado": false,
     "publicaria": false,
-    "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
+    "motivo": "nenhuma mudança real detectada nesta corrida",
     "tamanho": null,
     "fonte": null,
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-21T08:46:59.661456+00:00",
+    "quando": "2026-12-21T10:07:52.948286+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -392,55 +378,40 @@
     "PEC 26/2026/tramitacoes": 200,
     "PEC 26/2026/relacionadas": 200,
     "PEC 26/2026/votacoes": 200,
-    "PEC 26/2026/senado": 0,
+    "PEC 26/2026/senado": 200,
     "PL 6155/2026/detalhe": 200,
     "PL 6155/2026/tramitacoes": 200,
     "PL 6155/2026/relacionadas": 200,
     "PL 6155/2026/votacoes": 200,
-    "PL 6155/2026/senado": 0,
+    "PL 6155/2026/senado": 200,
     "PL 2338/2023/detalhe": 200,
     "PL 2338/2023/tramitacoes": 200,
     "PL 2338/2023/relacionadas": 200,
     "PL 2338/2023/votacoes": 200,
-    "PL 2338/2023/senado": 0,
+    "PL 2338/2023/senado": 200,
     "PL 4675/2025/detalhe": 200,
     "PL 4675/2025/tramitacoes": 200,
     "PL 4675/2025/relacionadas": 200,
     "PL 4675/2025/votacoes": 200,
-    "PL 4675/2025/senado": 0,
+    "PL 4675/2025/senado": 200,
     "PEC 32/2015/detalhe": 200,
     "PEC 32/2015/tramitacoes": 200,
     "PEC 32/2015/relacionadas": 200,
     "PEC 32/2015/votacoes": 200,
-    "PEC 32/2015/senado": 0,
+    "PEC 32/2015/senado": 200,
     "PL 2896/2022/detalhe": 200,
     "PL 2896/2022/tramitacoes": 200,
     "PL 2896/2022/relacionadas": 200,
     "PL 2896/2022/votacoes": 200,
-    "PL 2896/2022/senado": 0,
+    "PL 2896/2022/senado": 200,
     "PL 1893/2026/detalhe": 200,
     "PL 1893/2026/tramitacoes": 200,
     "PL 1893/2026/relacionadas": 200,
     "PL 1893/2026/votacoes": 200,
-    "PL 1893/2026/senado": 0,
+    "PL 1893/2026/senado": 200,
     "eventos": 200,
     "pauta/85802": 200,
     "pauta/85802/paginas": 1
   },
-  "erros": [
-    "PEC 26/2026: Senado falhou (HTTP 0)",
-    "PEC 26/2026: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida",
-    "PL 6155/2026: Senado falhou (HTTP 0)",
-    "PL 6155/2026: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida",
-    "PL 2338/2023: Senado falhou (HTTP 0)",
-    "PL 2338/2023: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida",
-    "PL 4675/2025: Senado falhou (HTTP 0)",
-    "PL 4675/2025: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida",
-    "PEC 32/2015: Senado falhou (HTTP 0)",
-    "PEC 32/2015: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida",
-    "PL 2896/2022: Senado falhou (HTTP 0)",
-    "PL 2896/2022: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida",
-    "PL 1893/2026: Senado falhou (HTTP 0)",
-    "PL 1893/2026: dados incompletos — senado HTTP 0; sem afirmação de mudança nesta corrida"
-  ]
+  "erros": []
 }
