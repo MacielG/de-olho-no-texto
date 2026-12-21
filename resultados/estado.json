@@ -205,7 +205,7 @@
     },
     "PL 2338/2023": {
       "camara_id": 2487262,
-      "hash": "01dbfc8dea5dfb8654a049f4084d2efba51ff4e6befbddbee4de9911665bbbb0",
+      "hash": "ca9d78fd373d50e3fb44d5be791212509081213ca5c1430dc58f8e7216f0133e",
       "status": null,
       "ementa": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
@@ -217,12 +217,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-21T16:07:23.411956+00:00"
+        "verificado_em": "2026-12-21T18:07:17.825424+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-18T18:36",
-        "descricao": "Apresentação de Requerimento",
-        "orgao": "MESA"
+        "dataHora": "2026-12-21T10:00",
+        "descricao": "Encerramentos",
+        "orgao": "PLEN"
       },
       "relacionadas_conhecidas": [
         "2489143",
@@ -1017,7 +1017,7 @@
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
-      "hash": "ed51102c3227a02419b1377789e17b5cb840fe02d73f32756ba1e580445c163d",
+      "hash": "edd83f59d2b0306d6fdfd6967d500945b5a97dd02e23488ce695ccb47e571afe",
       "status": null,
       "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
@@ -1029,7 +1029,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T05:42:15.636813+00:00"
+        "verificado_em": "2026-12-21T18:07:17.825424+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-16T18:27",
@@ -1106,7 +1106,7 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": "PRONTO PARA DELIBERAÇÃO DO PLENÁRIO",
+        "situacao": "INCLUÍDA EM ORDEM DO DIA",
         "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
         "tramitacoes": []
       },
@@ -1182,13 +1182,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-21T17:38:05.013587+00:00",
+  "atualizado_em": "2026-12-21T18:07:17.825424+00:00",
   "ultimo_alerta": {
-    "alerta_id": "3d289d3d96371775",
+    "alerta_id": "2018e5da783f81e0",
     "apelido": "PL 2338/2023",
-    "tipo": "relacionado",
-    "post_id": "1481294121737811_122102352615588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122102352615588864",
-    "quando": "2026-12-21T16:08:08.654714+00:00"
+    "tipo": "tramitacao",
+    "post_id": "1481294121737811_122102457039588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122102457039588864",
+    "quando": "2026-12-21T18:07:56.444699+00:00"
   }
 }

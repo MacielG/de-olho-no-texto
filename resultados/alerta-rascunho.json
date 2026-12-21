@@ -1,7 +1,23 @@
 {
-  "ha_alerta": false,
-  "publicaria": false,
-  "motivo": "nenhuma mudança real detectada nesta corrida",
+  "ha_alerta": true,
+  "alerta_id": "2018e5da783f81e0",
+  "apelido": "PL 2338/2023",
+  "tipo": "tramitacao",
+  "quando": "2026-12-21T18:07:17.825424+00:00",
+  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nNova tramitação em 21/12/2026 às 10:00: Encerramentos (PLEN).\n\n⚠️ O detalhe escondido\no texto envolve o CNJ; detalhes ficam para regulamento.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a próxima etapa.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PL 2338/2023",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-21T18:07:17.825424+00:00"
+  },
+  "tamanho": 559,
+  "publicaria": true,
+  "motivo": null,
   "dry_run": false,
-  "fila_tamanho": 0
+  "fila_tamanho": 1
 }

@@ -2,13 +2,13 @@
 **PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
 📌 O que aconteceu
-Entrou na tramitação um documento novo ligado a PL 2338/2023: RPD 46/0 — Requerimento de Retirada de Matéria da Pauta - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
+Nova tramitação em 21/12/2026 às 10:00: Encerramentos (PLEN).
 
 ⚠️ O detalhe escondido
 o texto envolve o CNJ; detalhes ficam para regulamento.
 
 👀 Por que isso importa pra você
-Guarde este alerta e acompanhe a leitura detalhada do documento novo.
+Guarde este alerta e acompanhe a próxima etapa.
 
 🔎 Confira você mesmo
 Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197
