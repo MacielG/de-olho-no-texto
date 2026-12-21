@@ -1,23 +1,7 @@
 {
-  "ha_alerta": true,
-  "alerta_id": "c315a43e635ce1e8",
-  "apelido": "PL 2338/2023",
-  "tipo": "relacionado",
-  "quando": "2026-12-21T13:38:04.095154+00:00",
-  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 2338/2023 — PL 2338: a lei da inteligência artificial**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 2338/2023: RPD 33/0 — Requerimento de Adiamento da Votação Matéria Urgente - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\no texto envolve o CNJ; detalhes ficam para regulamento.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
-  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-  "fonte": {
-    "orgao": "Câmara dos Deputados",
-    "proposicao": "PL 2338/2023",
-    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197",
-    "tipo_link": "inteiro_teor",
-    "dominio_oficial": true,
-    "origem": "api_camara_detalhe",
-    "verificado_em": "2026-12-21T13:38:04.095154+00:00"
-  },
-  "tamanho": 766,
-  "publicaria": true,
-  "motivo": null,
+  "ha_alerta": false,
+  "publicaria": false,
+  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
   "dry_run": false,
-  "fila_tamanho": 1
+  "fila_tamanho": 0
 }
