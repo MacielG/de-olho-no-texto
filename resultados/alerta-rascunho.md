@@ -2,7 +2,7 @@
 **PL 2338/2023 — PL 2338: a lei da inteligência artificial**
 
 📌 O que aconteceu
-Entrou na tramitação um documento novo ligado a PL 2338/2023: RPD 33/0 — Requerimento de Adiamento da Votação Matéria Urgente - PL 2338/2023. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
+Entrou na tramitação um documento novo ligado a PL 2338/2023: EMP 76/0 — Emenda de Plenário ao Projeto de Lei nº 2.338, de 2023.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
 
 ⚠️ O detalhe escondido
 o texto envolve o CNJ; detalhes ficam para regulamento.
