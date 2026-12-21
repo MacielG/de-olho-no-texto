@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-20T22:43:28.328287+00:00",
+  "quando": "2026-12-21T00:07:18.374101+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -18,226 +18,65 @@
       "PEC 26/2026": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Proposta de Emenda à Constituição nº 26, de 2026",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       },
       "PL 6155/2026": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Projeto de Lei nº 6.155, de 2026",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       },
       "PL 2338/2023": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Projeto de Lei nº 2.338, de 2023",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       },
       "PL 4675/2025": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Projeto de Lei nº 4.675, de 2025",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       },
       "PEC 32/2015": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Proposta de Emenda à Constituição nº 32, de 2015",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       },
       "PL 2896/2022": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Projeto de Lei nº 2.896, de 2022",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       },
       "PL 1893/2026": {
         "data": "2026-12-20",
         "verificado": true,
-        "baseline": true,
+        "baseline": false,
         "sancao_detectada": false,
-        "buscas": [
-          {
-            "data": "20/12/2026",
-            "termo": "Projeto de Lei nº 1.893, de 2026",
-            "http": {
-              "pagina_busca": 200,
-              "consulta": 200
-            },
-            "itens": 0,
-            "total": null,
-            "erro": "busca do DOU rejeitada ou falhou (HTTP 200)"
-          },
-          {
-            "data": "20/12/2026",
-            "via": "varredura_visualiza",
-            "http": {
-              "indice": 200
-            },
-            "paginas": 0,
-            "paginas_lidas": 0,
-            "paginas_sem_texto": 0,
-            "edicao_inexistente": true,
-            "erro": null
-          }
-        ],
-        "erro": null
+        "buscas": [],
+        "erro": null,
+        "ja_conferido_hoje": true
       }
     }
   },
@@ -279,7 +118,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -326,7 +165,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -373,7 +212,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -420,7 +259,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -467,7 +306,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -514,7 +353,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -561,7 +400,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-20T22:43:28.328287+00:00"
+        "verificado_em": "2026-12-21T00:07:18.374101+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -585,7 +424,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-20T22:44:08.299882+00:00",
+    "quando": "2026-12-21T00:07:53.476537+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
