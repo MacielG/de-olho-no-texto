@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-22T18:08:03.115648+00:00",
+  "quando": "2026-12-22T18:38:04.586034+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -118,7 +118,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -165,7 +165,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -183,7 +183,7 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
+      "mudou": true,
       "novidades": [],
       "dados_completos": true,
       "fontes_falharam": [],
@@ -212,7 +212,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -220,7 +220,19 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "",
+      "bandeiras": [
+        "CNJ",
+        "regulamento"
+      ],
+      "fantasmas": []
     },
     "PL 4675/2025": {
       "http": {
@@ -259,7 +271,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -306,7 +318,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -353,7 +365,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -400,7 +412,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T18:08:03.115648+00:00"
+        "verificado_em": "2026-12-22T18:38:04.586034+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -424,7 +436,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-22T18:08:43.933545+00:00",
+    "quando": "2026-12-22T18:38:42.055653+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
