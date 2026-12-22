@@ -1017,7 +1017,7 @@
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
-      "hash": "27f29985dc94c28ddef107a4196767c437751be87a4a7ec4db3c29c4ef891cba",
+      "hash": "8c07285e24970f77bd10a41b49e81a49720f1eb64ad1cf83a39e1d11c0d110be",
       "status": null,
       "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
@@ -1029,7 +1029,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T00:19:33.097211+00:00"
+        "verificado_em": "2026-12-22T19:38:05.485469+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-16T18:27",
@@ -1106,7 +1106,7 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": "APROVADA",
+        "situacao": "REMETIDA À CÂMARA DOS DEPUTADOS",
         "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
         "tramitacoes": []
       },
@@ -1182,7 +1182,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-22T19:08:06.768980+00:00",
+  "atualizado_em": "2026-12-22T19:38:05.485469+00:00",
   "ultimo_alerta": {
     "alerta_id": "2018e5da783f81e0",
     "apelido": "PL 2338/2023",
