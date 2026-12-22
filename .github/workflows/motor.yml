@@ -90,3 +90,12 @@ jobs:
               echo "::warning::Estado já atualizado por corrida gêmea; nada a commitar."
             fi
           fi
+
+      # Farol (item 6 da avaliação da mesa, 21/12/2026): prova de vida do
+      # motor — ping ao fim de uma execução bem-sucedida. Sem o secret
+      # FAROL_TOKEN o curl falha e o || true mantém a corrida verde; o
+      # Farol acusa a ausência do ping, que é exatamente o sinal.
+      - name: Ping de vida no Farol
+        if: success()
+        run: |
+          curl -fsS --max-time 10 -H "x-farol-token: ${{ secrets.FAROL_TOKEN }}" https://farol.macielgc.workers.dev/ping/motor-de-olho || true
