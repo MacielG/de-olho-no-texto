@@ -1,0 +1,79 @@
+name: Monitor de erro do Motor
+
+# Monitor determinístico (item 3 da lista única de externalização,
+# 21/12/2026): executa a MESMA checagem que o job de agente
+# `monitor-erro-motor-de-olho-no-texto` fazia com um LLM — corrida do
+# Motor em failure, falha de postagem em publicacao.json, API da
+# Câmara/Senado falhando em 2 corridas seguidas, ou nenhuma corrida em
+# 6h na vigília (08:00–02:00 BRT) — e alerta o Guilherme FORA da
+# conversa, via ntfy (secret NTFY_TOPIC). Sem erro novo, silêncio.
+#
+# Cron: a cada 6h, nos mesmos horários de parede do job de agente
+# (00:13/06:13/12:13/18:13 UTC = 21:13/03:13/09:13/15:13 BRT) — durante
+# a semana de paralelo os dois checam quase juntos e a concordância é
+# conferida alerta a alerta.
+#
+# MODO PARALELO: nasce ligado (`modo_paralelo: true` em
+# resultados/monitor-estado.json) — os alertas saem com [paralelo] no
+# título e o job de agente CONTINUA rodando. Encerrar o paralelo é
+# decisão nomeada posterior: virar o campo no estado (arquivo comum,
+# sem tocar neste workflow) + desligar o job de agente.
+#
+# Secrets usados: NTFY_TOPIC (tópico de alertas do monitor) e
+# FAROL_TOKEN (ping de vida no Farol, rotina monitor-erro-motor — o
+# mesmo secret do ping do motor). Sem os secrets a peça degrada sem
+# quebrar: sem NTFY_TOPIC o alerta fica registrado no estado; sem
+# FAROL_TOKEN o ping falha em silêncio (|| true) e o Farol acusa a
+# ausência, que é o sinal.
+
+on:
+  schedule:
+    - cron: '13 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: monitor-de-olho-no-texto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (histórico completo p/ ler a corrida anterior)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rodar o monitor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python3 monitor.py
+
+      - name: Commitar estado do monitor
+        if: always()
+        run: |
+          git config user.name "de-olho-no-texto-bot"
+          git config user.email "de-olho-no-texto-bot@users.noreply.github.com"
+          git add resultados/monitor-estado.json
+          git diff --cached --quiet || git commit -m "Monitor: verificacao $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            if git rebase origin/main; then
+              git push origin HEAD:main
+            else
+              git rebase --abort
+              echo "::warning::Estado já atualizado por outra corrida; nada a commitar."
+            fi
+          fi
+
+      - name: Ping de vida no Farol
+        if: always()
+        run: |
+          curl -fsS --max-time 10 -H "x-farol-token: ${{ secrets.FAROL_TOKEN }}" https://farol.macielgc.workers.dev/ping/monitor-erro-motor || true
