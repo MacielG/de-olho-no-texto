@@ -40,7 +40,7 @@
     },
     "PL 6155/2026": {
       "camara_id": 2662639,
-      "hash": "72bcf86c50b872fade2e3acf58afaefef54d2d2b8645c8e3ed74c9e61fc5bbe8",
+      "hash": "d781cb43dbae50f37b795deba398a84b28466d2083f626b58616777cfbfbc3af",
       "status": null,
       "ementa": "Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de exploração da atenção digital, intermediação digital de bens, serviços ou conteúdos ou exploração econômica de dados (CIDE-Digital), com fundamento no art. 149, caput e § 5º, da Constituição Federal, dispõe sobre o tratamento das diferenças temporárias oriundas de perdas relativas aos créditos inadimplidos, a que se refere o art. 6º da Lei nº 14.467, de 16 de novembro de 2022; e altera a legislação tributária.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
@@ -52,10 +52,10 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-17T21:28:07.209839+00:00"
+        "verificado_em": "2026-12-22T21:38:04.643962+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-17T15:29",
+        "dataHora": "2026-12-22T17:38",
         "descricao": "Apresentação de Proposição",
         "orgao": "MESA"
       },
@@ -190,7 +190,8 @@
         "2664799",
         "2664832",
         "2664833",
-        "2667332"
+        "2667332",
+        "2668393"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1182,13 +1183,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-22T21:08:04.458711+00:00",
+  "atualizado_em": "2026-12-22T21:38:04.643962+00:00",
   "ultimo_alerta": {
-    "alerta_id": "2018e5da783f81e0",
-    "apelido": "PL 2338/2023",
-    "tipo": "tramitacao",
-    "post_id": "1481294121737811_122102457039588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122102457039588864",
-    "quando": "2026-12-21T18:07:56.444699+00:00"
+    "alerta_id": "00db169f28fb51f7",
+    "apelido": "PL 6155/2026",
+    "tipo": "relacionado",
+    "post_id": "1481294121737811_122103618099588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122103618099588864",
+    "quando": "2026-12-22T21:38:39.649184+00:00"
   }
 }

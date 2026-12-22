@@ -1,16 +1,16 @@
 🚨 MUDOU NO CONGRESSO
-**PL 2338/2023 — PL 2338: a lei da inteligência artificial**
+**PL 6155/2026 — PL 6155: big tech, banco e o detalhe escondido**
 
 📌 O que aconteceu
-Nova tramitação em 21/12/2026 às 10:00: Encerramentos (PLEN).
+Entrou na tramitação um documento novo ligado a PL 6155/2026: DOC 2340/2026 — Of. nº 951/2026/PS-GSE, que comunica ao Senado Federal a restituição do PL nº. 6155/2026, sancionado.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.
 
 ⚠️ O detalhe escondido
-o texto envolve o CNJ; detalhes ficam para regulamento.
+Nenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.
 
 👀 Por que isso importa pra você
-Guarde este alerta e acompanhe a próxima etapa.
+Guarde este alerta e acompanhe a leitura detalhada do documento novo.
 
 🔎 Confira você mesmo
-Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197
+Fonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371
 
 *De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*

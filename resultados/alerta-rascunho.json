@@ -1,7 +1,23 @@
 {
-  "ha_alerta": false,
-  "publicaria": false,
-  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
+  "ha_alerta": true,
+  "alerta_id": "00db169f28fb51f7",
+  "apelido": "PL 6155/2026",
+  "tipo": "relacionado",
+  "quando": "2026-12-22T21:38:04.643962+00:00",
+  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 6155/2026 — PL 6155: big tech, banco e o detalhe escondido**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 6155/2026: DOC 2340/2026 — Of. nº 951/2026/PS-GSE, que comunica ao Senado Federal a restituição do PL nº. 6155/2026, sancionado.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PL 6155/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3211371",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-22T21:38:04.643962+00:00"
+  },
+  "tamanho": 844,
+  "publicaria": true,
+  "motivo": null,
   "dry_run": false,
-  "fila_tamanho": 0
+  "fila_tamanho": 1
 }
