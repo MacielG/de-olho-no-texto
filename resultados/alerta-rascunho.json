@@ -1,7 +1,23 @@
 {
-  "ha_alerta": false,
-  "publicaria": false,
-  "motivo": "nenhuma mudança real detectada nesta corrida",
+  "ha_alerta": true,
+  "alerta_id": "3daab9f7163131b7",
+  "apelido": "PL 1893/2026",
+  "tipo": "relacionado",
+  "quando": "2026-12-23T12:38:04.396067+00:00",
+  "texto": "🚨 MUDOU NO CONGRESSO\n**PL 1893/2026 — PL 1893: negociação coletiva no serviço público**\n\n📌 O que aconteceu\nEntrou na tramitação um documento novo ligado a PL 1893/2026: EMS 1893/2026 — Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.. Substitutivos e emendas entram como documentos relacionados: é aqui que o texto pode mudar de madrugada.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nGuarde este alerta e acompanhe a leitura detalhada do documento novo.\n\n🔎 Confira você mesmo\nFonte oficial: Câmara dos Deputados — https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
+  "link_oficial": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+  "fonte": {
+    "orgao": "Câmara dos Deputados",
+    "proposicao": "PL 1893/2026",
+    "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+    "tipo_link": "inteiro_teor",
+    "dominio_oficial": true,
+    "origem": "api_camara_detalhe",
+    "verificado_em": "2026-12-23T12:38:04.396067+00:00"
+  },
+  "tamanho": 928,
+  "publicaria": true,
+  "motivo": null,
   "dry_run": false,
-  "fila_tamanho": 0
+  "fila_tamanho": 1
 }

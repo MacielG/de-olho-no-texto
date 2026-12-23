@@ -1,5 +1,5 @@
 {
-  "quando": "2026-12-23T12:08:04.690518+00:00",
+  "quando": "2026-12-23T12:38:04.396067+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
@@ -7,8 +7,10 @@
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
-  "mudanca_detectada": false,
-  "novos_alertas": [],
+  "mudanca_detectada": true,
+  "novos_alertas": [
+    "3daab9f7163131b7"
+  ],
   "pauta_nova": [],
   "pauta_baseline": [],
   "dou": {
@@ -54,7 +56,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -101,7 +103,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -148,7 +150,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -195,7 +197,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -242,7 +244,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -289,7 +291,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -307,8 +309,11 @@
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
-      "novidades": [],
+      "mudou": true,
+      "novidades": [
+        "1 documento(s) relacionado(s) novo(s)",
+        "1 tramitação(ões) nova(s)"
+      ],
       "dados_completos": true,
       "fontes_falharam": [],
       "paginacao": {
@@ -336,7 +341,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T12:08:04.690518+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -344,7 +349,16 @@
         "relacionadas": true,
         "votacoes": true,
         "senado": true
-      }
+      },
+      "texto_inteiro": {
+        "presente": true,
+        "formato": "application/pdf",
+        "http": 200,
+        "extracao": "formato_nao_suportado"
+      },
+      "diff": "--- \n+++ \n@@ -1,2 +1,2 @@\n Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.\n-Recebimento - Redação Final\n+Apresentação de Proposição",
+      "bandeiras": [],
+      "fantasmas": []
     }
   },
   "calendario": {
@@ -352,24 +366,44 @@
     "sem_data": 7
   },
   "alerta": {
-    "gerado": false,
-    "publicaria": false,
-    "motivo": "nenhuma mudança real detectada nesta corrida",
-    "tamanho": null,
-    "fonte": null,
-    "fila_tamanho": 0
+    "gerado": true,
+    "publicaria": true,
+    "motivo": null,
+    "tamanho": 928,
+    "fonte": {
+      "orgao": "Câmara dos Deputados",
+      "proposicao": "PL 1893/2026",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+      "tipo_link": "inteiro_teor",
+      "dominio_oficial": true,
+      "origem": "api_camara_detalhe",
+      "verificado_em": "2026-12-23T12:38:04.396067+00:00"
+    },
+    "fila_tamanho": 1
   },
   "postagem": {
-    "quando": "2026-12-23T12:08:39.903218+00:00",
-    "postado": false,
-    "alerta_id": null,
-    "post_id": null,
-    "permalink_url": null,
-    "page_id": null,
-    "page_name": null,
-    "fonte": null,
-    "http": {},
-    "motivo": "nenhum alerta na fila",
+    "quando": "2026-12-23T12:38:44.956188+00:00",
+    "postado": true,
+    "alerta_id": "3daab9f7163131b7",
+    "post_id": "1481294121737811_122104270821588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122104270821588864",
+    "page_id": "1481294121737811",
+    "page_name": "De Olho no Texto",
+    "fonte": {
+      "orgao": "Câmara dos Deputados",
+      "proposicao": "PL 1893/2026",
+      "link": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
+      "tipo_link": "inteiro_teor",
+      "dominio_oficial": true,
+      "origem": "api_camara_detalhe",
+      "verificado_em": "2026-12-23T12:38:04.396067+00:00"
+    },
+    "http": {
+      "me": 200,
+      "publicar": 200,
+      "verificar": 200
+    },
+    "motivo": null,
     "erro": null,
     "aviso": null
   },

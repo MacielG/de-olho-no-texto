@@ -1018,7 +1018,7 @@
     },
     "PL 1893/2026": {
       "camara_id": 2617268,
-      "hash": "8c07285e24970f77bd10a41b49e81a49720f1eb64ad1cf83a39e1d11c0d110be",
+      "hash": "f72ca22b174a46aa3c5a0d332aec99dbf10d9746d24cff04cee2909d848a729c",
       "status": null,
       "ementa": "Dispõe sobre a negociação das relações de trabalho no setor público e a representação sindical dos servidores e empregados públicos, e altera a Lei nº 8.112, de 11 de dezembro de 1990.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3115560",
@@ -1030,12 +1030,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-22T19:38:05.485469+00:00"
+        "verificado_em": "2026-12-23T12:38:04.396067+00:00"
       },
       "ultima_tramitacao": {
-        "dataHora": "2026-12-16T18:27",
-        "descricao": "Recebimento - Redação Final",
-        "orgao": "MESA"
+        "dataHora": "2026-12-22T14:53",
+        "descricao": "Apresentação de Proposição",
+        "orgao": "PLEN"
       },
       "relacionadas_conhecidas": [
         "2617324",
@@ -1103,7 +1103,8 @@
         "2666668",
         "2666677",
         "2666686",
-        "2666855"
+        "2666855",
+        "2668433"
       ],
       "ultimo_placar": null,
       "senado": {
@@ -1183,13 +1184,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-23T12:08:04.690518+00:00",
+  "atualizado_em": "2026-12-23T12:38:04.396067+00:00",
   "ultimo_alerta": {
-    "alerta_id": "00db169f28fb51f7",
-    "apelido": "PL 6155/2026",
+    "alerta_id": "3daab9f7163131b7",
+    "apelido": "PL 1893/2026",
     "tipo": "relacionado",
-    "post_id": "1481294121737811_122103618099588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122103618099588864",
-    "quando": "2026-12-22T21:38:39.649184+00:00"
+    "post_id": "1481294121737811_122104270821588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122104270821588864",
+    "quando": "2026-12-23T12:38:44.956188+00:00"
   }
 }
