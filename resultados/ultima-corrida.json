@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-23T14:38:06.582952+00:00",
+  "quando": "2026-12-23T15:08:04.469496+00:00",
   "dry_run": false,
   "baseline": false,
   "dados_incompletos": false,
-  "aviso": null,
+  "aviso": "A fonte DOU (sanção/publicação) falhou nesta corrida — a conferência ficou para a próxima e o estado da fonte foi preservado; 'sem sanção' NÃO pode ser afirmado.",
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
@@ -12,9 +12,227 @@
   "pauta_nova": [],
   "pauta_baseline": [],
   "dou": {
-    "ativo": false,
-    "falhou": false,
-    "proposicoes": {}
+    "ativo": true,
+    "falhou": true,
+    "proposicoes": {
+      "PEC 26/2026": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Proposta de Emenda à Constituição nº 26, de 2026",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      },
+      "PL 6155/2026": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Projeto de Lei nº 6.155, de 2026",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      },
+      "PL 2338/2023": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Projeto de Lei nº 2.338, de 2023",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      },
+      "PL 4675/2025": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Projeto de Lei nº 4.675, de 2025",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      },
+      "PEC 32/2015": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Proposta de Emenda à Constituição nº 32, de 2015",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      },
+      "PL 2896/2022": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Projeto de Lei nº 2.896, de 2022",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      },
+      "PL 1893/2026": {
+        "data": "2026-12-23",
+        "verificado": false,
+        "baseline": false,
+        "sancao_detectada": false,
+        "buscas": [
+          {
+            "data": "23/12/2026",
+            "termo": "Projeto de Lei nº 1.893, de 2026",
+            "http": {
+              "pagina_busca": 403
+            },
+            "itens": 0,
+            "total": null,
+            "erro": "página de busca do DOU falhou (HTTP 403)"
+          },
+          {
+            "data": "23/12/2026",
+            "via": "varredura_visualiza",
+            "http": {
+              "indice": 403
+            },
+            "paginas": null,
+            "paginas_lidas": 0,
+            "paginas_sem_texto": 0,
+            "edicao_inexistente": false,
+            "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+          }
+        ],
+        "erro": "índice da edição do DOU falhou ou foi bloqueado (HTTP 403)"
+      }
+    }
   },
   "proposicoes": {
     "PEC 26/2026": {
@@ -54,7 +272,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -101,7 +319,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -148,7 +366,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -195,7 +413,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -242,7 +460,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -289,7 +507,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -336,7 +554,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-23T14:38:06.582952+00:00"
+        "verificado_em": "2026-12-23T15:08:04.469496+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -360,7 +578,7 @@
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-23T14:38:48.697759+00:00",
+    "quando": "2026-12-23T15:08:38.389688+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -411,5 +629,13 @@
     "PL 1893/2026/senado": 200,
     "eventos": 200
   },
-  "erros": []
+  "erros": [
+    "PEC 26/2026: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
+    "PL 6155/2026: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
+    "PL 2338/2023: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
+    "PL 4675/2025: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
+    "PEC 32/2015: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
+    "PL 2896/2022: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida",
+    "PL 1893/2026: fonte DOU — índice da edição do DOU falhou ou foi bloqueado (HTTP 403); estado da fonte preservado, sem afirmação sobre sanção nesta corrida"
+  ]
 }
