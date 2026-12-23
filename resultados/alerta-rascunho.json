@@ -1,7 +1,7 @@
 {
   "ha_alerta": false,
   "publicaria": false,
-  "motivo": "nenhuma mudança real detectada nesta corrida",
+  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
   "dry_run": false,
   "fila_tamanho": 0
 }
