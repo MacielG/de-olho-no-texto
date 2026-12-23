@@ -782,7 +782,7 @@
     },
     "PEC 32/2015": {
       "camara_id": 1228863,
-      "hash": "95138abe04489c6dc99b40ae943af9a08d1812d65cfbdc4d4d9173de6cdf644b",
+      "hash": "2bc6c216c44f86eb0364c6bdcc114887cee0ed8c32b8bf873e94c2e9e0a846cb",
       "status": null,
       "ementa": "Altera a redação dos artigos 14 e 228 da Constituição Federal, para estabelecer a plena maioridade civil e penal aos dezesseis anos de idade.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1328804",
@@ -794,7 +794,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+        "verificado_em": "2026-12-23T13:08:06.867850+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2026-12-09T19:56",
@@ -951,7 +951,7 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": "AGUARDANDO DESIGNAÇÃO DO RELATOR",
+        "situacao": "ARQUIVADA AO FINAL DA LEGISLATURA",
         "ementa": "Institui o Sistema Parlamentar de Governo e dá outras providências.",
         "tramitacoes": []
       },
@@ -1184,7 +1184,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-23T12:38:04.396067+00:00",
+  "atualizado_em": "2026-12-23T13:08:06.867850+00:00",
   "ultimo_alerta": {
     "alerta_id": "3daab9f7163131b7",
     "apelido": "PL 1893/2026",
