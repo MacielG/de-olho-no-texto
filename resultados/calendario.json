@@ -1,49 +1,49 @@
 {
-  "atualizado_em": "2026-12-24T02:08:17.115482+00:00",
-  "eventos_ok": false,
+  "atualizado_em": "2026-12-24T02:37:58.184577+00:00",
+  "eventos_ok": true,
   "com_data": [],
   "sem_data": [
     {
       "apelido": "PEC 26/2026",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 6155/2026",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 2338/2023",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 4675/2025",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PEC 32/2015",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 2896/2022",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     },
     {
       "apelido": "PL 1893/2026",
       "status": null,
       "data": null,
-      "observacao": "pauta indisponível nesta corrida (eventos HTTP 0)"
+      "observacao": "sem data marcada na pauta do Plenário"
     }
   ]
 }
