@@ -24,10 +24,10 @@
   "modo_paralelo": true,
   "origem": "Semeado em 2026-12-21 do controle do job de agente monitor-erro-motor-de-olho-no-texto (monitor-motor-ultima-verificacao.json), para o workflow não reavisar erros antigos no primeiro dia. Daqui em diante os dois controles divergem de propósito: a semana de paralelo confere a concordância.",
   "ultima_corrida_vista": {
-    "id": 51456980586,
+    "id": 51521920123,
     "status": "completed",
     "conclusion": "success",
-    "created_at": "2026-12-23T22:48:58Z"
+    "created_at": "2026-12-24T05:55:44Z"
   },
-  "ultima_verificacao": "2026-12-23T22:56:42.344647+00:00"
+  "ultima_verificacao": "2026-12-24T06:03:52.265027+00:00"
 }
