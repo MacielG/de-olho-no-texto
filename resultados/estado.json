@@ -34,7 +34,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -200,7 +200,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -618,7 +618,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -776,7 +776,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -956,7 +956,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -1012,7 +1012,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -1113,7 +1113,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-24",
+        "ultima_data_conferida": "2026-12-25",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     }
@@ -1184,7 +1184,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-25T14:07:30.120730+00:00",
+  "atualizado_em": "2026-12-25T16:07:17.456877+00:00",
   "ultimo_alerta": {
     "alerta_id": "3daab9f7163131b7",
     "apelido": "PL 1893/2026",
