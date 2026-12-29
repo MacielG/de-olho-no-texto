@@ -34,8 +34,17 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
-        "baseline_em": "2026-12-20T22:43:28.328287+00:00"
+        "ultima_data_conferida": "2026-12-29",
+        "baseline_em": "2026-12-20T22:43:28.328287+00:00",
+        "sancao": {
+          "rotulo": "Emenda Constitucional nº 142",
+          "numero": "142",
+          "tipo": "emenda",
+          "data_dou": "29/12/2026",
+          "link": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=7&data=29/12/2026",
+          "pagina": "7",
+          "trecho": "s e trinta minutos, no Plenário da Câmara dos Deputados. Senado Federal, em 28 de dezembro de 2026 Senador DAVI ALCOLUMBRE Presidente do Senado Federal Presidência da República D ES P AC H O SDO PRESIDENTE DA REPÚBLICA M E N S AG E M Nº 1.010,de 28de dezembrode 2026. Restituiçãoao CongressoNacional deautógrafo do Projeto de Lei que, sancionado, se transforma na Lei nº 15.603, de 28 de dezembro de "
+        }
       }
     },
     "PL 6155/2026": {
@@ -200,7 +209,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
+        "ultima_data_conferida": "2026-12-29",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -618,7 +627,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
+        "ultima_data_conferida": "2026-12-29",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -776,7 +785,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
+        "ultima_data_conferida": "2026-12-29",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -956,7 +965,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
+        "ultima_data_conferida": "2026-12-29",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -1012,7 +1021,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
+        "ultima_data_conferida": "2026-12-29",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -1113,7 +1122,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-28",
+        "ultima_data_conferida": "2026-12-29",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     }
@@ -1184,13 +1193,13 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-29T14:38:04.260507+00:00",
+  "atualizado_em": "2026-12-29T15:08:03.778094+00:00",
   "ultimo_alerta": {
-    "alerta_id": "3daab9f7163131b7",
-    "apelido": "PL 1893/2026",
-    "tipo": "relacionado",
-    "post_id": "1481294121737811_122104270821588864",
-    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122104270821588864",
-    "quando": "2026-12-23T12:38:44.956188+00:00"
+    "alerta_id": "f461188cfd0d988f",
+    "apelido": "PEC 26/2026",
+    "tipo": "sancao_publicada",
+    "post_id": "1481294121737811_122108259471588864",
+    "permalink_url": "https://www.facebook.com/122093499591588864/posts/122108259471588864",
+    "quando": "2026-12-29T15:09:14.016107+00:00"
   }
 }
