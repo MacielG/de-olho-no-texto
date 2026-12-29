@@ -1,23 +1,7 @@
 {
-  "ha_alerta": true,
-  "alerta_id": "f461188cfd0d988f",
-  "apelido": "PEC 26/2026",
-  "tipo": "sancao_publicada",
-  "quando": "2026-12-29T15:08:03.778094+00:00",
-  "texto": "🚨 MUDOU NO CONGRESSO\n**PEC 26/2026 — PEC 26: o ajuste fiscal**\n\n📌 O que aconteceu\nPEC 26/2026 foi promulgada e publicada no Diário Oficial da União de 29/12/2026: virou a Emenda Constitucional nº 142.\n\n⚠️ O detalhe escondido\nNenhum detalhe escondido detectado neste trecho — o texto completo está na fonte oficial.\n\n👀 Por que isso importa pra você\nO ciclo da proposição se fechou — confira o texto publicado, na íntegra, na fonte oficial.\n\n🔎 Confira você mesmo\nFonte oficial: Diário Oficial da União — https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=7&data=29/12/2026\n\n*De Olho no Texto: a gente lê o texto oficial antes de virar lei, pra você não descobrir depois.*",
-  "link_oficial": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=7&data=29/12/2026",
-  "fonte": {
-    "orgao": "Diário Oficial da União",
-    "proposicao": "PEC 26/2026",
-    "link": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=7&data=29/12/2026",
-    "tipo_link": "ato_dou",
-    "dominio_oficial": true,
-    "origem": "varredura_dou_visualiza_in_gov_br",
-    "verificado_em": "2026-12-29T15:08:03.778094+00:00"
-  },
-  "tamanho": 696,
-  "publicaria": true,
-  "motivo": null,
+  "ha_alerta": false,
+  "publicaria": false,
+  "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
   "dry_run": false,
-  "fila_tamanho": 1
+  "fila_tamanho": 0
 }

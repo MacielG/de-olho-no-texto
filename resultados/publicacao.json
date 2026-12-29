@@ -1,26 +1,14 @@
 {
-  "quando": "2026-12-29T15:09:14.016107+00:00",
-  "postado": true,
-  "alerta_id": "f461188cfd0d988f",
-  "post_id": "1481294121737811_122108259471588864",
-  "permalink_url": "https://www.facebook.com/122093499591588864/posts/122108259471588864",
-  "page_id": "1481294121737811",
-  "page_name": "De Olho no Texto",
-  "fonte": {
-    "orgao": "Diário Oficial da União",
-    "proposicao": "PEC 26/2026",
-    "link": "https://pesquisa.in.gov.br/imprensa/jsp/visualiza/index.jsp?jornal=515&pagina=7&data=29/12/2026",
-    "tipo_link": "ato_dou",
-    "dominio_oficial": true,
-    "origem": "varredura_dou_visualiza_in_gov_br",
-    "verificado_em": "2026-12-29T15:08:03.778094+00:00"
-  },
-  "http": {
-    "me": 200,
-    "publicar": 200,
-    "verificar": 200
-  },
-  "motivo": null,
+  "quando": "2026-12-29T15:38:44.978655+00:00",
+  "postado": false,
+  "alerta_id": null,
+  "post_id": null,
+  "permalink_url": null,
+  "page_id": null,
+  "page_name": null,
+  "fonte": null,
+  "http": {},
+  "motivo": "nenhum alerta na fila",
   "erro": null,
   "aviso": null
 }
