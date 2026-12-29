@@ -962,7 +962,7 @@
     },
     "PL 2896/2022": {
       "camara_id": 2340532,
-      "hash": "e09ade1b62af64921b1228d101d7d2d8d2a533001ec4227fcc4211f18d2708e9",
+      "hash": "796d2a17f7636ad69cd14c6103607590d271dea5d73a727987b3e1b05377c279",
       "status": null,
       "ementa": "Altera o art. 93 da Lei nº 13.303, de 30 de junho de 2016, para dispor sobre gastos com publicidade da empresa pública, da sociedade de economia mista e de suas subsidiárias.\r\n\r\nNOVA EMENTA: Altera a Lei nº 13.303, de 30 de junho de 2016, para dispor sobre as vedações a serem observadas na indicação de pessoas para o conselho de administração e para a diretoria das estatais e sobre os gastos com publicidade e patrocínio da empresa pública e da sociedade de economia mista e suas subsidiárias, e a Lei nº 9.986, de 18 de julho de 2000, para dispor sobre as vedações a serem observadas na indicação de pessoas para o conselho diretor ou a diretoria colegiada das agências reguladoras.",
       "url_inteiro_teor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2219764",
@@ -974,7 +974,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-16T02:07:55.855702+00:00"
+        "verificado_em": "2026-12-29T14:38:04.260507+00:00"
       },
       "ultima_tramitacao": {
         "dataHora": "2022-12-20T00:00",
@@ -1007,7 +1007,7 @@
       ],
       "ultimo_placar": null,
       "senado": {
-        "situacao": "INCLUÍDA EM ORDEM DO DIA",
+        "situacao": "ARQUIVADA AO FINAL DA LEGISLATURA",
         "ementa": "Altera a Lei nº 13.303, de 30 de junho de 2016, para dispor sobre as vedações a serem observadas na indicação de pessoas para o conselho de administração e para a diretoria das estatais e sobre os gastos com publicidade e patrocínio da empresa pública e da sociedade de economia mista e suas subsidiárias, e a Lei nº 9.986, de 18 de julho de 2000, para dispor sobre as vedações a serem observadas na indicação de pessoas para o conselho diretor ou a diretoria colegiada das agências reguladoras.",
         "tramitacoes": []
       },
@@ -1184,7 +1184,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-29T14:08:09.254499+00:00",
+  "atualizado_em": "2026-12-29T14:38:04.260507+00:00",
   "ultimo_alerta": {
     "alerta_id": "3daab9f7163131b7",
     "apelido": "PL 1893/2026",
