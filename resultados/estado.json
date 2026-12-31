@@ -34,7 +34,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00",
         "sancao": {
           "rotulo": "Emenda Constitucional nº 143",
@@ -209,7 +209,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -627,7 +627,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -785,7 +785,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -965,7 +965,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -1021,7 +1021,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     },
@@ -1122,7 +1122,7 @@
         "tramitacoes": []
       },
       "dou": {
-        "ultima_data_conferida": "2026-12-30",
+        "ultima_data_conferida": "2026-12-31",
         "baseline_em": "2026-12-20T22:43:28.328287+00:00"
       }
     }
@@ -1193,7 +1193,7 @@
     }
   ],
   "fila_alertas": [],
-  "atualizado_em": "2026-12-31T12:06:58.181894+00:00",
+  "atualizado_em": "2026-12-31T18:36:50.969058+00:00",
   "ultimo_alerta": {
     "alerta_id": "0f2c37f31ff20d79",
     "apelido": "PEC 26/2026",
