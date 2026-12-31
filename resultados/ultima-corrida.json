@@ -1,9 +1,9 @@
 {
-  "quando": "2026-12-31T01:38:00.127425+00:00",
+  "quando": "2026-12-31T02:07:58.335625+00:00",
   "dry_run": false,
   "baseline": false,
-  "dados_incompletos": false,
-  "aviso": null,
+  "dados_incompletos": true,
+  "aviso": "Fontes oficiais falharam nesta corrida — 'sem mudança' NÃO pode ser afirmado nem descartado; os dados anteriores foram preservados e a próxima corrida tenta de novo.",
   "pauta_sem_pauta": [],
   "pauta_todas_400": false,
   "paginacao_truncada": [],
@@ -118,7 +118,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -165,7 +165,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -179,14 +179,16 @@
       "http": {
         "detalhe": 200,
         "tramitacoes": 200,
-        "relacionadas": 200,
+        "relacionadas": 0,
         "votacoes": 200,
         "senado": 200
       },
-      "mudou": false,
+      "mudou": null,
       "novidades": [],
-      "dados_completos": true,
-      "fontes_falharam": [],
+      "dados_completos": false,
+      "fontes_falharam": [
+        "relacionadas"
+      ],
       "paginacao": {
         "tramitacoes": {
           "paginas": 1,
@@ -194,8 +196,8 @@
           "truncado": false
         },
         "relacionadas": {
-          "paginas": 1,
-          "links": true,
+          "paginas": 0,
+          "links": false,
           "truncado": false
         },
         "votacoes": {
@@ -212,12 +214,12 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
         "tramitacoes": true,
-        "relacionadas": true,
+        "relacionadas": false,
         "votacoes": true,
         "senado": true
       }
@@ -259,7 +261,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -306,7 +308,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -353,7 +355,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -400,7 +402,7 @@
         "tipo_link": "inteiro_teor",
         "dominio_oficial": true,
         "origem": "api_camara_detalhe",
-        "verificado_em": "2026-12-31T01:38:00.127425+00:00"
+        "verificado_em": "2026-12-31T02:07:58.335625+00:00"
       },
       "fontes_ok": {
         "detalhe": true,
@@ -418,13 +420,13 @@
   "alerta": {
     "gerado": false,
     "publicaria": false,
-    "motivo": "nenhuma mudança real detectada nesta corrida",
+    "motivo": "dados indisponíveis — fontes oficiais falharam; mudança não pode ser afirmada nem descartada",
     "tamanho": null,
     "fonte": null,
     "fila_tamanho": 0
   },
   "postagem": {
-    "quando": "2026-12-31T01:38:39.727661+00:00",
+    "quando": "2026-12-31T02:08:39.479513+00:00",
     "postado": false,
     "alerta_id": null,
     "post_id": null,
@@ -450,7 +452,7 @@
     "PL 6155/2026/senado": 200,
     "PL 2338/2023/detalhe": 200,
     "PL 2338/2023/tramitacoes": 200,
-    "PL 2338/2023/relacionadas": 200,
+    "PL 2338/2023/relacionadas": 0,
     "PL 2338/2023/votacoes": 200,
     "PL 2338/2023/senado": 200,
     "PL 4675/2025/detalhe": 200,
@@ -475,5 +477,7 @@
     "PL 1893/2026/senado": 200,
     "eventos": 200
   },
-  "erros": []
+  "erros": [
+    "PL 2338/2023: dados incompletos — relacionadas HTTP 0; sem afirmação de mudança nesta corrida"
+  ]
 }
